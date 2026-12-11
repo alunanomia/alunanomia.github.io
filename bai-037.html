@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 37 – Quần áo (2/4): Thời trang</title>
+<meta name="claude:search" content="Bài học từ vựng Quần áo (2/4): Thời trang với khoảng 23 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 37, "title": "Quần áo (2/4): Thời trang", "en_title": "Clothing · 2/4 (Fashion)", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 11 (Clothing). Ví dụ, giải thích và bài tập được viết mới.", "review": [35, 36]}, "sections": [{"title": "Mặc thế nào", "words": [{"en": "inside out", "ipa": "/ˌɪnsaɪd ˈaʊt/", "pos": "adv", "vi": "(mặc) trái, lộn trong ra ngoài (upside down: lộn ngược)", "zh": {"w": "穿反了 (裡外穿反)", "r": "chuān fǎn le", "s": "你的毛衣<b>穿反了<\/b>！", "sr": "Nǐ de máoyī chuān fǎn le!", "t": "Áo len của bạn mặc trái rồi!"}, "th": {"w": "กลับด้าน (ใส่กลับด้าน)", "r": "sài glàp dâan", "s": "เธอใส่เสื้อ<b>กลับด้าน<\/b>", "sr": "thəə sài sʉ̂a glàp dâan", "t": "Bạn mặc áo trái rồi."}, "de": {"w": "links herum (verkehrt herum)", "r": "", "s": "Du hast den Pullover <b>links herum<\/b> an!", "sr": "", "t": "Bạn mặc áo len trái rồi!"}, "enx": {"w": "inside out", "r": "/ˌɪnsaɪd ˈaʊt/", "s": "You've got your pullover on <b>inside out<\/b>!", "sr": "", "t": "Bạn mặc áo len trái rồi kìa!"}}, {"en": "smartly", "ipa": "/ˈsmɑːtli/", "pos": "adv", "vi": "(ăn mặc) chỉnh tề, bảnh bao", "zh": {"w": "整齊 (體面)", "r": "zhěngqí", "s": "面試要穿得<b>整齊<\/b>。", "sr": "Miànshì yào chuān de zhěngqí.", "t": "Đi phỏng vấn phải mặc chỉnh tề."}, "th": {"w": "เรียบร้อย (ดูดี)", "r": "rîap-rɔ́ɔy", "s": "ไปสัมภาษณ์ต้องแต่งตัว<b>เรียบร้อย<\/b>", "sr": "pai sǎm-phâat tɔ̂ng tɛ̀ng-tua rîap-rɔ́ɔy", "t": "Đi phỏng vấn phải ăn mặc chỉnh tề."}, "de": {"w": "schick (gepflegt)", "r": "", "s": "Zum Vorstellungsgespräch zieht man sich <b>schick<\/b> an.", "sr": "", "t": "Đi phỏng vấn thì ăn mặc chỉnh tề."}, "enx": {"w": "smartly", "r": "/ˈsmɑːtli/", "s": "You need to be <b>smartly<\/b> dressed for an interview.", "sr": "", "t": "Đi phỏng vấn phải ăn mặc chỉnh tề."}}, {"en": "shabby", "ipa": "/ˈʃæbi/", "pos": "adj", "vi": "sờn cũ, tồi tàn", "zh": {"w": "破舊 (寒酸)", "r": "pòjiù", "s": "我穿著<b>破舊<\/b>的外套覺得很丟臉。", "sr": "Wǒ chuān zhe pòjiù de wàitào juéde hěn diūliǎn.", "t": "Tôi mặc áo khoác cũ sờn thấy xấu hổ."}, "th": {"w": "ซอมซ่อ (เก่าโทรม)", "r": "sɔɔm-sɔ̂ɔ", "s": "เสื้อโค้ตเก่า<b>ซอมซ่อ<\/b>", "sr": "sʉ̂a-khóot gào sɔɔm-sɔ̂ɔ", "t": "Áo khoác cũ sờn."}, "de": {"w": "schäbig", "r": "", "s": "Ich schämte mich für meinen <b>schäbigen<\/b> Mantel.", "sr": "", "t": "Tôi xấu hổ vì cái áo khoác sờn cũ."}, "enx": {"w": "shabby", "r": "/ˈʃæbi/", "s": "I felt embarrassed in my <b>shabby<\/b> old coat.", "sr": "", "t": "Tôi thấy ngại với cái áo khoác cũ sờn của mình."}}, {"en": "worn out", "ipa": "/ˌwɔːn ˈaʊt/", "pos": "adj", "vi": "cũ mòn, sờn rách; (người) kiệt sức", "zh": {"w": "穿破了 (磨損)", "r": "chuān pò le", "s": "這套西裝已經<b>穿破了<\/b>。", "sr": "Zhè tào xīzhuāng yǐjīng chuān pò le.", "t": "Bộ vest này đã mặc sờn rách rồi."}, "th": {"w": "เก่าขาด (สึก)", "r": "gào khàat", "s": "สูทตัวนี้<b>เก่าขาด<\/b>แล้ว", "sr": "sùut tua níi gào khàat lɛ́ɛo", "t": "Bộ vest này cũ rách rồi."}, "de": {"w": "abgetragen", "r": "", "s": "Der Anzug ist völlig <b>abgetragen<\/b>.", "sr": "", "t": "Bộ vest đã sờn hết."}, "enx": {"w": "worn out", "r": "/ˌwɔːn ˈaʊt/", "s": "I need a new suit – this one is completely <b>worn out<\/b>.", "sr": "", "t": "Tôi cần bộ vest mới – bộ này sờn hết rồi."}}, {"en": "odd", "ipa": "/ɒd/", "pos": "adj", "vi": "lẻ đôi, không cùng đôi; kỳ quặc", "zh": {"w": "不成對 (單隻)", "r": "bù chéng duì", "s": "他穿了兩隻<b>不成對<\/b>的襪子。", "sr": "Tā chuān le liǎng zhī bù chéng duì de wàzi.", "t": "Anh ấy mang hai chiếc tất không cùng đôi."}, "th": {"w": "ไม่เข้าคู่ (คนละข้าง)", "r": "mâi khâo khûu", "s": "ใส่ถุงเท้า<b>ไม่เข้าคู่<\/b>", "sr": "sài thǔng-tháao mâi khâo khûu", "t": "Mang tất lệch đôi."}, "de": {"w": "nicht zusammenpassend", "r": "", "s": "Er trug zwei <b>nicht zusammenpassende<\/b> Socken.", "sr": "", "t": "Anh ấy mang hai chiếc tất lệch đôi."}, "enx": {"w": "odd", "r": "/ɒd/", "s": "He couldn't find a pair, so he wore <b>odd<\/b> socks.", "sr": "", "t": "Không tìm được đôi nào nên anh ấy mang tất lệch đôi."}}, {"en": "out of place", "ipa": "/ˌaʊt əv ˈpleɪs/", "pos": "adj", "vi": "lạc lõng, không hợp chỗ", "zh": {"w": "格格不入", "r": "gégé bú rù", "s": "只有我穿長裙，覺得<b>格格不入<\/b>。", "sr": "Zhǐyǒu wǒ chuān chángqún, juéde gégé bú rù.", "t": "Chỉ mình tôi mặc váy dài, thấy lạc lõng."}, "th": {"w": "ไม่เข้าพวก (แปลกแยก)", "r": "mâi khâo phûak", "s": "รู้สึก<b>ไม่เข้าพวก<\/b>", "sr": "rúu-sʉ̀k mâi khâo phûak", "t": "Cảm thấy lạc lõng."}, "de": {"w": "fehl am Platz", "r": "", "s": "Ich fühlte mich <b>fehl am Platz<\/b>.", "sr": "", "t": "Tôi thấy mình lạc lõng."}, "enx": {"w": "out of place", "r": "/ˌaʊt əv ˈpleɪs/", "s": "I was the only one in a long dress – I felt <b>out of place<\/b>.", "sr": "", "t": "Mỗi mình tôi mặc váy dài – thấy lạc lõng quá."}}, {"en": "fancy dress", "ipa": "/ˌfænsi ˈdres/", "pos": "n", "vi": "đồ hóa trang (fancy-dress party)", "zh": {"w": "變裝 (化裝舞會)", "r": "biànzhuāng", "s": "我在<b>變裝<\/b>派對上扮成天使。", "sr": "Wǒ zài biànzhuāng pàiduì shàng bàn chéng tiānshǐ.", "t": "Ở tiệc hóa trang tôi đóng vai thiên thần."}, "th": {"w": "แฟนซี (ปาร์ตี้แฟนซี)", "r": "fɛɛn-sîi", "s": "ไป<b>ปาร์ตี้แฟนซี<\/b>แต่งเป็นนางฟ้า", "sr": "pai paa-tîi fɛɛn-sîi tɛ̀ng pen naang-fáa", "t": "Đi tiệc hóa trang làm thiên thần."}, "de": {"w": "das Kostüm / die Verkleidung", "r": "", "s": "Auf der <b>Kostüm<\/b>party war ich ein Engel.", "sr": "", "t": "Ở tiệc hóa trang tôi là thiên thần."}, "enx": {"w": "fancy dress", "r": "/ˌfænsi ˈdres/", "s": "Everyone came in <b>fancy dress<\/b> – I was an angel.", "sr": "", "t": "Ai cũng mặc đồ hóa trang – tôi làm thiên thần."}}, {"en": "outfit", "ipa": "/ˈaʊtfɪt/", "pos": "n", "vi": "bộ trang phục (cả set)", "zh": {"w": "打扮 (一身打扮, 服裝)", "r": "yì shēn dǎban", "s": "你這身<b>打扮<\/b>很適合你！", "sr": "Nǐ zhè shēn dǎban hěn shìhé nǐ!", "t": "Bộ đồ này của bạn hợp lắm!"}, "th": {"w": "ชุด (ลุค)", "r": "chút", "s": "<b>ชุด<\/b>นี้เหมาะกับเธอมาก", "sr": "chút níi mɔ̀ gàp thəə mâak", "t": "Bộ này hợp với bạn lắm."}, "de": {"w": "das Outfit, -s", "r": "", "s": "Das <b>Outfit<\/b> steht dir super!", "sr": "", "t": "Bộ đồ này hợp với bạn lắm!"}, "enx": {"w": "outfit", "r": "/ˈaʊtfɪt/", "s": "That new <b>outfit<\/b> really suits you!", "sr": "", "t": "Bộ đồ mới đó hợp với bạn lắm!"}}]}, {"title": "Thời trang", "words": [{"en": "catch on", "ipa": "/ˌkætʃ ˈɒn/", "pos": "v", "vi": "trở nên thịnh hành, bắt trend", "zh": {"w": "流行起來", "r": "liúxíng qǐlái", "s": "我不覺得這種款式會<b>流行起來<\/b>。", "sr": "Wǒ bù juéde zhè zhǒng kuǎnshì huì liúxíng qǐlái.", "t": "Tôi không nghĩ kiểu này sẽ thịnh hành."}, "th": {"w": "ฮิต (ติดตลาด)", "r": "hít", "s": "ไม่คิดว่าแฟชั่นนี้จะ<b>ฮิต<\/b>", "sr": "mâi khít wâa fɛɛ-chân níi jà hít", "t": "Không nghĩ mốt này sẽ hot."}, "de": {"w": "sich durchsetzen (ankommen)", "r": "", "s": "Diese Mode wird sich nicht <b>durchsetzen<\/b>.", "sr": "", "t": "Mốt này sẽ không thịnh hành."}, "enx": {"w": "catch on", "r": "/ˌkætʃ ˈɒn/", "s": "I don't think this fashion will <b>catch on<\/b>.", "sr": "", "t": "Tôi không nghĩ mốt này sẽ thịnh hành."}}, {"en": "go out of fashion", "ipa": "/ˌɡəʊ aʊt əv ˈfæʃn/", "pos": "phr", "vi": "lỗi mốt (be in fashion: đang mốt)", "zh": {"w": "過時 (退流行)", "r": "guòshí", "s": "牛仔褲永遠不會<b>過時<\/b>。", "sr": "Niúzǎikù yǒngyuǎn bú huì guòshí.", "t": "Quần jean sẽ không bao giờ lỗi thời."}, "th": {"w": "ตกยุค (เชย)", "r": "tòk yúk", "s": "ยีนส์ไม่มีวัน<b>ตกยุค<\/b>", "sr": "yiin mâi mii wan tòk yúk", "t": "Jean không bao giờ lỗi mốt."}, "de": {"w": "aus der Mode kommen", "r": "", "s": "Jeans <b>kommen<\/b> nie aus der Mode.", "sr": "", "t": "Quần jean không bao giờ lỗi mốt."}, "enx": {"w": "go out of fashion", "r": "/ˌɡəʊ aʊt əv ˈfæʃn/", "s": "Jeans will never <b>go out of fashion<\/b>.", "sr": "", "t": "Quần jean sẽ không bao giờ lỗi mốt."}}, {"en": "trendsetter", "ipa": "/ˈtrendsetə/", "pos": "n", "vi": "người tạo xu hướng", "zh": {"w": "潮流先鋒 (帶動潮流的人)", "r": "cháoliú xiānfēng", "s": "她是<b>潮流先鋒<\/b>，大家都學她。", "sr": "Tā shì cháoliú xiānfēng, dàjiā dōu xué tā.", "t": "Cô ấy dẫn đầu xu hướng, ai cũng học theo."}, "th": {"w": "ผู้นำเทรนด์", "r": "phûu-nam threen", "s": "เธอเป็น<b>ผู้นำเทรนด์<\/b>", "sr": "thəə pen phûu-nam threen", "t": "Cô ấy là người dẫn xu hướng."}, "de": {"w": "der Trendsetter, -", "r": "", "s": "Sie ist eine echte <b>Trendsetter<\/b>in.", "sr": "", "t": "Cô ấy đúng là người tạo xu hướng."}, "enx": {"w": "trendsetter", "r": "/ˈtrendsetə/", "s": "She's a real <b>trendsetter<\/b> – everyone copies her style.", "sr": "", "t": "Cô ấy đúng là người tạo xu hướng – ai cũng bắt chước."}}, {"en": "fashion-conscious", "ipa": "/ˈfæʃn ˌkɒnʃəs/", "pos": "adj", "vi": "sành điệu, quan tâm đến thời trang", "zh": {"w": "愛趕流行 (講究穿著)", "r": "ài gǎn liúxíng", "s": "我弟弟很<b>愛趕流行<\/b>。", "sr": "Wǒ dìdi hěn ài gǎn liúxíng.", "t": "Em trai tôi rất thích chạy theo mốt."}, "th": {"w": "ตามแฟชั่น (ทันสมัย)", "r": "taam fɛɛ-chân", "s": "น้องชาย<b>ตามแฟชั่น<\/b>มาก", "sr": "nɔ́ɔng-chaai taam fɛɛ-chân mâak", "t": "Em trai rất theo mốt."}, "de": {"w": "modebewusst", "r": "", "s": "Mein kleiner Bruder ist sehr <b>modebewusst<\/b>.", "sr": "", "t": "Em trai tôi rất sành mốt."}, "enx": {"w": "fashion-conscious", "r": "/ˈfæʃn ˌkɒnʃəs/", "s": "My little brother is so <b>fashion-conscious<\/b>.", "sr": "", "t": "Em trai tôi chú trọng thời trang lắm."}}, {"en": "sophisticated", "ipa": "/səˈfɪstɪkeɪtɪd/", "pos": "adj", "vi": "tinh tế, sành điệu; tinh vi", "zh": {"w": "有品味 (老練)", "r": "yǒu pǐnwèi", "s": "她想看起來優雅又<b>有品味<\/b>。", "sr": "Tā xiǎng kàn qǐlái yōuyǎ yòu yǒu pǐnwèi.", "t": "Cô ấy muốn trông thanh lịch và có gu."}, "th": {"w": "มีระดับ (ดูดี)", "r": "mii rá-dàp", "s": "อยากดู<b>มีระดับ<\/b>", "sr": "yàak duu mii rá-dàp", "t": "Muốn trông sang trọng."}, "de": {"w": "kultiviert (raffiniert)", "r": "", "s": "Sie möchte elegant und <b>kultiviert<\/b> wirken.", "sr": "", "t": "Cô ấy muốn trông thanh lịch và tinh tế."}, "enx": {"w": "sophisticated", "r": "/səˈfɪstɪkeɪtɪd/", "s": "She wants to appear elegant and <b>sophisticated<\/b>.", "sr": "", "t": "Cô ấy muốn trông thanh lịch và tinh tế."}}, {"en": "eccentric", "ipa": "/ɪkˈsentrɪk/", "pos": "adj", "vi": "lập dị", "zh": {"w": "古怪 (怪異)", "r": "gǔguài", "s": "故意穿不同的襪子有點<b>古怪<\/b>。", "sr": "Gùyì chuān bù tóng de wàzi yǒudiǎn gǔguài.", "t": "Cố ý mang tất khác nhau hơi kỳ quặc."}, "th": {"w": "ประหลาด (แปลก)", "r": "prà-làat", "s": "ทำตัว<b>ประหลาด<\/b>", "sr": "tham tua prà-làat", "t": "Cư xử lập dị."}, "de": {"w": "exzentrisch", "r": "", "s": "Das ist ein bisschen <b>exzentrisch<\/b>.", "sr": "", "t": "Như thế hơi lập dị."}, "enx": {"w": "eccentric", "r": "/ɪkˈsentrɪk/", "s": "Wearing odd socks on purpose is a bit <b>eccentric<\/b>.", "sr": "", "t": "Cố tình mang tất lệch đôi thì hơi lập dị."}}, {"en": "tramp", "ipa": "/træmp/", "pos": "n", "vi": "kẻ lang thang, người vô gia cư", "zh": {"w": "流浪漢", "r": "liúlànghàn", "s": "他穿那件舊外套像個<b>流浪漢<\/b>。", "sr": "Tā chuān nà jiàn jiù wàitào xiàng ge liúlànghàn.", "t": "Mặc áo cũ đó anh ta như kẻ lang thang."}, "th": {"w": "คนจรจัด", "r": "khon jɔɔn-jàt", "s": "ดูเหมือน<b>คนจรจัด<\/b>", "sr": "duu mʉ̌an khon jɔɔn-jàt", "t": "Trông như người vô gia cư."}, "de": {"w": "der Landstreicher, -", "r": "", "s": "Er sah aus wie ein <b>Landstreicher<\/b>.", "sr": "", "t": "Anh ta trông như kẻ lang thang."}, "enx": {"w": "tramp", "r": "/træmp/", "s": "In that old coat he looked like a <b>tramp<\/b>.", "sr": "", "t": "Với cái áo khoác cũ đó trông anh ta như kẻ lang thang."}}, {"en": "renowned", "ipa": "/rɪˈnaʊnd/", "pos": "adj", "vi": "nổi tiếng, lừng danh (renowned for)", "zh": {"w": "聞名 (著名)", "r": "wénmíng", "s": "米蘭以時尚<b>聞名<\/b>。", "sr": "Mǐlán yǐ shíshàng wénmíng.", "t": "Milan nổi tiếng về thời trang."}, "th": {"w": "มีชื่อเสียง (ขึ้นชื่อ)", "r": "mii chʉ̂ʉ-sǐang", "s": "มิลาน<b>มีชื่อเสียง<\/b>ด้านแฟชั่น", "sr": "mí-laan mii chʉ̂ʉ-sǐang dâan fɛɛ-chân", "t": "Milan nổi tiếng về thời trang."}, "de": {"w": "berühmt (renommiert)", "r": "", "s": "Mailand ist <b>berühmt<\/b> für Mode.", "sr": "", "t": "Milan nổi tiếng về thời trang."}, "enx": {"w": "renowned", "r": "/rɪˈnaʊnd/", "s": "Milan is <b>renowned<\/b> for fashion and design.", "sr": "", "t": "Milan nổi tiếng về thời trang và thiết kế."}}]}, {"title": "Vải và may mặc", "words": [{"en": "material", "ipa": "/məˈtɪəriəl/", "pos": "n", "vi": "vải (để may); chất liệu", "zh": {"w": "布料", "r": "bùliào", "s": "我買了一些<b>布料<\/b>要做洋裝。", "sr": "Wǒ mǎi le yìxiē bùliào yào zuò yángzhuāng.", "t": "Tôi mua ít vải để may váy."}, "th": {"w": "ผ้า (เนื้อผ้า)", "r": "phâa", "s": "ซื้อ<b>ผ้า<\/b>มาตัดชุด", "sr": "sʉ́ʉ phâa maa tàt chút", "t": "Mua vải về may đồ."}, "de": {"w": "der Stoff, -e", "r": "", "s": "Ich habe schönen <b>Stoff<\/b> für ein Kleid gekauft.", "sr": "", "t": "Tôi mua vải đẹp để may váy."}, "enx": {"w": "material", "r": "/məˈtɪəriəl/", "s": "I've bought some lovely <b>material<\/b> to make a dress.", "sr": "", "t": "Tôi mua được ít vải đẹp để may váy."}}, {"en": "thread", "ipa": "/θred/", "pos": "n", "vi": "sợi chỉ", "zh": {"w": "線 (線頭)", "r": "xiàn (xiàntóu)", "s": "你外套上有一根<b>線頭<\/b>。", "sr": "Nǐ wàitào shàng yǒu yì gēn xiàntóu.", "t": "Áo khoác bạn có dính sợi chỉ."}, "th": {"w": "ด้าย", "r": "dâai", "s": "มี<b>ด้าย<\/b>ติดเสื้อ", "sr": "mii dâai tìt sʉ̂a", "t": "Có sợi chỉ dính áo."}, "de": {"w": "der Faden, Fäden", "r": "", "s": "Da hängt ein <b>Faden<\/b> an deinem Mantel.", "sr": "", "t": "Có sợi chỉ trên áo khoác bạn."}, "enx": {"w": "thread", "r": "/θred/", "s": "You've got a bit of <b>thread<\/b> on your coat.", "sr": "", "t": "Có sợi chỉ dính trên áo khoác bạn kìa."}}, {"en": "knit", "ipa": "/nɪt/", "pos": "v", "vi": "đan (len)", "zh": {"w": "織 (打毛線)", "r": "zhī", "s": "奶奶幫我<b>織<\/b>了一件毛衣。", "sr": "Nǎinai bāng wǒ zhī le yí jiàn máoyī.", "t": "Bà đan cho tôi một chiếc áo len."}, "th": {"w": "ถัก (ถักไหมพรม)", "r": "thàk", "s": "ยาย<b>ถัก<\/b>เสื้อไหมพรมให้", "sr": "yaai thàk sʉ̂a mǎi-phrom hâi", "t": "Bà đan áo len cho."}, "de": {"w": "stricken", "r": "", "s": "Oma hat mir einen Pullover <b>gestrickt<\/b>.", "sr": "", "t": "Bà đan cho tôi một áo len."}, "enx": {"w": "knit", "r": "/nɪt/", "s": "My grandma <b>knit<\/b>ted me a long-sleeved sweater.", "sr": "", "t": "Bà đan cho tôi một áo len dài tay."}}, {"en": "weave", "ipa": "/wiːv/", "pos": "v", "vi": "dệt (wove – woven)", "zh": {"w": "織 (紡織)", "r": "zhī (fǎngzhī)", "s": "這塊布是在蘇格蘭<b>紡織<\/b>的。", "sr": "Zhè kuài bù shì zài Sūgélán fǎngzhī de.", "t": "Tấm vải này được dệt ở Scotland."}, "th": {"w": "ทอ", "r": "thɔɔ", "s": "ผ้านี้<b>ทอ<\/b>ที่สกอตแลนด์", "sr": "phâa níi thɔɔ thîi sà-gɔ́t-lɛɛn", "t": "Vải này dệt ở Scotland."}, "de": {"w": "weben", "r": "", "s": "Der Stoff wurde in Schottland <b>gewebt<\/b>.", "sr": "", "t": "Vải này được dệt ở Scotland."}, "enx": {"w": "weave", "r": "/wiːv/", "s": "They still <b>weave<\/b> silk by hand in this village.", "sr": "", "t": "Làng này vẫn dệt lụa bằng tay."}}, {"en": "unravel", "ipa": "/ʌnˈrævl/", "pos": "v", "vi": "(len) bị tháo tung ra; làm sáng tỏ", "zh": {"w": "拆散 (鬆開)", "r": "chāisàn", "s": "小貓把毛線全<b>拆散<\/b>了。", "sr": "Xiǎo māo bǎ máoxiàn quán chāisàn le.", "t": "Mèo con làm tung hết len."}, "th": {"w": "หลุดลุ่ย (คลาย)", "r": "lùt-lûi", "s": "ไหมพรม<b>หลุดลุ่ย<\/b>หมด", "sr": "mǎi-phrom lùt-lûi mòt", "t": "Len tuột tung hết."}, "de": {"w": "aufribbeln (sich auflösen)", "r": "", "s": "Die Katze hat meinen Pullover <b>aufgeribbelt<\/b>.", "sr": "", "t": "Con mèo đã tháo tung chiếc áo len."}, "enx": {"w": "unravel", "r": "/ʌnˈrævl/", "s": "The kitten completely <b>unravel<\/b>led my knitting.", "sr": "", "t": "Con mèo con tháo tung cả cuộn đan của tôi."}}, {"en": "sheen", "ipa": "/ʃiːn/", "pos": "n", "vi": "ánh bóng mượt (lụa, tóc)", "zh": {"w": "光澤", "r": "guāngzé", "s": "真絲有一種特別的<b>光澤<\/b>。", "sr": "Zhēnsī yǒu yì zhǒng tèbié de guāngzé.", "t": "Lụa thật có một ánh bóng đặc biệt."}, "th": {"w": "ความเงางาม (เงา)", "r": "khwaam ngao-ngaam", "s": "ผ้าไหมมี<b>เงา<\/b>", "sr": "phâa-mǎi mii ngao", "t": "Lụa có ánh bóng."}, "de": {"w": "der Glanz", "r": "", "s": "Seide hat einen besonderen <b>Glanz<\/b>.", "sr": "", "t": "Lụa có ánh bóng đặc biệt."}, "enx": {"w": "sheen", "r": "/ʃiːn/", "s": "Pure silk has a <b>sheen<\/b> all of its own.", "sr": "", "t": "Lụa nguyên chất có ánh bóng rất riêng."}}, {"en": "stroke", "ipa": "/strəʊk/", "pos": "v", "vi": "vuốt ve", "zh": {"w": "撫摸 (摸)", "r": "fǔmō", "s": "她<b>撫摸<\/b>著絲綢。", "sr": "Tā fǔmō zhe sīchóu.", "t": "Cô ấy vuốt ve tấm lụa."}, "th": {"w": "ลูบ", "r": "lûup", "s": "เธอ<b>ลูบ<\/b>ผ้าไหม", "sr": "thəə lûup phâa-mǎi", "t": "Cô ấy vuốt tấm lụa."}, "de": {"w": "streicheln", "r": "", "s": "Sie <b>streichelte<\/b> die Seide.", "sr": "", "t": "Cô ấy vuốt tấm lụa."}, "enx": {"w": "stroke", "r": "/strəʊk/", "s": "She <b>stroke<\/b>d the silk, enjoying its smoothness.", "sr": "", "t": "Cô ấy vuốt tấm lụa, tận hưởng độ mềm mượt."}}]}], "confuse": [{"t": "Inside out, upside down, back to front", "words": ["inside out"], "x": "<b>inside out<\/b>: mặt trong lộn ra ngoài; <i>upside down<\/i>: lộn ngược trên xuống dưới; <i>back to front<\/i>: mặc ngược trước ra sau. <i>know sth inside out<\/i> = biết rõ như lòng bàn tay."}, {"t": "Shabby, worn out, ragged", "words": ["shabby", "worn out", "tramp"], "x": "<b>shabby<\/b>: cũ sờn, trông nghèo nàn (người, quần áo, căn phòng); <b>worn out<\/b>: dùng nhiều đến mòn hỏng (cũng = kiệt sức); <i>ragged<\/i>: rách tả tơi (rags, bài 36). <b>tramp<\/b> (BrE) ≈ <i>homeless person<\/i> – nên dùng từ sau cho lịch sự."}, {"t": "Fashion, trend, catch on", "words": ["catch on", "go out of fashion", "trendsetter", "fashion-conscious"], "x": "<i>be in fashion / come into fashion<\/i> ≠ <b>go out of fashion<\/b>; <b>catch on<\/b>: trở nên phổ biến (ý tưởng, mốt); <b>trendsetter<\/b> (người tạo mốt) ≠ <i>follower<\/i>; <b>fashion-conscious<\/b>: chú ý chạy theo mốt (-conscious = quan tâm: <i>health-conscious<\/i>)."}, {"t": "Material, cloth, fabric, clothing", "words": ["material", "thread"], "x": "<b>material<\/b>/<i>fabric<\/i>/<i>cloth<\/i>: vải (không đếm được) – <i>a piece of cloth<\/i>; <i>clothing<\/i>: quần áo nói chung; <b>thread<\/b>: chỉ khâu; <i>yarn/wool<\/i>: sợi len. Tiếng Đức: <i>Stoff<\/i> (vải) vs <i>Kleidung<\/i> (quần áo)."}, {"t": "Knit, weave, sew", "words": ["knit", "weave", "unravel"], "x": "<b>knit<\/b>: đan bằng que (len); <b>weave<\/b>: dệt trên khung cửi (wove, woven); <i>sew<\/i>: khâu, may (sewed, sewn). <b>unravel<\/b>: len bị tuột tung; nghĩa bóng: <i>unravel a mystery<\/i> (gỡ rối bí ẩn) – hoặc kế hoạch đổ vỡ dần."}, {"t": "Sophisticated, eccentric, renowned", "words": ["sophisticated", "eccentric", "renowned"], "x": "<b>sophisticated<\/b>: tinh tế, từng trải (người); tinh vi (máy móc) – không phải “phức tạp” theo nghĩa xấu; <b>eccentric<\/b>: lập dị nhưng vô hại, thường thú vị; <b>renowned for<\/b> (nổi tiếng về điều tốt) ≠ <i>notorious for<\/i> (khét tiếng)."}], "grammar": {"en": {"t": "so … that / such … that / too … to / enough to", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>so<\/b> + adj/adv + that<\/td><td>Everyone was <b>so<\/b> smartly dressed <b>that<\/b> I felt out of place.<\/td><\/tr>\n<tr><td><b>such<\/b> (a) + adj + N + that<\/td><td>It was <b>such a<\/b> shabby coat <b>that<\/b> he looked like a tramp.<\/td><\/tr>\n<tr><td><b>so many/much/few/little<\/b> + N<\/td><td>She has <b>so many<\/b> clothes <b>that<\/b> her wardrobe won't close.<\/td><\/tr>\n<tr><td><b>too<\/b> + adj + (for sb) + to V<\/td><td>This jacket is <b>too<\/b> tight <b>to<\/b> wear.<\/td><\/tr>\n<tr><td>adj + <b>enough<\/b> + to V<\/td><td>Is it warm <b>enough to<\/b> go without a coat?<\/td><\/tr><\/table>\n<p><b>Đảo ngữ trang trọng (C1)<\/b>: <i><b>So<\/b> shabby <b>was<\/b> his coat that…<\/i> · <i><b>Such was<\/b> her style that everyone copied her.<\/i><\/p>"}, "zh": {"t": "越來越… / 越…越…", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Mẫu<\/th><th>Ví dụ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>越來越<\/b> + adj/V<\/td><td>這種款式<b>越來越<\/b>流行。<\/td><td>Kiểu này ngày càng thịnh hành.<\/td><\/tr>\n<tr><td><b>越<\/b> A <b>越<\/b> B<\/td><td>這件毛衣<b>越<\/b>洗<b>越<\/b>小。<\/td><td>Áo len này càng giặt càng nhỏ.<\/td><\/tr>\n<tr><td>S1 <b>越<\/b>…, S2 <b>越<\/b>…<\/td><td>價錢<b>越<\/b>高，品質<b>越<\/b>好嗎？<\/td><td>Giá càng cao thì chất lượng càng tốt?<\/td><\/tr><\/table>\n<p>Không dùng 很 với 越來越: <s>越來越很貴<\/s> → 越來越貴.<\/p>"}, "th": {"t": "เคย (đã từng / hay… ngày trước)", "lvl": "A2 · Bước 37", "html": "\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>เคย<\/b>ใส่ชุดแฟนซีไหม<\/td><td>Đã từng mặc đồ hóa trang chưa?<\/td><\/tr>\n<tr><td><b>ไม่เคย<\/b>ใส่สูท<\/td><td>Chưa từng mặc vest<\/td><\/tr>\n<tr><td>สมัยก่อน<b>เคย<\/b>ฮิต<\/td><td>Ngày trước từng thịnh hành<\/td><\/tr>\n<tr><td><b>เคยชิน<\/b><\/td><td>quen (thói quen)<\/td><\/tr><\/table>\n<p>Trả lời: <b>เคย<\/b> (đã từng) / <b>ไม่เคย<\/b> (chưa bao giờ). Khác <b>ยัง<\/b> (vẫn còn / chưa): <i>ยังไม่ได้ใส่<\/i> = chưa mặc (lần này).<\/p>"}, "de": {"t": "Động từ phản thân: sich anziehen / umziehen / ausziehen", "lvl": "A2", "html": "\n<table class=\"g\"><tr><th>Động từ<\/th><th>Nghĩa<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>sich <b>anziehen<\/b><\/td><td>mặc đồ (vào)<\/td><td>Ich ziehe <b>mich<\/b> warm an.<\/td><\/tr>\n<tr><td>sich <b>umziehen<\/b><\/td><td>thay đồ<\/td><td>Er zieht <b>sich<\/b> nach der Arbeit um.<\/td><\/tr>\n<tr><td>sich <b>ausziehen<\/b><\/td><td>cởi đồ<\/td><td>Die Kinder ziehen <b>sich<\/b> aus.<\/td><\/tr>\n<tr><td>sich <b>verkleiden<\/b> als<\/td><td>hóa trang thành<\/td><td>Sie verkleidet <b>sich<\/b> als Engel.<\/td><\/tr><\/table>\n<p>Khi có tân ngữ là món đồ → đại từ <b>Dativ<\/b>: <i>Ich ziehe <b>mir<\/b> einen Pullover an.<\/i> (so với <i>Ich ziehe <b>mich<\/b> an.<\/i>)<\/p>"}}, "exercises": {"en": [["Everyone was so smartly dressed that I felt out of place.", "Ai cũng ăn mặc chỉnh tề đến mức tôi thấy lạc lõng."], ["It was such a shabby coat that he looked like a tramp.", "Cái áo khoác cũ sờn đến mức trông anh ta như kẻ lang thang."], ["This jacket is too tight to wear.", "Áo khoác này chật quá không mặc được."], ["Is it warm enough to go without a coat?", "Trời có đủ ấm để không mặc áo khoác không?"], ["You've got your pullover on inside out!", "Bạn mặc áo len trái rồi kìa!"], ["I don't think this fashion will catch on.", "Tôi không nghĩ mốt này sẽ thịnh hành."], ["Jeans will never go out of fashion.", "Quần jean sẽ không bao giờ lỗi mốt."], ["She's a real trendsetter – everyone copies her style.", "Cô ấy là người tạo xu hướng – ai cũng bắt chước."], ["My little brother is so fashion-conscious.", "Em trai tôi rất chú trọng thời trang."], ["Milan is renowned for fashion and design.", "Milan nổi tiếng về thời trang và thiết kế."], ["This tweed was woven in Scotland.", "Vải tweed này được dệt ở Scotland."], ["Pure silk has a sheen all of its own.", "Lụa nguyên chất có ánh bóng rất riêng."]], "zh": [["這種款式越來越流行。|Zhè zhǒng kuǎnshì yuè lái yuè liúxíng.", "Kiểu này ngày càng thịnh hành."], ["這件毛衣越洗越小。|Zhè jiàn máoyī yuè xǐ yuè xiǎo.", "Áo len này càng giặt càng nhỏ."], ["價錢越高，品質越好嗎？|Jiàqián yuè gāo, pǐnzhí yuè hǎo ma?", "Giá càng cao thì chất lượng càng tốt sao?"], ["天氣越來越冷了。|Tiānqì yuè lái yuè lěng le.", "Trời ngày càng lạnh."], ["你的毛衣穿反了！|Nǐ de máoyī chuān fǎn le!", "Áo len của bạn mặc trái rồi!"], ["面試要穿得整齊。|Miànshì yào chuān de zhěngqí.", "Đi phỏng vấn phải mặc chỉnh tề."], ["只有我穿長裙，覺得格格不入。|Zhǐyǒu wǒ chuān chángqún, juéde gégé bú rù.", "Chỉ mình tôi mặc váy dài, thấy lạc lõng."], ["牛仔褲永遠不會過時。|Niúzǎikù yǒngyuǎn bú huì guòshí.", "Quần jean sẽ không bao giờ lỗi thời."], ["我弟弟很愛趕流行。|Wǒ dìdi hěn ài gǎn liúxíng.", "Em trai tôi rất thích chạy theo mốt."], ["米蘭以時尚聞名。|Mǐlán yǐ shíshàng wénmíng.", "Milan nổi tiếng về thời trang."], ["奶奶幫我織了一件毛衣。|Nǎinai bāng wǒ zhī le yí jiàn máoyī.", "Bà đan cho tôi một chiếc áo len."], ["真絲有一種特別的光澤。|Zhēnsī yǒu yì zhǒng tèbié de guāngzé.", "Lụa thật có một ánh bóng đặc biệt."]], "th": [["เคยใส่ชุดแฟนซีไหม|khəəi sài chút fɛɛn-sîi mǎi", "Đã từng mặc đồ hóa trang chưa?"], ["ไม่เคยใส่สูท|mâi khəəi sài sùut", "Chưa từng mặc vest."], ["สมัยก่อนเคยฮิต|sà-mǎi gɔ̀ɔn khəəi hít", "Ngày trước từng thịnh hành."], ["ยังไม่ได้ใส่|yang mâi dâi sài", "Chưa mặc."], ["เธอใส่เสื้อกลับด้าน|thəə sài sʉ̂a glàp dâan", "Bạn mặc áo trái rồi."], ["ไปสัมภาษณ์ต้องแต่งตัวเรียบร้อย|pai sǎm-phâat tɔ̂ng tɛ̀ng-tua rîap-rɔ́ɔy", "Đi phỏng vấn phải ăn mặc chỉnh tề."], ["รู้สึกไม่เข้าพวก|rúu-sʉ̀k mâi khâo phûak", "Cảm thấy lạc lõng."], ["ยีนส์ไม่มีวันตกยุค|yiin mâi mii wan tòk yúk", "Jean không bao giờ lỗi mốt."], ["เธอเป็นผู้นำเทรนด์|thəə pen phûu-nam threen", "Cô ấy là người dẫn xu hướng."], ["ยายถักเสื้อไหมพรมให้|yaai thàk sʉ̂a mǎi-phrom hâi", "Bà đan áo len cho."], ["ดูเหมือนคนจรจัด|duu mʉ̌an khon jɔɔn-jàt", "Trông như người vô gia cư."], ["ผ้าไหมมีเงา|phâa-mǎi mii ngao", "Lụa có ánh bóng."]], "de": [["Ich ziehe mich warm an.", "Tôi mặc đồ ấm vào."], ["Er zieht sich nach der Arbeit um.", "Anh ấy thay đồ sau giờ làm."], ["Ich ziehe mir einen Pullover an.", "Tôi mặc một chiếc áo len vào."], ["Sie verkleidet sich als Engel.", "Cô ấy hóa trang thành thiên thần."], ["Du hast den Pullover links herum an!", "Bạn mặc áo len trái rồi!"], ["Ich fühlte mich fehl am Platz.", "Tôi thấy mình lạc lõng."], ["Jeans kommen nie aus der Mode.", "Quần jean không bao giờ lỗi mốt."], ["Diese Mode wird sich nicht durchsetzen.", "Mốt này sẽ không thịnh hành."], ["Mein kleiner Bruder ist sehr modebewusst.", "Em trai tôi rất sành mốt."], ["Der Anzug ist völlig abgetragen.", "Bộ vest đã sờn hết."], ["Oma hat mir einen Pullover gestrickt.", "Bà đan cho tôi một áo len."], ["Seide hat einen besonderen Glanz.", "Lụa có ánh bóng đặc biệt."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
