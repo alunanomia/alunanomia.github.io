@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 46 – Nhà cửa (7/10): Việc nhà</title>
+<meta name="claude:search" content="Bài học từ vựng Nhà cửa (7/10): Việc nhà với khoảng 22 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 46, "title": "Nhà cửa (7/10): Việc nhà", "en_title": "Places to Live · 7/10 (Household chores)", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 86 (Household chores). Ví dụ, giải thích và bài tập được viết mới.", "review": [44, 45]}, "sections": [{"title": "Dọn dẹp", "words": [{"en": "from top to bottom", "ipa": "/frəm ˌtɒp tə ˈbɒtəm/", "pos": "phr", "vi": "từ trên xuống dưới, khắp lượt", "zh": {"w": "從上到下 (徹底)", "r": "cóng shàng dào xià", "s": "她把房子<b>從上到下<\/b>打掃了一遍。", "sr": "Tā bǎ fángzi cóng shàng dào xià dǎsǎo le yí biàn.", "t": "Bà ấy dọn nhà từ trên xuống dưới một lượt."}, "th": {"w": "ทั่วทั้งบ้าน", "r": "thûa tháng bâan", "s": "ทำความสะอาด<b>ทั่วทั้งบ้าน<\/b>", "sr": "tham khwaam-sà-àat thûa tháng bâan", "t": "Dọn sạch khắp nhà."}, "de": {"w": "von oben bis unten", "r": "", "s": "Sie hat das Haus <b>von oben bis unten<\/b> geputzt.", "sr": "", "t": "Bà ấy dọn nhà từ trên xuống dưới."}, "enx": {"w": "from top to bottom", "r": "/frəm ˌtɒp tə ˈbɒtəm/", "s": "Mrs Holden has cleaned our house <b>from top to bottom<\/b>.", "sr": "", "t": "Bà Holden đã lau dọn nhà chúng tôi từ trên xuống dưới."}}, {"en": "neat and tidy", "ipa": "/ˌniːt ən ˈtaɪdi/", "pos": "adj", "vi": "gọn gàng ngăn nắp", "zh": {"w": "整整齊齊 (乾淨整齊)", "r": "zhěngzhěng qíqí", "s": "有三個小孩很難保持家裡<b>整整齊齊<\/b>。", "sr": "Yǒu sān ge xiǎohái hěn nán bǎochí jiā lǐ zhěngzhěng qíqí.", "t": "Có ba đứa nhỏ khó giữ nhà gọn gàng."}, "th": {"w": "เรียบร้อย (เป็นระเบียบ)", "r": "pen rá-bìap", "s": "บ้าน<b>เป็นระเบียบ<\/b>", "sr": "bâan pen rá-bìap", "t": "Nhà ngăn nắp."}, "de": {"w": "ordentlich (aufgeräumt)", "r": "", "s": "Mit drei Kindern ist es schwer, das Haus <b>ordentlich<\/b> zu halten.", "sr": "", "t": "Có ba con khó giữ nhà ngăn nắp."}, "enx": {"w": "neat and tidy", "r": "/ˌniːt ən ˈtaɪdi/", "s": "It's hard to keep the house <b>neat and tidy<\/b> with three small children.", "sr": "", "t": "Có ba đứa nhỏ thì khó giữ nhà gọn gàng."}}, {"en": "mess", "ipa": "/mes/", "pos": "n", "vi": "tình trạng bừa bộn", "zh": {"w": "亂七八糟", "r": "luàn qī bā zāo", "s": "這個房間<b>亂七八糟<\/b>的！", "sr": "Zhè ge fángjiān luàn qī bā zāo de!", "t": "Căn phòng này bừa bộn quá!"}, "th": {"w": "รก (เละเทะ)", "r": "lé-thé", "s": "ห้องนี้<b>เละเทะ<\/b>ไปหมด", "sr": "hɔ̂ng níi lé-thé pai mòt", "t": "Phòng này bừa bãi hết."}, "de": {"w": "das Chaos (die Unordnung)", "r": "", "s": "Was für ein <b>Chaos<\/b>!", "sr": "", "t": "Bừa bộn quá!"}, "enx": {"w": "mess", "r": "/mes/", "s": "This room looks terrible – it's in such a <b>mess<\/b>!", "sr": "", "t": "Phòng này trông kinh quá – bừa bộn hết sức!"}}, {"en": "squalor", "ipa": "/ˈskwɒlə/", "pos": "n", "vi": "cảnh nhếch nhác bẩn thỉu (live in squalor)", "zh": {"w": "髒亂 (骯髒不堪)", "r": "zāngluàn", "s": "他們住在<b>髒亂<\/b>不堪的公寓裡。", "sr": "Tāmen zhù zài zāngluàn bùkān de gōngyù lǐ.", "t": "Họ sống trong căn hộ bẩn thỉu không chịu nổi."}, "th": {"w": "สกปรกโสโครก", "r": "sòk-gà-pròk sǒo-khrôok", "s": "อยู่อย่าง<b>สกปรกโสโครก<\/b>", "sr": "yùu yàang sòk-gà-pròk sǒo-khrôok", "t": "Sống trong cảnh bẩn thỉu."}, "de": {"w": "die Verwahrlosung (im Dreck leben)", "r": "", "s": "Sie <b>lebten<\/b> im Dreck.", "sr": "", "t": "Họ sống trong cảnh bẩn thỉu."}, "enx": {"w": "squalor", "r": "/ˈskwɒlə/", "s": "They did nothing to keep the flat clean and lived in <b>squalor<\/b>.", "sr": "", "t": "Họ chẳng dọn dẹp gì và sống trong cảnh bẩn thỉu."}}, {"en": "blitz", "ipa": "/blɪts/", "pos": "n", "vi": "cuộc tổng dọn dẹp nhanh, “chiến dịch” (khẩu ngữ)", "zh": {"w": "大掃除", "r": "dà sǎochú", "s": "我們把閣樓<b>大掃除<\/b>了一番。", "sr": "Wǒmen bǎ gélóu dà sǎochú le yì fān.", "t": "Chúng tôi tổng vệ sinh gác mái một trận."}, "th": {"w": "ล้างบาง (เก็บกวาดครั้งใหญ่)", "r": "gèp-gwàat khráng yài", "s": "<b>เก็บกวาดครั้งใหญ่<\/b>ห้องใต้หลังคา", "sr": "gèp-gwàat khráng yài hɔ̂ng tâi lǎng-khaa", "t": "Tổng dọn gác mái."}, "de": {"w": "der Großputz", "r": "", "s": "Wir haben auf dem Dachboden <b>Großputz<\/b> gemacht.", "sr": "", "t": "Chúng tôi tổng dọn gác mái."}, "enx": {"w": "blitz", "r": "/blɪts/", "s": "We had a <b>blitz<\/b> on the attic and cleared out years of junk.", "sr": "", "t": "Chúng tôi tổng dọn gác mái, dọn sạch đống đồ cũ nhiều năm."}}, {"en": "odds and ends", "ipa": "/ˌɒdz ən ˈendz/", "pos": "n", "vi": "đồ linh tinh, lặt vặt", "zh": {"w": "零碎東西 (雜物)", "r": "língsuì dōngxi", "s": "抽屜裡都是<b>零碎東西<\/b>。", "sr": "Chōuti lǐ dōu shì língsuì dōngxi.", "t": "Ngăn kéo toàn đồ lặt vặt."}, "th": {"w": "ของจุกจิก", "r": "khɔ̌ɔng jùk-jìk", "s": "ลิ้นชักมีแต่<b>ของจุกจิก<\/b>", "sr": "lín-chák mii tɛ̀ɛ khɔ̌ɔng jùk-jìk", "t": "Ngăn kéo toàn đồ lặt vặt."}, "de": {"w": "der Kleinkram", "r": "", "s": "Die Schublade ist voller <b>Kleinkram<\/b>.", "sr": "", "t": "Ngăn kéo đầy đồ lặt vặt."}, "enx": {"w": "odds and ends", "r": "/ˌɒdz ən ˈendz/", "s": "The drawer is full of <b>odds and ends<\/b>.", "sr": "", "t": "Ngăn kéo đầy đồ linh tinh."}}, {"en": "get rid of", "ipa": "/ˌɡet ˈrɪd əv/", "pos": "v", "vi": "tống khứ, bỏ đi", "zh": {"w": "處理掉 (丟掉)", "r": "diūdiào", "s": "我們把不要的東西都<b>丟掉<\/b>了。", "sr": "Wǒmen bǎ bú yào de dōngxi dōu diūdiào le.", "t": "Chúng tôi vứt hết đồ không cần."}, "th": {"w": "กำจัด (เอาออกไป)", "r": "gam-jàt", "s": "<b>กำจัด<\/b>ของที่ไม่ใช้", "sr": "gam-jàt khɔ̌ɔng thîi mâi chái", "t": "Dọn bỏ đồ không dùng."}, "de": {"w": "loswerden", "r": "", "s": "Wir wollen die alten Sachen <b>loswerden<\/b>.", "sr": "", "t": "Chúng tôi đã tống hết đồ cũ."}, "enx": {"w": "get rid of", "r": "/ˌɡet ˈrɪd əv/", "s": "We managed to <b>get rid of<\/b> all our unwanted things at the jumble sale.", "sr": "", "t": "Chúng tôi đã tống được hết đồ không cần ở buổi bán đồ cũ."}}, {"en": "jumble sale", "ipa": "/ˈdʒʌmbl seɪl/", "pos": "n", "vi": "buổi bán đồ cũ (gây quỹ) (AmE: rummage sale)", "zh": {"w": "二手義賣 (跳蚤市場)", "r": "èrshǒu yìmài", "s": "學校星期六辦<b>二手義賣<\/b>。", "sr": "Xuéxiào xīngqīliù bàn èrshǒu yìmài.", "t": "Thứ Bảy trường tổ chức bán đồ cũ từ thiện."}, "th": {"w": "ขายของมือสอง (การกุศล)", "r": "gaan gù-sǒn", "s": "โรงเรียนจัด<b>ขายของมือสอง<\/b>การกุศล", "sr": "roong-rian jàt khǎai khɔ̌ɔng mʉʉ-sɔ̌ɔng gaan gù-sǒn", "t": "Trường tổ chức bán đồ cũ từ thiện."}, "de": {"w": "der Flohmarkt (Basar)", "r": "", "s": "Die Schule veranstaltet einen <b>Flohmarkt<\/b>.", "sr": "", "t": "Trường tổ chức chợ đồ cũ."}, "enx": {"w": "jumble sale", "r": "/ˈdʒʌmbl seɪl/", "s": "The school is holding a <b>jumble sale<\/b> on Saturday.", "sr": "", "t": "Thứ Bảy trường tổ chức bán đồ cũ gây quỹ."}}, {"en": "loop", "ipa": "/luːp/", "pos": "n", "vi": "quai móc, vòng (ở cổ áo, dây)", "zh": {"w": "掛環 (吊環)", "r": "guàhuán", "s": "用領子後面的<b>掛環<\/b>把外套掛起來。", "sr": "Yòng lǐngzi hòumiàn de guàhuán bǎ wàitào guà qǐlái.", "t": "Dùng quai sau cổ để treo áo khoác."}, "th": {"w": "ห่วง (หูแขวน)", "r": "hùang", "s": "แขวนเสื้อด้วย<b>ห่วง<\/b>ที่คอ", "sr": "khwɛ̌ɛn sʉ̂a dûay hùang thîi khɔɔ", "t": "Treo áo bằng quai ở cổ."}, "de": {"w": "der Aufhänger, -", "r": "", "s": "Häng den Mantel am <b>Aufhänger<\/b> auf!", "sr": "", "t": "Treo áo bằng quai treo!"}, "enx": {"w": "loop", "r": "/luːp/", "s": "Hang your coat up by the <b>loop<\/b> at the back of the collar.", "sr": "", "t": "Treo áo bằng cái quai sau cổ áo."}}, {"en": "crooked", "ipa": "/ˈkrʊkɪd/", "pos": "adj", "vi": "xiêu vẹo, cong lệch; (người) bất lương", "zh": {"w": "歪 (歪斜)", "r": "wāi", "s": "那幅畫<b>歪<\/b>了，扶正一下。", "sr": "Nà fú huà wāi le, fú zhèng yí xià.", "t": "Bức tranh lệch rồi, chỉnh thẳng lại đi."}, "th": {"w": "เบี้ยว (เอียง)", "r": "bîaw", "s": "รูป<b>เบี้ยว<\/b>", "sr": "rûup bîaw", "t": "Bức tranh bị lệch."}, "de": {"w": "schief", "r": "", "s": "Das Bild hängt <b>schief<\/b>.", "sr": "", "t": "Bức tranh treo lệch."}, "enx": {"w": "crooked", "r": "/ˈkrʊkɪd/", "s": "Do straighten that picture – it looks <b>crooked<\/b> from here.", "sr": "", "t": "Chỉnh lại bức tranh đi – nhìn từ đây thấy lệch."}}]}, {"title": "Sửa chữa nhỏ", "words": [{"en": "squeak", "ipa": "/skwiːk/", "pos": "v", "vi": "kêu cót két, kêu chít chít", "zh": {"w": "吱吱響", "r": "zhīzhī xiǎng", "s": "門<b>吱吱響<\/b>，上點油吧。", "sr": "Mén zhīzhī xiǎng, shàng diǎn yóu ba.", "t": "Cửa kêu cót két, tra chút dầu đi."}, "th": {"w": "ดังเอี๊ยดอ๊าด", "r": "dang íat-áat", "s": "ประตู<b>ดังเอี๊ยดอ๊าด<\/b>", "sr": "prà-tuu dang íat-áat", "t": "Cửa kêu cót két."}, "de": {"w": "quietschen", "r": "", "s": "Die Tür <b>quietscht<\/b>.", "sr": "", "t": "Cửa kêu cót két."}, "enx": {"w": "squeak", "r": "/skwiːk/", "s": "I oiled the hinges to stop the door <b>squeak<\/b>ing.", "sr": "", "t": "Tôi tra dầu bản lề cho cửa hết kêu cót két."}}, {"en": "hinge", "ipa": "/hɪndʒ/", "pos": "n", "vi": "bản lề", "zh": {"w": "鉸鏈 (門軸)", "r": "jiǎoliàn", "s": "門的<b>鉸鏈<\/b>要上油了。", "sr": "Mén de jiǎoliàn yào shàng yóu le.", "t": "Bản lề cửa cần tra dầu."}, "th": {"w": "บานพับ", "r": "baan-pháp", "s": "<b>บานพับ<\/b>ประตูต้องหยอดน้ำมัน", "sr": "baan-pháp prà-tuu tɔ̂ng yɔ̀ɔt náam-man", "t": "Bản lề cửa phải tra dầu."}, "de": {"w": "das Scharnier, -e", "r": "", "s": "Die <b>Scharniere<\/b> müssen geölt werden.", "sr": "", "t": "Bản lề cần tra dầu."}, "enx": {"w": "hinge", "r": "/hɪndʒ/", "s": "The door <b>hinges<\/b> need oiling.", "sr": "", "t": "Bản lề cửa cần tra dầu."}}, {"en": "do the trick", "ipa": "/ˌduː ðə ˈtrɪk/", "pos": "phr", "vi": "giải quyết được vấn đề, có hiệu quả", "zh": {"w": "管用 (奏效)", "r": "guǎnyòng", "s": "上點油，也許就<b>管用<\/b>了。", "sr": "Shàng diǎn yóu, yěxǔ jiù guǎnyòng le.", "t": "Tra chút dầu, có khi được."}, "th": {"w": "ได้ผล", "r": "dâi phǒn", "s": "ลองหยอดน้ำมัน อาจ<b>ได้ผล<\/b>", "sr": "lɔɔng yɔ̀ɔt náam-man, àat dâi phǒn", "t": "Thử tra dầu, có thể hiệu quả."}, "de": {"w": "helfen (wirken)", "r": "", "s": "Etwas Öl könnte <b>helfen<\/b>.", "sr": "", "t": "Chút dầu có thể giải quyết được."}, "enx": {"w": "do the trick", "r": "/ˌduː ðə ˈtrɪk/", "s": "Put some oil on that tight nut – that might <b>do the trick<\/b>.", "sr": "", "t": "Tra chút dầu vào con ốc chặt đó – có khi được đấy."}}, {"en": "shovel", "ipa": "/ˈʃʌvl/", "pos": "n/v", "vi": "cái xẻng; xúc", "zh": {"w": "鏟子 (鏟)", "r": "chǎnzi", "s": "他拿<b>鏟子<\/b>把雪鏟掉。", "sr": "Tā ná chǎnzi bǎ xuě chǎn diào.", "t": "Anh ấy lấy xẻng xúc tuyết."}, "th": {"w": "พลั่ว", "r": "phlûa", "s": "ใช้<b>พลั่ว<\/b>ตักหิมะ", "sr": "chái phlûa tàk hì-má", "t": "Dùng xẻng xúc tuyết."}, "de": {"w": "die Schaufel, -n", "r": "", "s": "Er nahm eine <b>Schaufel<\/b> und räumte den Schnee weg.", "sr": "", "t": "Anh ấy lấy xẻng dọn tuyết."}, "enx": {"w": "shovel", "r": "/ˈʃʌvl/", "s": "Mike picked up a <b>shovel<\/b> and cleared the snow from the path.", "sr": "", "t": "Mike cầm xẻng xúc tuyết khỏi lối đi."}}, {"en": "give way", "ipa": "/ˌɡɪv ˈweɪ/", "pos": "v", "vi": "sụp, gãy (dưới sức nặng); nhường đường", "zh": {"w": "塌陷 (垮)", "r": "tāxiàn", "s": "地板爛得差點<b>塌陷<\/b>。", "sr": "Dìbǎn làn de chàdiǎn tāxiàn.", "t": "Sàn mục suýt sập."}, "th": {"w": "ทรุด (พัง)", "r": "sút", "s": "พื้นผุจนเกือบ<b>ทรุด<\/b>", "sr": "phʉ́ʉn phù jon gʉ̀ap sút", "t": "Sàn mục suýt sụp."}, "de": {"w": "nachgeben (einbrechen)", "r": "", "s": "Der morsche Boden könnte <b>nachgeben<\/b>.", "sr": "", "t": "Sàn mục suýt sụp."}, "enx": {"w": "give way", "r": "/ˌɡɪv ˈweɪ/", "s": "The floor is so rotten that it might <b>give way<\/b>.", "sr": "", "t": "Sàn mục đến mức có thể sập."}}, {"en": "safeguard", "ipa": "/ˈseɪfɡɑːd/", "pos": "n/v", "vi": "biện pháp bảo vệ; bảo vệ", "zh": {"w": "保護 (保障)", "r": "bǎozhàng", "s": "戴護目鏡<b>保護<\/b>眼睛。", "sr": "Dài hùmùjìng bǎohù yǎnjing.", "t": "Đeo kính bảo hộ bảo vệ mắt."}, "th": {"w": "ป้องกัน (มาตรการคุ้มครอง)", "r": "pɔ̂ng-gan", "s": "ใส่แว่น<b>ป้องกัน<\/b>ตา", "sr": "sài wɛ̂n pɔ̂ng-gan taa", "t": "Đeo kính bảo vệ mắt."}, "de": {"w": "der Schutz (absichern)", "r": "", "s": "Die Brille dient zum <b>Schutz<\/b> der Augen.", "sr": "", "t": "Kính dùng để bảo vệ mắt."}, "enx": {"w": "safeguard", "r": "/ˈseɪfɡɑːd/", "s": "Wear goggles as a <b>safeguard<\/b> against eye damage.", "sr": "", "t": "Đeo kính bảo hộ để bảo vệ mắt."}}]}, {"title": "Ai làm việc nhà?", "words": [{"en": "give me a hand", "ipa": "/ˌɡɪv mi ə ˈhænd/", "pos": "phr", "vi": "giúp (tôi) một tay (give sb a hand)", "zh": {"w": "幫個忙 (幫一把)", "r": "bāng ge máng", "s": "可以<b>幫個忙<\/b>洗碗嗎？", "sr": "Kěyǐ bāng ge máng xǐ wǎn ma?", "t": "Giúp một tay rửa bát được không?"}, "th": {"w": "ช่วย…หน่อย (ช่วย)", "r": "chûay nɔ̀y", "s": "<b>ช่วย<\/b>ล้างจานหน่อย", "sr": "chûay láang jaan nɔ̀y", "t": "Giúp rửa bát chút."}, "de": {"w": "mit anpacken (helfen)", "r": "", "s": "Kannst du <b>mit anpacken<\/b>?", "sr": "", "t": "Bạn giúp một tay được không?"}, "enx": {"w": "give me a hand", "r": "/ˌɡɪv mi ə ˈhænd/", "s": "Could you <b>give me a hand<\/b> with the washing-up?", "sr": "", "t": "Bạn giúp tôi rửa bát một tay được không?"}}, {"en": "task", "ipa": "/tɑːsk/", "pos": "n", "vi": "nhiệm vụ, phần việc", "zh": {"w": "任務 (工作)", "r": "rènwù", "s": "你今天的<b>任務<\/b>是洗碗。", "sr": "Nǐ jīntiān de rènwù shì xǐ wǎn.", "t": "Nhiệm vụ hôm nay của con là rửa bát."}, "th": {"w": "หน้าที่", "r": "nâa-thîi", "s": "<b>หน้าที่<\/b>วันนี้คือล้างจาน", "sr": "nâa-thîi wan-níi khʉʉ láang jaan", "t": "Nhiệm vụ hôm nay là rửa bát."}, "de": {"w": "die Aufgabe, -n", "r": "", "s": "Deine <b>Aufgabe<\/b> heute ist das Abwaschen.", "sr": "", "t": "Nhiệm vụ hôm nay của con là rửa bát."}, "enx": {"w": "task", "r": "/tɑːsk/", "s": "Your <b>task<\/b> for today is to do the washing-up.", "sr": "", "t": "Nhiệm vụ hôm nay của con là rửa bát."}}, {"en": "charge", "ipa": "/tʃɑːdʒ/", "pos": "v", "vi": "tính tiền, lấy phí", "zh": {"w": "收費", "r": "shōufèi", "s": "他擦窗戶<b>收費<\/b>多少？", "sr": "Tā cā chuānghu shōufèi duōshǎo?", "t": "Anh ấy lau cửa sổ lấy bao nhiêu?"}, "th": {"w": "คิดเงิน (คิดค่า)", "r": "khít ngən", "s": "เช็ดกระจก<b>คิดเงิน<\/b>เท่าไร", "sr": "chét grà-jòk khít ngən thâo-rai", "t": "Lau kính lấy bao nhiêu tiền?"}, "de": {"w": "verlangen (berechnen)", "r": "", "s": "Wie viel <b>verlangt<\/b> er fürs Fensterputzen?", "sr": "", "t": "Anh ấy lấy bao nhiêu tiền lau cửa sổ?"}, "enx": {"w": "charge", "r": "/tʃɑːdʒ/", "s": "How much does he <b>charge<\/b> for cleaning windows?", "sr": "", "t": "Anh ta lấy bao nhiêu tiền lau cửa sổ?"}}, {"en": "when it comes to", "ipa": "/wen ɪt ˈkʌmz tə/", "pos": "phr", "vi": "khi nói đến, về khoản", "zh": {"w": "說到 (一提到)", "r": "shuō dào", "s": "<b>說到<\/b>做家事，他完全不行。", "sr": "Shuō dào zuò jiāshì, tā wánquán bù xíng.", "t": "Nói đến việc nhà thì anh ấy hoàn toàn không được."}, "th": {"w": "พอพูดถึง", "r": "phɔɔ phûut thʉ̌ng", "s": "<b>พอพูดถึง<\/b>งานบ้าน เขาไม่ไหวเลย", "sr": "phɔɔ phûut thʉ̌ng ngaan bâan, khǎo mâi wǎi ləəi", "t": "Nói đến việc nhà thì anh ấy chịu."}, "de": {"w": "wenn es um (wenn es um … geht)", "r": "", "s": "<b>Wenn es um<\/b> Hausarbeit geht, ist er hoffnungslos.", "sr": "", "t": "Khi nói đến việc nhà thì anh ấy vô vọng."}, "enx": {"w": "when it comes to", "r": "/wen ɪt ˈkʌmz tə/", "s": "<b>When it comes to<\/b> housework, he's absolutely hopeless.", "sr": "", "t": "Về khoản việc nhà thì anh ấy hoàn toàn vô dụng."}}, {"en": "get round to", "ipa": "/ˌɡet ˈraʊnd tə/", "pos": "v", "vi": "rốt cuộc cũng làm (việc trì hoãn lâu)", "zh": {"w": "沒空去做 (抽空做)", "r": "chōu chū kòng", "s": "我一直想修籬笆，就是<b>沒空去做<\/b>。", "sr": "Wǒ yìzhí xiǎng xiū líba, jiùshì méi kòng qù zuò.", "t": "Tôi muốn sửa hàng rào mãi mà chưa có thời gian."}, "th": {"w": "หาเวลาทำ", "r": "hǎa wee-laa tham", "s": "ตั้งใจซ่อมรั้วนานแล้วแต่ไม่<b>หาเวลาทำ<\/b>", "sr": "tâng-jai sɔ̂m rúa naan lɛ́ɛo tɛ̀ɛ mâi hǎa wee-laa tham", "t": "Định sửa rào lâu rồi mà chưa làm."}, "de": {"w": "dazu kommen", "r": "", "s": "Ich <b>komme<\/b> einfach nicht dazu, den Zaun zu reparieren.", "sr": "", "t": "Tôi mãi chưa làm được việc sửa hàng rào."}, "enx": {"w": "get round to", "r": "/ˌɡet ˈraʊnd tə/", "s": "I've been meaning to repair that fence for ages, but I never <b>get round to<\/b> it.", "sr": "", "t": "Tôi định sửa hàng rào lâu rồi mà mãi chưa làm."}}, {"en": "high time", "ipa": "/ˌhaɪ ˈtaɪm/", "pos": "phr", "vi": "đã đến lúc (lẽ ra phải làm rồi)", "zh": {"w": "早該 (是時候了)", "r": "zǎo gāi", "s": "客廳<b>早該<\/b>重新裝修了。", "sr": "Kètīng zǎo gāi chóngxīn zhuāngxiū le.", "t": "Phòng khách lẽ ra phải sửa lại từ lâu rồi."}, "th": {"w": "ถึงเวลาแล้ว", "r": "thʉ̌ng wee-laa lɛ́ɛo", "s": "<b>ถึงเวลาแล้ว<\/b>ที่ต้องแต่งห้องใหม่", "sr": "thʉ̌ng wee-laa lɛ́ɛo thîi tɔ̂ng tɛ̀ng hɔ̂ng mài", "t": "Đã đến lúc trang trí lại phòng."}, "de": {"w": "höchste Zeit", "r": "", "s": "Es ist <b>höchste Zeit<\/b>, das Wohnzimmer zu renovieren.", "sr": "", "t": "Đã đến lúc sửa lại phòng khách."}, "enx": {"w": "high time", "r": "/ˌhaɪ ˈtaɪm/", "s": "It's <b>high time<\/b> we redecorated the sitting room.", "sr": "", "t": "Đã đến lúc chúng ta trang trí lại phòng khách rồi."}}]}], "confuse": [{"t": "Mess, squalor, clutter", "words": ["mess", "squalor", "neat and tidy"], "x": "<b>mess<\/b>: bừa bộn (thường ngày, khẩu ngữ: <i>What a mess!<\/i>); <b>squalor<\/b>: bẩn thỉu nghèo khổ (rất nặng); <i>clutter<\/i>: quá nhiều đồ (bài 44). Trái nghĩa: <b>neat and tidy<\/b>, <i>spotless<\/i> (sạch bong)."}, {"t": "Get rid of, throw away, clear out", "words": ["get rid of", "jumble sale", "odds and ends", "blitz"], "x": "<b>get rid of<\/b>: tống khứ (bằng mọi cách – vứt, bán, cho); <i>throw away/out<\/i>: vứt đi; <i>clear out<\/i>: dọn sạch (tủ, phòng). <b>odds and ends<\/b>: đồ lặt vặt; <b>blitz<\/b> (khẩu ngữ): làm dồn một trận."}, {"t": "Squeak, creak, rattle", "words": ["squeak", "hinge"], "x": "<b>squeak<\/b>: tiếng rít cao, ngắn (bản lề khô, chuột); <i>creak<\/i>: kẽo kẹt trầm (sàn gỗ, cầu thang – bài 43); <i>rattle<\/i>: lạch cạch (bài 44). Cách chữa: tra dầu vào <b>hinge<\/b>."}, {"t": "Charge, cost, price", "words": ["charge", "task"], "x": "<b>charge<\/b> (người bán là chủ ngữ): <i>He charges £20 an hour<\/i>; <i>cost<\/i> (vật là chủ ngữ): <i>It costs £20<\/i>; <i>price<\/i> (danh từ). <b>task<\/b>: nhiệm vụ cụ thể; <i>chore<\/i>: việc vặt nhàm chán (bài 38)."}, {"t": "Give way, give in, give up", "words": ["give way", "crooked", "do the trick"], "x": "<b>give way<\/b>: sụp (sàn, cầu) / nhường đường (biển báo <i>Give way<\/i>); <i>give in<\/i>: chịu thua; <i>give up<\/i>: bỏ cuộc. <b>do the trick<\/b>: có tác dụng. <b>crooked<\/b> /ˈkrʊkɪd/: lệch, cong (cũng: bất lương)."}, {"t": "Get round to, get down to, get on with", "words": ["get round to", "when it comes to", "high time"], "x": "<b>get round to<\/b>: rốt cuộc cũng làm (việc trì hoãn); <i>get down to<\/i>: bắt tay nghiêm túc; <i>get on with<\/i>: tiếp tục. <b>It's high time<\/b> + quá khứ (xem ngữ pháp)."}], "grammar": {"en": {"t": "It's (high/about) time + quá khứ; would rather + quá khứ", "lvl": "B2–C1", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Ý nghĩa<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>It's time + <b>to V<\/b><\/td><td>đến giờ làm gì<\/td><td>It's time <b>to clean<\/b> the windows.<\/td><\/tr>\n<tr><td>It's (high/about) time + S + <b>V2<\/b><\/td><td>lẽ ra phải làm rồi (phàn nàn)<\/td><td>It's high time you <b>tidied<\/b> your room!<\/td><\/tr>\n<tr><td>would rather + S + <b>V2<\/b><\/td><td>muốn người khác làm<\/td><td>I'd rather you <b>didn't<\/b> leave your shoes there.<\/td><\/tr>\n<tr><td>would rather + <b>V<\/b><\/td><td>tự mình thích hơn<\/td><td>I'd rather <b>do<\/b> the ironing than the cooking.<\/td><\/tr><\/table>\n<p>Động từ quá khứ ở đây <b>không<\/b> chỉ thời gian quá khứ mà là “giả định” (unreal past) – giống <i>I wish you were here<\/i>.<\/p>"}, "zh": {"t": "該…了 / 早該…了 (đến lúc phải…)", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Mẫu<\/th><th>Ví dụ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>該<\/b> + V + <b>了<\/b><\/td><td>該打掃了。<\/td><td>Đến lúc dọn dẹp rồi.<\/td><\/tr>\n<tr><td>S + <b>該<\/b> + V + <b>了<\/b><\/td><td>你該整理房間了。<\/td><td>Con phải dọn phòng rồi.<\/td><\/tr>\n<tr><td><b>早該<\/b> + V + 了<\/td><td>客廳早該重新裝修了。<\/td><td>Phòng khách lẽ ra phải sửa từ lâu.<\/td><\/tr>\n<tr><td><b>輪到<\/b> + người<\/td><td>這次輪到你洗碗。<\/td><td>Lần này đến lượt bạn rửa bát.<\/td><\/tr><\/table>\n<p>該 cũng = “nên”: 你<b>應該<\/b>/<b>該<\/b>幫媽媽做家事。<\/p>"}, "th": {"t": "ถึงเวลา…แล้ว / ถึงตา…", "lvl": "A2 · Bước 46", "html": "\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>ถึงเวลา<\/b>ทำความสะอาด<b>แล้ว<\/b><\/td><td>Đến lúc dọn dẹp rồi<\/td><\/tr>\n<tr><td><b>ได้เวลา<\/b>นอน<b>แล้ว<\/b><\/td><td>Đến giờ ngủ rồi<\/td><\/tr>\n<tr><td><b>ถึงตา<\/b>เธอล้างจาน<\/td><td>Đến lượt bạn rửa bát<\/td><\/tr>\n<tr><td><b>ผลัดกัน<\/b>ทำ<\/td><td>Thay phiên nhau làm<\/td><\/tr><\/table>\n<p><b>ตา<\/b> ở đây = lượt (trong trò chơi, việc luân phiên), không phải “mắt”.<\/p>"}, "de": {"t": "Es ist Zeit, … zu + Inf. / höchste Zeit", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Mẫu<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>Es ist Zeit, … <b>zu<\/b> + Inf.<\/td><td>Es ist Zeit, die Fenster <b>zu<\/b> putzen.<\/td><\/tr>\n<tr><td>Es ist <b>höchste<\/b> Zeit, …<\/td><td>Es ist höchste Zeit, dein Zimmer auf<b>zu<\/b>räumen!<\/td><\/tr>\n<tr><td>Es wird Zeit, dass…<\/td><td>Es wird Zeit, dass wir renovieren.<\/td><\/tr>\n<tr><td><b>dran sein<\/b> (đến lượt)<\/td><td>Du <b>bist dran<\/b> mit Abwaschen.<\/td><\/tr><\/table>\n<p>Nhớ: động từ tách được đặt <i>zu<\/i> ở giữa: <i>aufzuräumen, abzuwaschen<\/i>.<\/p>"}}, "exercises": {"en": [["It's high time you tidied your room!", "Đã đến lúc con phải dọn phòng rồi đấy!"], ["It's about time we redecorated the sitting room.", "Đã đến lúc ta trang trí lại phòng khách."], ["I'd rather you didn't leave your shoes there.", "Tôi muốn bạn đừng để giày ở đó."], ["I'd rather do the ironing than the cooking.", "Tôi thà ủi đồ còn hơn nấu ăn."], ["Mrs Holden has cleaned the house from top to bottom.", "Bà Holden đã dọn nhà từ trên xuống dưới."], ["This room is in such a mess!", "Phòng này bừa bộn quá!"], ["We managed to get rid of all our unwanted things.", "Chúng tôi đã tống hết đồ không cần."], ["Could you give me a hand with the washing-up?", "Bạn giúp tôi rửa bát một tay được không?"], ["When it comes to housework, he's hopeless.", "Về khoản việc nhà thì anh ấy vô dụng."], ["I never get round to repairing the fence.", "Tôi mãi chưa sửa hàng rào."], ["A drop of oil might do the trick.", "Một giọt dầu có thể giải quyết được."], ["The rotten floor almost gave way.", "Sàn mục suýt sập."]], "zh": [["該打掃了。|Gāi dǎsǎo le.", "Đến lúc dọn dẹp rồi."], ["你該整理房間了。|Nǐ gāi zhěnglǐ fángjiān le.", "Con phải dọn phòng rồi."], ["客廳早該重新裝修了。|Kètīng zǎo gāi chóngxīn zhuāngxiū le.", "Phòng khách lẽ ra phải sửa từ lâu."], ["這次輪到你洗碗。|Zhè cì lún dào nǐ xǐ wǎn.", "Lần này đến lượt bạn rửa bát."], ["這個房間亂七八糟的！|Zhè ge fángjiān luàn qī bā zāo de!", "Phòng này bừa bộn quá!"], ["她把房子從上到下打掃了一遍。|Tā bǎ fángzi cóng shàng dào xià dǎsǎo le yí biàn.", "Bà ấy dọn nhà từ trên xuống dưới."], ["抽屜裡都是零碎東西。|Chōuti lǐ dōu shì língsuì dōngxi.", "Ngăn kéo toàn đồ lặt vặt."], ["那幅畫歪了。|Nà fú huà wāi le.", "Bức tranh bị lệch rồi."], ["門吱吱響，上點油吧。|Mén zhīzhī xiǎng, shàng diǎn yóu ba.", "Cửa kêu cót két, tra chút dầu đi."], ["可以幫個忙嗎？|Kěyǐ bāng ge máng ma?", "Giúp một tay được không?"], ["說到做家事，他完全不行。|Shuō dào zuò jiāshì, tā wánquán bù xíng.", "Nói đến việc nhà thì anh ấy không được."], ["他擦窗戶收費多少？|Tā cā chuānghu shōufèi duōshǎo?", "Anh ấy lau cửa sổ lấy bao nhiêu?"]], "th": [["ถึงเวลาทำความสะอาดแล้ว|thʉ̌ng wee-laa tham khwaam-sà-àat lɛ́ɛo", "Đến lúc dọn dẹp rồi."], ["ได้เวลานอนแล้ว|dâi wee-laa nɔɔn lɛ́ɛo", "Đến giờ ngủ rồi."], ["ถึงตาเธอล้างจาน|thʉ̌ng taa thəə láang jaan", "Đến lượt bạn rửa bát."], ["ผลัดกันทำ|phlàt gan tham", "Thay phiên nhau làm."], ["ทำความสะอาดทั่วทั้งบ้าน|tham khwaam-sà-àat thûa tháng bâan", "Dọn sạch khắp nhà."], ["ห้องนี้เละเทะไปหมด|hɔ̂ng níi lé-thé pai mòt", "Phòng này bừa bãi hết."], ["ลิ้นชักมีแต่ของจุกจิก|lín-chák mii tɛ̀ɛ khɔ̌ɔng jùk-jìk", "Ngăn kéo toàn đồ lặt vặt."], ["รูปเบี้ยว|rûup bîaw", "Bức tranh bị lệch."], ["ประตูดังเอี๊ยดอ๊าด|prà-tuu dang íat-áat", "Cửa kêu cót két."], ["ช่วยล้างจานหน่อย|chûay láang jaan nɔ̀y", "Giúp rửa bát chút."], ["ลองหยอดน้ำมัน อาจได้ผล|lɔɔng yɔ̀ɔt náam-man, àat dâi phǒn", "Thử tra dầu, có thể hiệu quả."], ["พื้นผุจนเกือบทรุด|phʉ́ʉn phù jon gʉ̀ap sút", "Sàn mục suýt sụp."]], "de": [["Es ist Zeit, die Fenster zu putzen.", "Đến lúc lau cửa sổ rồi."], ["Es ist höchste Zeit, dein Zimmer aufzuräumen!", "Đã đến lúc con phải dọn phòng rồi!"], ["Es wird Zeit, dass wir renovieren.", "Đã đến lúc chúng ta sửa sang nhà."], ["Du bist dran mit Abwaschen.", "Đến lượt bạn rửa bát."], ["Sie hat das Haus von oben bis unten geputzt.", "Bà ấy dọn nhà từ trên xuống dưới."], ["Was für ein Chaos!", "Bừa bộn quá!"], ["Die Schublade ist voller Kleinkram.", "Ngăn kéo đầy đồ lặt vặt."], ["Das Bild hängt schief.", "Bức tranh treo lệch."], ["Die Tür quietscht.", "Cửa kêu cót két."], ["Kannst du mit anpacken?", "Bạn giúp một tay được không?"], ["Wie viel verlangt er fürs Fensterputzen?", "Anh ấy lấy bao nhiêu tiền lau cửa sổ?"], ["Ich komme einfach nicht dazu.", "Tôi mãi chưa làm được."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
