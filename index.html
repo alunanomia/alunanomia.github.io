@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ từ vựng 4 ngôn ngữ</title>
+<meta name="description" content="Lộ trình 153 bài học từ vựng theo chủ đề, giải thích bằng tiếng Việt, học cùng lúc tiếng Anh, tiếng Trung (Đài Loan), tiếng Thái và tiếng Đức.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#fff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);--acc:#1f5fbf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:36px 18px 80px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.lg{font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;color:#fff}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0 8px}
+.stats b{display:block;font-size:30px;line-height:1.1}
+.stats span{font-size:13px;color:var(--muted)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 0;max-width:520px}
+.bar i{display:block;height:100%;background:var(--acc)}
+nav.jump{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 0}
+nav.jump a{font-size:14px;text-decoration:none;color:var(--acc);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px}
+h2{font-size:24px;margin:42px 0 2px;scroll-margin-top:12px}
+.desc{color:var(--muted);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.c{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;min-height:74px}
+.c .n{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--soft);color:var(--muted)}
+.c .t{font-weight:600;line-height:1.3}
+.c .s{font-size:13px;color:var(--muted)}
+a.c.on{border-color:var(--acc)}
+a.c.on .n{background:var(--acc);color:#fff}
+a.c.on:hover{background:light-dark(#f2f6fd,#1b2a42)}
+div.c{opacity:.62}
+.soon{font-size:12px;color:var(--muted)}
+footer{margin-top:56px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Sổ từ vựng 4 ngôn ngữ</h1>
+<p class="lead">153 bài học từ vựng theo chủ đề, đi từ cơ bản đến C1–C2. Giải thích bằng tiếng Việt; mỗi bài có câu ví dụ cho từng từ, ngữ pháp, nhóm từ dễ nhầm, bài dịch và phát âm.</p>
+<div class="langs"><span class="lg" style="background:#1f5fbf">English</span><span class="lg" style="background:#c2362b">中文 (台灣)</span><span class="lg" style="background:#7a3fb0">ไทย</span><span class="lg" style="background:#1d7a46">Deutsch</span></div>
+<div class="stats"><div><b id="done">0</b><span>bài đã có</span></div><div><b>153</b><span>bài trong lộ trình</span></div><div><b>5</b><span>cấp độ</span></div></div>
+<div class="bar"><i id="prog" style="width:0"></i></div>
+<nav class="jump" id="jump"></nav>
+<div id="levels"></div>
+<footer>Câu ví dụ, giải thích và bài tập được viết mới. Danh sách từ dựa trên ba tài liệu học tập; nội dung sách gốc không được đăng lại tại đây.</footer>
+</main>
+<script>
+{
+const D={"levels": [{"name": "Cấp 1 · Cơ bản", "desc": "Đời sống hằng ngày · sách 5000 từ", "items": [[1, "Cơ thể người", ""], [2, "Gia đình và nhà ở", ""], [3, "Trong nhà (1): vườn, phòng khách, phòng tắm", ""], [4, "Trong nhà (2): phòng thay đồ, việc nhà, phòng ngủ, bếp", ""], [5, "Món ăn", ""], [6, "Rau củ và trái cây", ""], [7, "Màu sắc, số, hình học, ngày tháng", ""], [8, "Nhà hàng và nấu ăn", ""], [9, "Trường học và sách", ""], [10, "Động vật (1): sở thú, thú cưng, nông trại", ""], [11, "Động vật (2): biển, hoang dã, côn trùng, chim", ""], [12, "Thiên nhiên và thời tiết", ""]]}, {"name": "Cấp 2 · Thường gặp", "desc": "Ngoài xã hội · sách 5000 từ", "items": [[13, "Nghề nghiệp", ""], [14, "Thể thao", ""], [15, "Âm nhạc và biểu diễn", ""], [16, "Dụng cụ và máy móc", ""], [17, "Bệnh viện và bệnh tật", ""], [18, "Vui chơi ngoài trời", ""], [19, "Công trường và nhà máy", ""], [20, "Thành phố và đường phố", ""], [21, "Giao thông và xe cộ", ""], [22, "Sân bay, nhà ga, bến cảng", ""], [23, "Mua sắm và dịch vụ", ""], [24, "Ngân hàng, bưu điện, khách sạn", ""], [25, "Hành động", ""], [26, "Cảm xúc và từ trái nghĩa", ""], [27, "Thế giới: vũ trụ, châu lục, quốc gia", ""], [28, "Trẻ em, lễ hội, toán học", ""]]}, {"name": "Cấp 3 · Mở rộng", "desc": "B1–B2 · sách Vĩnh Bá", "items": [[29, "Ẩm thực", "Food · 1/7"], [30, "Ẩm thực", "Food · 2/7"], [31, "Ẩm thực", "Food · 3/7"], [32, "Ẩm thực", "Food · 4/7"], [33, "Ẩm thực", "Food · 5/7"], [34, "Ẩm thực", "Food · 6/7"], [35, "Ẩm thực", "Food · 7/7"], [36, "Quần áo", "Clothing · 1/4"], [37, "Quần áo", "Clothing · 2/4"], [38, "Quần áo", "Clothing · 3/4"], [39, "Quần áo", "Clothing · 4/4"], [40, "Nhà cửa", "Places to Live · 1/10"], [41, "Nhà cửa", "Places to Live · 2/10"], [42, "Nhà cửa", "Places to Live · 3/10"], [43, "Nhà cửa", "Places to Live · 4/10"], [44, "Nhà cửa", "Places to Live · 5/10"], [45, "Nhà cửa", "Places to Live · 6/10"], [46, "Nhà cửa", "Places to Live · 7/10"], [47, "Nhà cửa", "Places to Live · 8/10"], [48, "Nhà cửa", "Places to Live · 9/10"], [49, "Nhà cửa", "Places to Live · 10/10"], [50, "Mua sắm", "Shops & Shopping · 1/4"], [51, "Mua sắm", "Shops & Shopping · 2/4"], [52, "Mua sắm", "Shops & Shopping · 3/4"], [53, "Mua sắm", "Shops & Shopping · 4/4"], [54, "Kỳ nghỉ", "Holidays · 1/2"], [55, "Kỳ nghỉ", "Holidays · 2/2"], [56, "Động vật", "Animals · 1/4"], [57, "Động vật", "Animals · 2/4"], [58, "Động vật", "Animals · 3/4"], [59, "Động vật", "Animals · 4/4"], [60, "Thể thao", "Sports · 1/4"], [61, "Thể thao", "Sports · 2/4"], [62, "Thể thao", "Sports · 3/4"], [63, "Thể thao", "Sports · 4/4"], [64, "Bóng đá", "Football · 1/2"], [65, "Bóng đá", "Football · 2/2"], [66, "Sức khỏe và y tế", "Health & Medicine · 1/12"], [67, "Sức khỏe và y tế", "Health & Medicine · 2/12"], [68, "Sức khỏe và y tế", "Health & Medicine · 3/12"], [69, "Sức khỏe và y tế", "Health & Medicine · 4/12"], [70, "Sức khỏe và y tế", "Health & Medicine · 5/12"], [71, "Sức khỏe và y tế", "Health & Medicine · 6/12"], [72, "Sức khỏe và y tế", "Health & Medicine · 7/12"], [73, "Sức khỏe và y tế", "Health & Medicine · 8/12"], [74, "Sức khỏe và y tế", "Health & Medicine · 9/12"], [75, "Sức khỏe và y tế", "Health & Medicine · 10/12"], [76, "Sức khỏe và y tế", "Health & Medicine · 11/12"], [77, "Sức khỏe và y tế", "Health & Medicine · 12/12"], [78, "Giáo dục", "Education · 1/12"], [79, "Giáo dục", "Education · 2/12"], [80, "Giáo dục", "Education · 3/12"], [81, "Giáo dục", "Education · 4/12"], [82, "Giáo dục", "Education · 5/12"], [83, "Giáo dục", "Education · 6/12"], [84, "Giáo dục", "Education · 7/12"], [85, "Giáo dục", "Education · 8/12"], [86, "Giáo dục", "Education · 9/12"], [87, "Giáo dục", "Education · 10/12"], [88, "Giáo dục", "Education · 11/12"], [89, "Giáo dục", "Education · 12/12"], [90, "Âm nhạc", "Music · 1/2"], [91, "Âm nhạc", "Music · 2/2"], [92, "Phim ảnh", "Films · 1/2"], [93, "Phim ảnh", "Films · 2/2"], [94, "Du lịch hàng không và đường biển", "Air & Sea Travel · 1/3"], [95, "Du lịch hàng không và đường biển", "Air & Sea Travel · 2/3"], [96, "Du lịch hàng không và đường biển", "Air & Sea Travel · 3/3"], [97, "Lái xe", "Motoring · 1/2"], [98, "Lái xe", "Motoring · 2/2"]]}, {"name": "Cấp 4 · Nâng cao", "desc": "B2–C1 · sách Vĩnh Bá", "items": [[99, "Việc làm", "Jobs & Employment · 1/6"], [100, "Việc làm", "Jobs & Employment · 2/6"], [101, "Việc làm", "Jobs & Employment · 3/6"], [102, "Việc làm", "Jobs & Employment · 4/6"], [103, "Việc làm", "Jobs & Employment · 5/6"], [104, "Việc làm", "Jobs & Employment · 6/6"], [105, "Tiền và ngân hàng", "Money & Banking · 1/3"], [106, "Tiền và ngân hàng", "Money & Banking · 2/3"], [107, "Tiền và ngân hàng", "Money & Banking · 3/3"], [108, "Truyền thông", "The Media · 1/3"], [109, "Truyền thông", "The Media · 2/3"], [110, "Truyền thông", "The Media · 3/3"], [111, "Máy tính", "Computers · 1/2"], [112, "Máy tính", "Computers · 2/2"], [113, "Sân khấu", "Theatre & Actors · 1/2"], [114, "Sân khấu", "Theatre & Actors · 2/2"], [115, "Con người và môi trường", "Man & Environment · 1/2"], [116, "Con người và môi trường", "Man & Environment · 2/2"], [117, "Tội phạm và hình phạt", "Crime & Punishment · 1/9"], [118, "Tội phạm và hình phạt", "Crime & Punishment · 2/9"], [119, "Tội phạm và hình phạt", "Crime & Punishment · 3/9"], [120, "Tội phạm và hình phạt", "Crime & Punishment · 4/9"], [121, "Tội phạm và hình phạt", "Crime & Punishment · 5/9"], [122, "Tội phạm và hình phạt", "Crime & Punishment · 6/9"], [123, "Tội phạm và hình phạt", "Crime & Punishment · 7/9"], [124, "Tội phạm và hình phạt", "Crime & Punishment · 8/9"], [125, "Tội phạm và hình phạt", "Crime & Punishment · 9/9"], [126, "Quân đội", "Army · 1/2"], [127, "Quân đội", "Army · 2/2"]]}, {"name": "Cấp 5 · C1–C2", "desc": "sách Destination C1 & C2", "items": [[128, "Tư duy và học tập", "Thinking and learning · A: từ theo chủ đề"], [129, "Tư duy và học tập", "Thinking and learning · B: cụm từ, thành ngữ"], [130, "Thay đổi và công nghệ", "Change and technology · A: từ theo chủ đề"], [131, "Thay đổi và công nghệ", "Change and technology · B: cụm từ, thành ngữ"], [132, "Thời gian và công việc", "Time and work · A: từ theo chủ đề"], [133, "Thời gian và công việc", "Time and work · B: cụm từ, thành ngữ"], [134, "Di chuyển và giao thông", "Movement and transport · A: từ theo chủ đề"], [135, "Di chuyển và giao thông", "Movement and transport · B: cụm từ, thành ngữ"], [136, "Giao tiếp và truyền thông", "Communication and the media · A: từ theo chủ đề"], [137, "Giao tiếp và truyền thông", "Communication and the media · B: cụm từ, thành ngữ"], [138, "Cơ hội và tự nhiên", "Chance and nature · A: từ theo chủ đề"], [139, "Cơ hội và tự nhiên", "Chance and nature · B: cụm từ, thành ngữ"], [140, "Số lượng và tiền bạc", "Quantity and money · A: từ theo chủ đề"], [141, "Số lượng và tiền bạc", "Quantity and money · B: cụm từ, thành ngữ"], [142, "Vật liệu và công trình", "Materials and the built environment · A: từ theo chủ đề"], [143, "Vật liệu và công trình", "Materials and the built environment · B: cụm từ, thành ngữ"], [144, "Phản ứng và sức khỏe", "Reactions and health · A: từ theo chủ đề"], [145, "Phản ứng và sức khỏe", "Reactions and health · B: cụm từ, thành ngữ"], [146, "Quyền lực và vấn đề xã hội", "Power and social issues · A: từ theo chủ đề"], [147, "Quyền lực và vấn đề xã hội", "Power and social issues · B: cụm từ, thành ngữ"], [148, "Chất lượng và nghệ thuật", "Quality and the arts · A: từ theo chủ đề"], [149, "Chất lượng và nghệ thuật", "Quality and the arts · B: cụm từ, thành ngữ"], [150, "Các mối quan hệ", "Relationships and people · A: từ theo chủ đề"], [151, "Các mối quan hệ", "Relationships and people · B: cụm từ, thành ngữ"], [152, "Sở thích và giải trí", "Preference and leisure activities · A: từ theo chủ đề"], [153, "Sở thích và giải trí", "Preference and leisure activities · B: cụm từ, thành ngữ"]]}], "ready": [1]};
+const ready=new Set(D.ready);
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;
+document.getElementById("done").textContent=D.ready.length;
+document.getElementById("prog").style.width=(D.ready.length/153*100)+"%";
+document.getElementById("jump").innerHTML=D.levels.map((l,i)=>`<a href="#lv${i+1}">${l.name}</a>`).join("");
+document.getElementById("levels").innerHTML=D.levels.map((l,i)=>`<h2 id="lv${i+1}">${l.name}</h2><p class="desc">${l.desc} · ${l.items.length} bài</p><div class="grid">`+
+  l.items.map(([n,t,s])=>ready.has(n)
+    ?`<a class="c on" href="${f(n)}"><span class="n">${n}</span><span><span class="t">${t}</span><br><span class="s">${s||"Sẵn sàng"}</span></span></a>`
+    :`<div class="c"><span class="n">${n}</span><span><span class="t">${t}</span><br><span class="s">${s?s+" · ":""}<span class="soon">sắp có</span></span></span></div>`).join("")+`</div>`).join("");
+}
+</script>
+</body>
+</html>
