@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 34 – Ẩm thực (6/7): Sơ chế</title>
+<meta name="claude:search" content="Bài học từ vựng Ẩm thực (6/7): Sơ chế với khoảng 22 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 34, "title": "Ẩm thực (6/7): Sơ chế", "en_title": "Food · 6/7 (Preparing food)", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 44 (Cooking). Ví dụ, giải thích và bài tập được viết mới.", "review": [32, 33]}, "sections": [{"title": "Thao tác trong bếp", "words": [{"en": "soak", "ipa": "/səʊk/", "pos": "v", "vi": "ngâm (trong nước)", "zh": {"w": "泡 (浸泡)", "r": "pào (jìnpào)", "s": "豆子要先<b>泡<\/b>一個晚上。", "sr": "Dòuzi yào xiān pào yí ge wǎnshang.", "t": "Đậu phải ngâm qua một đêm trước."}, "th": {"w": "แช่", "r": "chɛ̂ɛ", "s": "<b>แช่<\/b>ถั่วไว้ทั้งคืน", "sr": "chɛ̂ɛ thùa wái tháng khʉʉn", "t": "Ngâm đậu cả đêm."}, "de": {"w": "einweichen", "r": "", "s": "Die Bohnen über Nacht <b>einweichen<\/b>.", "sr": "", "t": "Ngâm đậu qua đêm."}, "enx": {"w": "soak", "r": "/səʊk/", "s": "<b>Soak<\/b> the beans overnight before cooking.", "sr": "", "t": "Ngâm đậu qua đêm trước khi nấu."}}, {"en": "squeeze", "ipa": "/skwiːz/", "pos": "v", "vi": "vắt, bóp", "zh": {"w": "擠 (擠汁)", "r": "jǐ", "s": "在麵上<b>擠<\/b>半顆檸檬。", "sr": "Zài miàn shàng jǐ bàn kē níngméng.", "t": "Vắt nửa quả chanh lên mì."}, "th": {"w": "บีบ (คั้น)", "r": "bìip (khán)", "s": "<b>บีบ<\/b>มะนาวครึ่งลูก", "sr": "bìip má-naao khrʉ̂ng lûuk", "t": "Vắt nửa quả chanh."}, "de": {"w": "auspressen", "r": "", "s": "Eine halbe Limette <b>auspressen<\/b>.", "sr": "", "t": "Vắt nửa quả chanh."}, "enx": {"w": "squeeze", "r": "/skwiːz/", "s": "<b>Squeeze<\/b> half a lime over the noodles.", "sr": "", "t": "Vắt nửa quả chanh lên mì."}}, {"en": "crush", "ipa": "/krʌʃ/", "pos": "v", "vi": "đập dập, nghiền nát; làm bẹp", "zh": {"w": "壓碎 (拍碎)", "r": "yāsuì (pāisuì)", "s": "用刀背把蒜<b>拍碎<\/b>。", "sr": "Yòng dāobèi bǎ suàn pāisuì.", "t": "Dùng sống dao đập dập tỏi."}, "th": {"w": "ทุบ (บด)", "r": "thúp", "s": "<b>ทุบ<\/b>กระเทียมสองกลีบ", "sr": "thúp grà-thiam sɔ̌ɔng glìip", "t": "Đập dập hai tép tỏi."}, "de": {"w": "zerdrücken", "r": "", "s": "Zwei Knoblauchzehen <b>zerdrücken<\/b>.", "sr": "", "t": "Đập dập hai tép tỏi."}, "enx": {"w": "crush", "r": "/krʌʃ/", "s": "<b>Crush<\/b> two cloves of garlic with the side of the knife.", "sr": "", "t": "Đập dập hai tép tỏi bằng sống dao."}}, {"en": "crack", "ipa": "/kræk/", "pos": "v", "vi": "đập vỡ (vỏ); làm nứt", "zh": {"w": "打破 (敲開)", "r": "dǎpò (qiāokāi)", "s": "把蛋<b>敲開<\/b>放進碗裡。", "sr": "Bǎ dàn qiāokāi fàng jìn wǎn lǐ.", "t": "Đập trứng cho vào bát."}, "th": {"w": "ตอก (ไข่)", "r": "tɔ̀ɔk", "s": "ตอก<b>ไข่<\/b>ใส่ชาม", "sr": "tɔ̀ɔk khài sài chaam", "t": "Đập trứng vào bát."}, "de": {"w": "aufschlagen", "r": "", "s": "Die Eier in eine Schüssel <b>aufschlagen<\/b>.", "sr": "", "t": "Đập trứng vào bát."}, "enx": {"w": "crack", "r": "/kræk/", "s": "<b>Crack<\/b> the eggs into a bowl.", "sr": "", "t": "Đập trứng vào bát."}}, {"en": "trim", "ipa": "/trɪm/", "pos": "v", "vi": "cắt tỉa, lọc bỏ (mỡ, phần thừa)", "zh": {"w": "修掉 (去掉)", "r": "xiūdiào", "s": "先把肥肉<b>修掉<\/b>。", "sr": "Xiān bǎ féiròu xiūdiào.", "t": "Lọc bỏ phần mỡ trước."}, "th": {"w": "ตัด (เล็มออก)", "r": "lem ɔ̀ɔk", "s": "<b>ตัด<\/b>มันหมูออกก่อนทอด", "sr": "tàt man mǔu ɔ̀ɔk gɔ̀ɔn thɔ̂ɔt", "t": "Cắt bỏ mỡ heo trước khi chiên."}, "de": {"w": "entfernen (parieren)", "r": "", "s": "Das Fett vom Fleisch <b>entfernen<\/b>.", "sr": "", "t": "Lọc bỏ mỡ khỏi thịt."}, "enx": {"w": "trim", "r": "/trɪm/", "s": "<b>Trim<\/b> the fat off the pork before you fry it.", "sr": "", "t": "Lọc bỏ mỡ khỏi thịt heo trước khi chiên."}}, {"en": "carve", "ipa": "/kɑːv/", "pos": "v", "vi": "lạng, xẻ (thịt quay); chạm khắc", "zh": {"w": "切 (切肉片)", "r": "qiē ròupiàn", "s": "爸爸負責<b>切<\/b>烤雞。", "sr": "Bàba fùzé qiē kǎojī.", "t": "Bố phụ trách xẻ gà quay."}, "th": {"w": "แล่ (หั่นเนื้อ)", "r": "lɛ̂ɛ", "s": "พ่อ<b>แล่<\/b>ไก่งวง", "sr": "phɔ̂ɔ lɛ̂ɛ gài-nguang", "t": "Bố xẻ gà tây."}, "de": {"w": "tranchieren (aufschneiden)", "r": "", "s": "Papa <b>tranchiert<\/b> den Truthahn.", "sr": "", "t": "Bố xẻ gà tây."}, "enx": {"w": "carve", "r": "/kɑːv/", "s": "Dad always <b>carves<\/b> the turkey at Christmas.", "sr": "", "t": "Bố luôn là người xẻ gà tây vào dịp Giáng sinh."}}, {"en": "scald", "ipa": "/skɔːld/", "pos": "v", "vi": "làm bỏng (nước sôi, hơi nóng)", "zh": {"w": "燙傷", "r": "tàngshāng", "s": "小心別被蒸氣<b>燙傷<\/b>。", "sr": "Xiǎoxīn bié bèi zhēngqì tàngshāng.", "t": "Cẩn thận kẻo bị hơi nước làm bỏng."}, "th": {"w": "ลวก (น้ำร้อนลวก)", "r": "lûak", "s": "ระวัง<b>น้ำร้อนลวก<\/b>มือ", "sr": "rá-wang náam-rɔ́ɔn lûak mʉʉ", "t": "Coi chừng nước sôi làm bỏng tay."}, "de": {"w": "sich verbrühen", "r": "", "s": "Pass auf, dass du dich nicht <b>verbrühst<\/b>!", "sr": "", "t": "Cẩn thận kẻo bị bỏng!"}, "enx": {"w": "scald", "r": "/skɔːld/", "s": "Be careful not to <b>scald<\/b> yourself with the steam.", "sr": "", "t": "Cẩn thận kẻo bị hơi nước làm bỏng."}}, {"en": "squirt", "ipa": "/skwɜːt/", "pos": "v", "vi": "phun, xịt (một tia chất lỏng)", "zh": {"w": "擠 (噴)", "r": "jǐ (pēn)", "s": "他在薯條上<b>擠<\/b>了番茄醬。", "sr": "Tā zài shǔtiáo shàng jǐ le fānqiéjiàng.", "t": "Anh ấy bóp tương cà lên khoai chiên."}, "th": {"w": "พ่น (ฉีด)", "r": "phôn", "s": "ซอส<b>พ่น<\/b>ออกมา", "sr": "sɔ́ɔt phôn ɔ̀ɔk maa", "t": "Nước sốt phụt ra."}, "de": {"w": "spritzen", "r": "", "s": "Er <b>spritzte<\/b> Ketchup auf die Pommes.", "sr": "", "t": "Anh ấy xịt tương cà lên khoai chiên."}, "enx": {"w": "squirt", "r": "/skwɜːt/", "s": "He <b>squirt<\/b>ed some ketchup onto his chips.", "sr": "", "t": "Anh ấy xịt ít tương cà lên khoai tây chiên."}}, {"en": "set", "ipa": "/set/", "pos": "v", "vi": "(thạch, kem) đông lại, đặc lại", "zh": {"w": "凝固", "r": "nínggù", "s": "果凍放冰箱等它<b>凝固<\/b>。", "sr": "Guǒdòng fàng bīngxiāng děng tā nínggù.", "t": "Để thạch vào tủ lạnh chờ nó đông."}, "th": {"w": "แข็งตัว (เซ็ตตัว)", "r": "khɛ̌ng tua", "s": "รอให้วุ้น<b>แข็งตัว<\/b>", "sr": "rɔɔ hâi wún khɛ̌ng tua", "t": "Chờ thạch đông lại."}, "de": {"w": "fest werden", "r": "", "s": "Das Gelee muss <b>fest werden<\/b>.", "sr": "", "t": "Thạch phải đông lại."}, "enx": {"w": "set", "r": "/set/", "s": "Leave the jelly in the fridge until it <b>sets<\/b>.", "sr": "", "t": "Để thạch trong tủ lạnh đến khi đông lại."}}, {"en": "stiff", "ipa": "/stɪf/", "pos": "adj", "vi": "cứng, đặc (beat until stiff: đánh bông cứng)", "zh": {"w": "硬性發泡 (打到硬)", "r": "yìngxìng fāpào", "s": "蛋白要打到<b>硬性發泡<\/b>。", "sr": "Dànbái yào dǎ dào yìngxìng fāpào.", "t": "Lòng trắng phải đánh đến bông cứng."}, "th": {"w": "ตั้งยอด (แข็ง)", "r": "tâng yɔ̂ɔt", "s": "ตีไข่ขาวจน<b>ตั้งยอด<\/b>", "sr": "tii khài-khǎao jon tâng yɔ̂ɔt", "t": "Đánh lòng trắng đến khi dựng chóp."}, "de": {"w": "steif", "r": "", "s": "Das Eiweiß <b>steif<\/b> schlagen.", "sr": "", "t": "Đánh bông cứng lòng trắng."}, "enx": {"w": "stiff", "r": "/stɪf/", "s": "Beat the egg whites until they are <b>stiff<\/b>.", "sr": "", "t": "Đánh lòng trắng đến khi bông cứng."}}]}, {"title": "Các phần của thực phẩm", "words": [{"en": "rind", "ipa": "/raɪnd/", "pos": "n", "vi": "vỏ (chanh, cam, phô mai, thịt xông khói)", "zh": {"w": "皮 (果皮)", "r": "pí (guǒpí)", "s": "加一顆檸檬的<b>皮<\/b>屑。", "sr": "Jiā yì kē níngméng de pí xiè.", "t": "Thêm vỏ bào của một quả chanh."}, "th": {"w": "ผิว (ผิวมะนาว)", "r": "phǐw", "s": "ขูด<b>ผิวมะนาว<\/b>", "sr": "khùut phǐw má-naao", "t": "Bào vỏ chanh."}, "de": {"w": "die Schale, -n", "r": "", "s": "Die <b>Schale<\/b> einer Zitrone reiben.", "sr": "", "t": "Bào vỏ một quả chanh."}, "enx": {"w": "rind", "r": "/raɪnd/", "s": "Add the grated <b>rind<\/b> of one lemon.", "sr": "", "t": "Thêm vỏ bào của một quả chanh."}}, {"en": "crust", "ipa": "/krʌst/", "pos": "n", "vi": "vỏ bánh mì; lớp vỏ cứng", "zh": {"w": "麵包邊 (硬皮)", "r": "miànbāo biān", "s": "我兒子不吃<b>麵包邊<\/b>。", "sr": "Wǒ érzi bù chī miànbāo biān.", "t": "Con trai tôi không ăn vỏ bánh mì."}, "th": {"w": "ขอบขนมปัง", "r": "khɔ̀ɔp khà-nǒm-pang", "s": "ลูกไม่กิน<b>ขอบขนมปัง<\/b>", "sr": "lûuk mâi gin khɔ̀ɔp khà-nǒm-pang", "t": "Con không ăn vỏ bánh mì."}, "de": {"w": "die Kruste, -n (die Rinde)", "r": "", "s": "Mein Sohn isst die <b>Kruste<\/b> nicht.", "sr": "", "t": "Con trai tôi không ăn vỏ bánh mì."}, "enx": {"w": "crust", "r": "/krʌst/", "s": "My son cuts the <b>crusts<\/b> off his sandwiches.", "sr": "", "t": "Con trai tôi cắt bỏ vỏ bánh sandwich."}}, {"en": "pod", "ipa": "/pɒd/", "pos": "n", "vi": "quả (đậu), vỏ đậu", "zh": {"w": "豆莢", "r": "dòujiá", "s": "把豌豆從<b>豆莢<\/b>裡剝出來。", "sr": "Bǎ wāndòu cóng dòujiá lǐ bāo chūlái.", "t": "Bóc đậu Hà Lan ra khỏi vỏ."}, "th": {"w": "ฝัก", "r": "fàk", "s": "แกะถั่วออกจาก<b>ฝัก<\/b>", "sr": "gɛ̀ thùa ɔ̀ɔk jàak fàk", "t": "Bóc đậu ra khỏi vỏ."}, "de": {"w": "die Schote, -n", "r": "", "s": "Die Erbsen aus der <b>Schote<\/b> holen.", "sr": "", "t": "Bóc đậu ra khỏi vỏ."}, "enx": {"w": "pod", "r": "/pɒd/", "s": "Take the peas out of their <b>pods<\/b>.", "sr": "", "t": "Bóc hạt đậu Hà Lan ra khỏi vỏ."}}, {"en": "stone", "ipa": "/stəʊn/", "pos": "n", "vi": "hạt cứng (anh đào, mận, xoài) (pip: hạt nhỏ)", "zh": {"w": "核 (果核)", "r": "hé", "s": "先把櫻桃的<b>核<\/b>去掉。", "sr": "Xiān bǎ yīngtáo de hé qùdiào.", "t": "Bỏ hạt anh đào trước."}, "th": {"w": "เมล็ด (เม็ดใหญ่)", "r": "má-lét", "s": "เอา<b>เมล็ด<\/b>เชอร์รี่ออกก่อน", "sr": "ao má-lét chəə-rîi ɔ̀ɔk gɔ̀ɔn", "t": "Bỏ hạt anh đào trước."}, "de": {"w": "der Kern, -e (der Stein)", "r": "", "s": "Erst die <b>Kerne<\/b> aus den Kirschen entfernen.", "sr": "", "t": "Bỏ hạt anh đào trước."}, "enx": {"w": "stone", "r": "/stəʊn/", "s": "Take the <b>stones<\/b> out of the cherries first.", "sr": "", "t": "Bỏ hạt anh đào trước."}}, {"en": "grease", "ipa": "/ɡriːs/", "pos": "n", "vi": "mỡ, dầu mỡ (greasy: nhiều dầu mỡ)", "zh": {"w": "油脂 (油)", "r": "yóuzhī", "s": "這種紙可以防<b>油脂<\/b>滲透。", "sr": "Zhè zhǒng zhǐ kěyǐ fáng yóuzhī shèntòu.", "t": "Loại giấy này chống dầu mỡ thấm."}, "th": {"w": "คราบมัน (ไขมัน)", "r": "khráap man", "s": "กระดาษนี้กัน<b>คราบมัน<\/b>", "sr": "grà-dàat níi gan khráap man", "t": "Giấy này chống thấm dầu mỡ."}, "de": {"w": "das Fett", "r": "", "s": "Das Papier lässt kein <b>Fett<\/b> durch.", "sr": "", "t": "Giấy này không để mỡ thấm qua."}, "enx": {"w": "grease", "r": "/ɡriːs/", "s": "This paper stops <b>grease<\/b> from getting through.", "sr": "", "t": "Loại giấy này ngăn dầu mỡ thấm qua."}}]}, {"title": "Đơn vị và số lượng", "words": [{"en": "rasher", "ipa": "/ˈræʃə/", "pos": "n", "vi": "lát (thịt xông khói)", "zh": {"w": "片 (一片培根)", "r": "piàn", "s": "兩個蛋和三<b>片<\/b>培根。", "sr": "Liǎng ge dàn hé sān piàn péigēn.", "t": "Hai quả trứng và ba lát thịt xông khói."}, "th": {"w": "ชิ้น (เบคอนสามชิ้น)", "r": "chín", "s": "ไข่สองฟอง<b>เบคอนสามชิ้น<\/b>", "sr": "khài sɔ̌ɔng fɔɔng bee-khɔ̂n sǎam chín", "t": "Hai trứng, ba miếng thịt xông khói."}, "de": {"w": "die Scheibe, -n (Speck)", "r": "", "s": "Zwei Eier und drei <b>Scheiben<\/b> Speck.", "sr": "", "t": "Hai trứng và ba lát thịt xông khói."}, "enx": {"w": "rasher", "r": "/ˈræʃə/", "s": "I'll have two eggs and three <b>rashers<\/b> of bacon.", "sr": "", "t": "Cho tôi hai quả trứng và ba lát thịt xông khói."}}, {"en": "bunch", "ipa": "/bʌntʃ/", "pos": "n", "vi": "chùm, nải, bó", "zh": {"w": "串 (一串、一把)", "r": "chuàn", "s": "一<b>串<\/b>葡萄、一把香蕉。", "sr": "Yí chuàn pútáo, yì bǎ xiāngjiāo.", "t": "Một chùm nho, một nải chuối."}, "th": {"w": "พวง (หวี)", "r": "phuang (wǐi)", "s": "องุ่นพวงหนึ่งกล้วย<b>หวี<\/b>หนึ่ง", "sr": "à-ngùn phuang nʉ̀ng, glûay wǐi nʉ̀ng", "t": "Một chùm nho, một nải chuối."}, "de": {"w": "die Traube / das Bund", "r": "", "s": "Eine <b>Traube<\/b> und ein Bund Petersilie.", "sr": "", "t": "Một chùm nho và một bó mùi tây."}, "enx": {"w": "bunch", "r": "/bʌntʃ/", "s": "A <b>bunch<\/b> of grapes and a bunch of bananas, please.", "sr": "", "t": "Cho một chùm nho và một nải chuối."}}, {"en": "batch", "ipa": "/bætʃ/", "pos": "n", "vi": "mẻ (bánh), lô (hàng)", "zh": {"w": "批 (一批、一爐)", "r": "pī", "s": "第二<b>批<\/b>餅乾烤得好多了。", "sr": "Dì èr pī bǐnggān kǎo de hǎo duō le.", "t": "Mẻ bánh quy thứ hai nướng ngon hơn nhiều."}, "th": {"w": "ชุด (รอบ)", "r": "chút", "s": "คุกกี้<b>ชุด<\/b>ที่สองดีกว่า", "sr": "khúk-gîi chút thîi sɔ̌ɔng dii gwàa", "t": "Mẻ bánh thứ hai ngon hơn."}, "de": {"w": "die Ladung (das Blech)", "r": "", "s": "Die zweite <b>Ladung<\/b> Kekse war besser.", "sr": "", "t": "Mẻ bánh quy thứ hai ngon hơn."}, "enx": {"w": "batch", "r": "/bætʃ/", "s": "The second <b>batch<\/b> of cookies came out much better.", "sr": "", "t": "Mẻ bánh quy thứ hai ngon hơn hẳn."}}, {"en": "portion", "ipa": "/ˈpɔːʃn/", "pos": "n", "vi": "phần (ăn); phần, tỷ lệ", "zh": {"w": "份 (份量)", "r": "fèn (fènliàng)", "s": "這裡<b>份量<\/b>很大，我們分一份吧。", "sr": "Zhèlǐ fènliàng hěn dà, wǒmen fēn yí fèn ba.", "t": "Ở đây suất to lắm, mình chia một suất nhé."}, "th": {"w": "ที่ (ปริมาณ)", "r": "thîi", "s": "<b>ที่<\/b>นี่ให้เยอะ แบ่งกันจานเดียว", "sr": "thîi nîi hâi yə́, bɛ̀ng gan jaan diaw", "t": "Ở đây cho nhiều, chia nhau một đĩa."}, "de": {"w": "die Portion, -en", "r": "", "s": "Die <b>Portionen<\/b> hier sind riesig.", "sr": "", "t": "Suất ăn ở đây to khủng."}, "enx": {"w": "portion", "r": "/ˈpɔːʃn/", "s": "The <b>portions<\/b> here are huge – let's share one.", "sr": "", "t": "Suất ăn ở đây to quá – mình chia nhau một suất đi."}}]}, {"title": "Từ hữu ích khác", "words": [{"en": "distinguish", "ipa": "/dɪˈstɪŋɡwɪʃ/", "pos": "v", "vi": "phân biệt (distinguish between A and B)", "zh": {"w": "分辨 (區分)", "r": "fēnbiàn", "s": "你<b>分辨<\/b>得出奶油和乳瑪琳嗎？", "sr": "Nǐ fēnbiàn de chū nǎiyóu hé rǔmǎlín ma?", "t": "Bạn phân biệt được bơ và bơ thực vật không?"}, "th": {"w": "แยกแยะ", "r": "yɛ̂ɛk-yɛ́", "s": "<b>แยกแยะ<\/b>เนยกับมาการีนได้ไหม", "sr": "yɛ̂ɛk-yɛ́ nəəi gàp maa-gaa-riin dâi mǎi", "t": "Phân biệt được bơ và margarine không?"}, "de": {"w": "unterscheiden", "r": "", "s": "Kannst du Butter und Margarine <b>unterscheiden<\/b>?", "sr": "", "t": "Bạn phân biệt được bơ và bơ thực vật không?"}, "enx": {"w": "distinguish", "r": "/dɪˈstɪŋɡwɪʃ/", "s": "Can you <b>distinguish<\/b> between butter and margarine?", "sr": "", "t": "Bạn có phân biệt được bơ và bơ thực vật không?"}}, {"en": "fluke", "ipa": "/fluːk/", "pos": "n", "vi": "sự may mắn ngẫu nhiên, ăn may", "zh": {"w": "僥倖 (運氣好)", "r": "jiǎoxìng", "s": "那個蛋糕只是<b>僥倖<\/b>成功。", "sr": "Nà ge dàngāo zhǐshì jiǎoxìng chénggōng.", "t": "Cái bánh đó chỉ là ăn may."}, "th": {"w": "ฟลุ๊ก", "r": "flúk", "s": "เค้กนั้น<b>ฟลุ๊ก<\/b>", "sr": "khéek nán flúk", "t": "Cái bánh đó ăn may thôi."}, "de": {"w": "der Zufallstreffer (Glück)", "r": "", "s": "Der Kuchen war ein <b>Zufallstreffer<\/b>.", "sr": "", "t": "Cái bánh đó là ăn may."}, "enx": {"w": "fluke", "r": "/fluːk/", "s": "I can't really cook – that cake was a <b>fluke<\/b>.", "sr": "", "t": "Tôi đâu biết nấu – cái bánh đó là ăn may thôi."}}, {"en": "voracious", "ipa": "/vəˈreɪʃəs/", "pos": "adj", "vi": "ăn khỏe, phàm ăn; (đọc) ngấu nghiến", "zh": {"w": "食量很大 (貪吃)", "r": "shíliàng hěn dà", "s": "青少年<b>食量很大<\/b>。", "sr": "Qīngshàonián shíliàng hěn dà.", "t": "Tuổi teen ăn rất khỏe."}, "th": {"w": "กินจุ (ตะกละ)", "r": "gin jù", "s": "วัยรุ่น<b>กินจุ<\/b>", "sr": "wai-rûn gin jù", "t": "Tuổi teen ăn khỏe."}, "de": {"w": "unersättlich (gefräßig)", "r": "", "s": "Teenager haben einen <b>unersättlichen<\/b> Appetit.", "sr": "", "t": "Tuổi teen ăn không biết no."}, "enx": {"w": "voracious", "r": "/vəˈreɪʃəs/", "s": "Teenagers have <b>voracious<\/b> appetites.", "sr": "", "t": "Tuổi mới lớn ăn khỏe kinh khủng."}}]}], "confuse": [{"t": "Squeeze, crush, squirt", "words": ["squeeze", "crush", "squirt"], "x": "<b>squeeze<\/b>: bóp/vắt để lấy nước (chanh, cam, tuýp kem); <b>crush<\/b>: ép mạnh làm dập, vỡ (tỏi, đá, hộp bị bẹp); <b>squirt<\/b>: chất lỏng phụt ra thành tia (tương cà, súng nước). <i>freshly squeezed juice<\/i> = nước ép tươi."}, {"t": "Crack và break", "words": ["crack"], "x": "<b>crack<\/b>: làm nứt, đập cho vỡ vỏ nhưng vẫn giữ hình (crack an egg, crack a nut); <i>break<\/i>: vỡ ra thành mảnh. Tiếng Thái có động từ riêng cho trứng: <b>ตอก<\/b>ไข่. Tiếng Đức: <i>ein Ei aufschlagen<\/i>."}, {"t": "Rind, peel, skin, crust, shell, pod", "words": ["rind", "crust", "pod", "stone"], "x": "<i>peel<\/i>: vỏ mềm bóc được (cam, chuối); <b>rind<\/b>: vỏ dày/cứng (vỏ chanh bào, vỏ phô mai, bì thịt xông khói); <i>skin<\/i>: vỏ mỏng (táo, cà chua) hoặc da; <b>crust<\/b>: vỏ bánh mì/bánh nướng; <i>shell<\/i>: vỏ cứng (trứng, hạt, sò); <b>pod<\/b>: vỏ quả đậu. Hạt: <b>stone<\/b> (to, cứng: đào, anh đào), <i>pip<\/i> (nhỏ: cam, nho), <i>seed<\/i> (nói chung)."}, {"t": "Batch, bunch, portion, rasher", "words": ["batch", "bunch", "portion", "rasher"], "x": "<b>batch<\/b>: một mẻ làm cùng lúc (bánh, hàng); <b>bunch<\/b>: chùm/nải/bó mọc chung (nho, chuối, hoa, chìa khóa); <b>portion<\/b>: suất ăn cho một người; <b>rasher<\/b>: lát thịt xông khói (chỉ dùng cho bacon), còn lại dùng <i>slice<\/i>."}, {"t": "Scald và burn", "words": ["scald", "grease"], "x": "<b>scald<\/b>: bỏng do chất lỏng nóng hoặc hơi nước; <i>burn<\/i>: bỏng do lửa, vật nóng khô. Tiếng Trung tách 燙 (bỏng nước/vật nóng) và 燒 (cháy lửa); tiếng Đức <i>sich verbrühen<\/i> vs <i>sich verbrennen<\/i>."}, {"t": "Set, stiff, firm", "words": ["set", "stiff"], "x": "<b>set<\/b> (động từ): chất lỏng đông đặc lại (thạch, xi măng); <b>stiff<\/b>: cứng, khó uốn; trong làm bánh: lòng trắng đánh <i>stiff peaks<\/i> (bông cứng) khác <i>soft peaks<\/i> (bông mềm); <i>firm<\/i>: chắc, không nhũn (đậu phụ, trái cây)."}], "grammar": {"en": {"t": "Mệnh đề phân từ (participle clauses)", "lvl": "C1", "html": "\n<p>Rút gọn mệnh đề trạng ngữ khi <b>cùng chủ ngữ<\/b> với mệnh đề chính:<\/p>\n<table class=\"g\"><tr><th>Dạng<\/th><th>Ý nghĩa<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>V-ing<\/b><\/td><td>đồng thời / lý do<\/td><td><b>Using<\/b> a sharp knife, trim the fat.<\/td><\/tr>\n<tr><td><b>Having + V3<\/b><\/td><td>xong việc trước<\/td><td><b>Having cracked<\/b> the eggs, she beat them.<\/td><\/tr>\n<tr><td><b>V3<\/b> (bị động)<\/td><td>bị/được<\/td><td><b>Soaked<\/b> overnight, the beans cook faster.<\/td><\/tr>\n<tr><td><b>Not + V-ing<\/b><\/td><td>phủ định<\/td><td><b>Not knowing<\/b> the recipe, I guessed.<\/td><\/tr><\/table>\n<p><b>Lỗi treo phân từ<\/b> (dangling participle): <s>Having burnt the cake, the guests ate biscuits.<\/s> → chủ ngữ sai! Viết đúng: <i>Having burnt the cake, I served biscuits.<\/i><\/p>"}, "zh": {"t": "先…再…然後…最後 (trình tự)", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Từ<\/th><th>Vai trò<\/th><\/tr>\n<tr><td><b>先<\/b> xiān<\/td><td>trước tiên<\/td><\/tr>\n<tr><td><b>再<\/b> zài<\/td><td>rồi mới (việc chưa làm)<\/td><\/tr>\n<tr><td><b>然後<\/b> ránhòu<\/td><td>sau đó<\/td><\/tr>\n<tr><td><b>最後<\/b> zuìhòu<\/td><td>cuối cùng<\/td><\/tr><\/table>\n<p>例：<b>先<\/b>把豆子泡一個晚上，<b>再<\/b>煮兩個小時，<b>然後<\/b>加鹽，<b>最後<\/b>放蔥。<\/p>\n<p><b>再 vs 又<\/b>: 再 cho việc <i>sẽ<\/i> lặp lại / sẽ làm (明天再來); 又 cho việc <i>đã<\/i> lặp lại (他又遲到了). Trong công thức luôn dùng 再.<\/p>"}, "th": {"t": "ยิ่ง…ยิ่ง… (càng… càng…)", "lvl": "A2–B1 · Bước 34", "html": "\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>ยิ่ง<\/b>แช่นาน <b>ยิ่ง<\/b>นิ่ม<\/td><td>càng ngâm lâu càng mềm<\/td><\/tr>\n<tr><td><b>ยิ่ง<\/b>กิน <b>ยิ่ง<\/b>อร่อย<\/td><td>càng ăn càng ngon<\/td><\/tr>\n<tr><td><b>ยิ่ง<\/b>เร็ว<b>ยิ่ง<\/b>ดี<\/td><td>càng nhanh càng tốt<\/td><\/tr><\/table>\n<p><b>ยิ่งขึ้น<\/b> = hơn nữa: <i>อร่อยยิ่งขึ้น<\/i> (ngon hơn nữa). <b>ที่สุด<\/b> sau tính từ = nhất: <i>อร่อยที่สุด<\/i>.<\/p>"}, "de": {"t": "um … zu / ohne … zu / statt … zu", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Nghĩa<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>um … zu<\/b> + Inf.<\/td><td>để<\/td><td>Ich brauche ein Messer, <b>um<\/b> das Fleisch <b>zu<\/b> schneiden.<\/td><\/tr>\n<tr><td><b>ohne … zu<\/b><\/td><td>mà không<\/td><td>Er kocht, <b>ohne<\/b> das Rezept <b>zu<\/b> lesen.<\/td><\/tr>\n<tr><td><b>statt … zu<\/b><\/td><td>thay vì<\/td><td><b>Statt<\/b> Butter <b>zu<\/b> nehmen, nimm Öl.<\/td><\/tr><\/table>\n<p>Động từ tách: <i>zu<\/i> đứng giữa: <i>um die Bohnen ein<b>zu<\/b>weichen<\/i>.<\/p>\n<p>Khác chủ ngữ → dùng <b>damit<\/b>: <i>Ich koche viel, <b>damit<\/b> die Kinder satt werden.<\/i><\/p>"}}, "exercises": {"en": [["Soak the beans overnight before cooking.", "Ngâm đậu qua đêm trước khi nấu."], ["Having cracked the eggs, she beat them until they were stiff.", "Đập trứng xong, cô ấy đánh đến khi bông cứng."], ["Soaked overnight, the beans cook much faster.", "Được ngâm qua đêm, đậu nấu nhanh hơn nhiều."], ["Using a sharp knife, trim the fat off the meat.", "Dùng dao sắc, lọc bỏ mỡ khỏi thịt."], ["Not knowing the recipe, I just guessed the amounts.", "Không biết công thức, tôi cứ đoán lượng nguyên liệu."], ["Be careful not to scald yourself with the steam.", "Cẩn thận kẻo bị hơi nước làm bỏng."], ["Leave the jelly in the fridge until it sets.", "Để thạch trong tủ lạnh đến khi đông lại."], ["The second batch of cookies came out much better.", "Mẻ bánh quy thứ hai ngon hơn hẳn."], ["Take the stones out of the cherries first.", "Bỏ hạt anh đào trước."], ["Can you distinguish between butter and margarine?", "Bạn phân biệt được bơ và bơ thực vật không?"], ["I can't really cook – that cake was a fluke.", "Tôi đâu biết nấu – cái bánh đó là ăn may thôi."], ["Teenagers have voracious appetites.", "Tuổi mới lớn ăn khỏe kinh khủng."]], "zh": [["先把豆子泡一個晚上，再煮兩個小時。|Xiān bǎ dòuzi pào yí ge wǎnshang, zài zhǔ liǎng ge xiǎoshí.", "Ngâm đậu một đêm trước, rồi nấu hai tiếng."], ["然後加鹽，最後放蔥。|Ránhòu jiā yán, zuìhòu fàng cōng.", "Sau đó cho muối, cuối cùng cho hành."], ["我們吃完飯再去。|Wǒmen chī wán fàn zài qù.", "Chúng ta ăn xong rồi mới đi."], ["他又遲到了。|Tā yòu chídào le.", "Anh ấy lại đến muộn rồi."], ["在麵上擠半顆檸檬。|Zài miàn shàng jǐ bàn kē níngméng.", "Vắt nửa quả chanh lên mì."], ["用刀背把蒜拍碎。|Yòng dāobèi bǎ suàn pāisuì.", "Dùng sống dao đập dập tỏi."], ["小心別被蒸氣燙傷。|Xiǎoxīn bié bèi zhēngqì tàngshāng.", "Cẩn thận kẻo bị hơi nước làm bỏng."], ["果凍放冰箱等它凝固。|Guǒdòng fàng bīngxiāng děng tā nínggù.", "Để thạch vào tủ lạnh chờ nó đông."], ["先把櫻桃的核去掉。|Xiān bǎ yīngtáo de hé qùdiào.", "Bỏ hạt anh đào trước."], ["第二批餅乾烤得好多了。|Dì èr pī bǐnggān kǎo de hǎo duō le.", "Mẻ bánh quy thứ hai nướng ngon hơn nhiều."], ["那個蛋糕只是僥倖成功。|Nà ge dàngāo zhǐshì jiǎoxìng chénggōng.", "Cái bánh đó chỉ là ăn may."], ["青少年食量很大。|Qīngshàonián shíliàng hěn dà.", "Tuổi teen ăn rất khỏe."]], "th": [["ยิ่งแช่นานยิ่งนิ่ม|yîng chɛ̂ɛ naan yîng nîm", "Càng ngâm lâu càng mềm."], ["ยิ่งกินยิ่งอร่อย|yîng gin yîng à-rɔ̀y", "Càng ăn càng ngon."], ["ยิ่งเร็วยิ่งดี|yîng rew yîng dii", "Càng nhanh càng tốt."], ["อร่อยยิ่งขึ้น|à-rɔ̀y yîng khʉ̂n", "Ngon hơn nữa."], ["แช่ถั่วไว้ทั้งคืน|chɛ̂ɛ thùa wái tháng khʉʉn", "Ngâm đậu cả đêm."], ["บีบมะนาวครึ่งลูก|bìip má-naao khrʉ̂ng lûuk", "Vắt nửa quả chanh."], ["ทุบกระเทียมสองกลีบ|thúp grà-thiam sɔ̌ɔng glìip", "Đập dập hai tép tỏi."], ["ตอกไข่ใส่ชาม|tɔ̀ɔk khài sài chaam", "Đập trứng vào bát."], ["ระวังน้ำร้อนลวกมือ|rá-wang náam-rɔ́ɔn lûak mʉʉ", "Coi chừng nước sôi làm bỏng tay."], ["แกะถั่วออกจากฝัก|gɛ̀ thùa ɔ̀ɔk jàak fàk", "Bóc đậu ra khỏi vỏ."], ["องุ่นพวงหนึ่ง|à-ngùn phuang nʉ̀ng", "Một chùm nho."], ["วัยรุ่นกินจุ|wai-rûn gin jù", "Tuổi teen ăn khỏe."]], "de": [["Ich brauche ein Messer, um das Fleisch zu schneiden.", "Tôi cần con dao để cắt thịt."], ["Er kocht, ohne das Rezept zu lesen.", "Anh ấy nấu mà không đọc công thức."], ["Statt Butter zu nehmen, nimm Öl.", "Thay vì dùng bơ, hãy dùng dầu."], ["Ich koche viel, damit die Kinder satt werden.", "Tôi nấu nhiều để bọn trẻ được no."], ["Die Bohnen über Nacht einweichen.", "Ngâm đậu qua đêm."], ["Eine halbe Limette auspressen.", "Vắt nửa quả chanh."], ["Die Eier in eine Schüssel aufschlagen.", "Đập trứng vào bát."], ["Das Eiweiß steif schlagen.", "Đánh bông cứng lòng trắng."], ["Pass auf, dass du dich nicht verbrühst!", "Cẩn thận kẻo bị bỏng!"], ["Das Gelee muss fest werden.", "Thạch phải đông lại."], ["Kannst du Butter und Margarine unterscheiden?", "Bạn phân biệt được bơ và bơ thực vật không?"], ["Die Portionen hier sind riesig.", "Suất ăn ở đây to khủng."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
