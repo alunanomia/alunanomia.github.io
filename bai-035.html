@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 35 – Ẩm thực (7/7): Bàn ăn và bếp</title>
+<meta name="claude:search" content="Bài học từ vựng Ẩm thực (7/7): Bàn ăn và bếp với khoảng 22 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 35, "title": "Ẩm thực (7/7): Bàn ăn và bếp", "en_title": "Food · 7/7 (Kitchen & table)", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 45 (Kitchen). Ví dụ, giải thích và bài tập được viết mới.", "review": [33, 34]}, "sections": [{"title": "Đồ dùng trong bếp", "words": [{"en": "lid", "ipa": "/lɪd/", "pos": "n", "vi": "nắp (nồi, hộp)", "zh": {"w": "蓋子", "r": "gàizi", "s": "把<b>蓋子<\/b>蓋好，免得餅乾受潮。", "sr": "Bǎ gàizi gài hǎo, miǎnde bǐnggān shòucháo.", "t": "Đậy nắp cho kỹ, kẻo bánh bị ỉu."}, "th": {"w": "ฝา", "r": "fǎa", "s": "ปิด<b>ฝา<\/b>ให้สนิท", "sr": "pìt fǎa hâi sà-nìt", "t": "Đậy nắp cho kín."}, "de": {"w": "der Deckel, -", "r": "", "s": "Mach den <b>Deckel<\/b> drauf, sonst werden die Kekse weich.", "sr": "", "t": "Đậy nắp lại, không thì bánh bị ỉu."}, "enx": {"w": "lid", "r": "/lɪd/", "s": "Put the <b>lid<\/b> back on the tin, or the biscuits will go soft.", "sr": "", "t": "Đậy nắp hộp lại, không thì bánh quy sẽ bị ỉu."}}, {"en": "jar", "ipa": "/dʒɑː/", "pos": "n", "vi": "lọ, hũ (thủy tinh)", "zh": {"w": "罐 (玻璃罐)", "r": "guàn", "s": "奶奶給我兩<b>罐<\/b>自製果醬。", "sr": "Nǎinai gěi wǒ liǎng guàn zìzhì guǒjiàng.", "t": "Bà cho tôi hai hũ mứt tự làm."}, "th": {"w": "ขวดโหล (โหล)", "r": "khùat-lǒo", "s": "ยายให้แยมสอง<b>ขวดโหล<\/b>", "sr": "yaai hâi yɛɛm sɔ̌ɔng khùat-lǒo", "t": "Bà cho hai hũ mứt."}, "de": {"w": "das Glas, Gläser", "r": "", "s": "Oma hat mir zwei <b>Gläse<\/b>r Marmelade geschenkt.", "sr": "", "t": "Bà tặng tôi hai hũ mứt."}, "enx": {"w": "jar", "r": "/dʒɑː/", "s": "Grandma gave me two <b>jars<\/b> of home-made jam.", "sr": "", "t": "Bà cho tôi hai hũ mứt nhà làm."}}, {"en": "flask", "ipa": "/flɑːsk/", "pos": "n", "vi": "bình giữ nhiệt (thermos flask)", "zh": {"w": "保溫瓶", "r": "bǎowēnpíng", "s": "帶一個<b>保溫瓶<\/b>的熱茶去爬山。", "sr": "Dài yí ge bǎowēnpíng de rè chá qù páshān.", "t": "Mang một bình giữ nhiệt trà nóng đi leo núi."}, "th": {"w": "กระติกน้ำร้อน", "r": "grà-tìk náam-rɔ́ɔn", "s": "เอา<b>กระติกน้ำร้อน<\/b>ไปด้วย", "sr": "ao grà-tìk náam-rɔ́ɔn pai dûay", "t": "Mang theo bình giữ nhiệt."}, "de": {"w": "die Thermoskanne, -n", "r": "", "s": "Nimm eine <b>Thermoskanne<\/b> Tee mit!", "sr": "", "t": "Mang theo một bình trà giữ nhiệt!"}, "enx": {"w": "flask", "r": "/flɑːsk/", "s": "Take a <b>flask<\/b> of hot tea on the hike.", "sr": "", "t": "Mang một bình trà nóng đi leo núi."}}, {"en": "cork", "ipa": "/kɔːk/", "pos": "n", "vi": "nút bần (corkscrew: cái mở nút chai)", "zh": {"w": "軟木塞 (開瓶器)", "r": "ruǎnmùsāi (kāipíngqì)", "s": "沒有<b>開瓶器<\/b>，拔不出軟木塞。", "sr": "Méiyǒu kāipíngqì, bá bù chū ruǎnmùsāi.", "t": "Không có đồ khui, không rút được nút bần."}, "th": {"w": "จุกก๊อก (ที่เปิดขวด)", "r": "jùk-gɔ́k", "s": "ไม่มี<b>ที่เปิดขวด<\/b> เปิดจุกก๊อกไม่ได้", "sr": "mâi mii thîi-pə̀ət-khùat, pə̀ət jùk-gɔ́k mâi dâi", "t": "Không có đồ khui, không mở được nút bần."}, "de": {"w": "der Korken, - (der Korkenzieher)", "r": "", "s": "Ohne <b>Korkenzieher<\/b> bekomme ich den Korken nicht raus.", "sr": "", "t": "Không có đồ khui tôi không rút được nút chai."}, "enx": {"w": "cork", "r": "/kɔːk/", "s": "I couldn't get the cork out – we had no <b>corks<\/b>crew.", "sr": "", "t": "Tôi không rút được nút chai – nhà không có đồ khui."}}, {"en": "sink", "ipa": "/sɪŋk/", "pos": "n", "vi": "bồn rửa (chén)", "zh": {"w": "水槽 (洗碗槽)", "r": "shuǐcáo", "s": "髒碗先放在<b>水槽<\/b>裡。", "sr": "Zāng wǎn xiān fàng zài shuǐcáo lǐ.", "t": "Bát bẩn cứ để trong bồn rửa."}, "th": {"w": "อ่างล้างจาน", "r": "àang-láang-jaan", "s": "วางจานไว้ใน<b>อ่างล้างจาน<\/b>", "sr": "waang jaan wái nai àang-láang-jaan", "t": "Để đĩa trong bồn rửa."}, "de": {"w": "die Spüle, -n", "r": "", "s": "Stell das Geschirr in die <b>Spüle<\/b>!", "sr": "", "t": "Để bát đĩa vào bồn rửa!"}, "enx": {"w": "sink", "r": "/sɪŋk/", "s": "Just leave the dirty dishes in the <b>sink<\/b>.", "sr": "", "t": "Cứ để bát đĩa bẩn trong bồn rửa."}}, {"en": "cellar", "ipa": "/ˈselə/", "pos": "n", "vi": "hầm (chứa rượu, đồ)", "zh": {"w": "地窖 (酒窖)", "r": "dìjiào (jiǔjiào)", "s": "把酒放在<b>地窖<\/b>裡。", "sr": "Bǎ jiǔ fàng zài dìjiào lǐ.", "t": "Cất rượu dưới hầm."}, "th": {"w": "ห้องใต้ดิน", "r": "hɔ̂ng tâi din", "s": "เก็บไวน์ไว้ใน<b>ห้องใต้ดิน<\/b>", "sr": "gèp waai wái nai hɔ̂ng tâi din", "t": "Cất rượu trong hầm."}, "de": {"w": "der Keller, -", "r": "", "s": "Der Wein liegt im <b>Keller<\/b>.", "sr": "", "t": "Rượu cất dưới hầm."}, "enx": {"w": "cellar", "r": "/ˈselə/", "s": "Keep the wine in the <b>cellar<\/b> where it's cool.", "sr": "", "t": "Cất rượu dưới hầm cho mát."}}, {"en": "gadget", "ipa": "/ˈɡædʒɪt/", "pos": "n", "vi": "đồ dùng tiện ích nhỏ, đồ công nghệ", "zh": {"w": "小工具 (小玩意兒)", "r": "xiǎo gōngjù", "s": "廚房裡很多<b>小工具<\/b>從來沒用過。", "sr": "Chúfáng lǐ hěn duō xiǎo gōngjù cónglái méi yòng guò.", "t": "Trong bếp nhiều đồ nhỏ chưa dùng bao giờ."}, "th": {"w": "อุปกรณ์ (แก็ดเจ็ต)", "r": "ù-pà-gɔɔn", "s": "ในครัวมี<b>อุปกรณ์<\/b>ที่ไม่เคยใช้", "sr": "nai khrua mii ù-pà-gɔɔn thîi mâi khəəi chái", "t": "Trong bếp có đồ chưa từng dùng."}, "de": {"w": "das Gerät, -e (das Gadget)", "r": "", "s": "Meine Küche ist voller <b>Geräte<\/b>, die ich nie benutze.", "sr": "", "t": "Bếp tôi đầy đồ chưa từng dùng."}, "enx": {"w": "gadget", "r": "/ˈɡædʒɪt/", "s": "My kitchen is full of <b>gadgets<\/b> I never use.", "sr": "", "t": "Bếp nhà tôi đầy những món đồ tiện ích chẳng bao giờ dùng."}}]}, {"title": "Rửa dọn, cầm nắm", "words": [{"en": "rinse", "ipa": "/rɪns/", "pos": "v", "vi": "tráng, xả (nước sạch)", "zh": {"w": "沖洗 (沖一下)", "r": "chōngxǐ", "s": "洗完盤子要用清水<b>沖一下<\/b>。", "sr": "Xǐ wán pánzi yào yòng qīngshuǐ chōng yí xià.", "t": "Rửa đĩa xong phải tráng nước sạch."}, "th": {"w": "ล้างน้ำ (ล้างออก)", "r": "láang náam", "s": "<b>ล้างน้ำ<\/b>เปล่าอีกที", "sr": "láang náam-plàao ìik thii", "t": "Tráng lại bằng nước sạch."}, "de": {"w": "ausspülen (abspülen)", "r": "", "s": "Die Teller mit klarem Wasser <b>abspülen<\/b>.", "sr": "", "t": "Tráng đĩa bằng nước sạch."}, "enx": {"w": "rinse", "r": "/rɪns/", "s": "<b>Rinse<\/b> the plates with clean water after washing them.", "sr": "", "t": "Tráng đĩa bằng nước sạch sau khi rửa."}}, {"en": "polish", "ipa": "/ˈpɒlɪʃ/", "pos": "v", "vi": "đánh bóng", "zh": {"w": "擦亮", "r": "cāliàng", "s": "這些銀湯匙要<b>擦亮<\/b>。", "sr": "Zhèxiē yín tāngchí yào cāliàng.", "t": "Mấy thìa bạc này cần đánh bóng."}, "th": {"w": "ขัด (ขัดเงา)", "r": "khàt", "s": "ช้อนเงินต้อง<b>ขัดเงา<\/b>", "sr": "chɔ́ɔn ngən tɔ̂ng khàt ngao", "t": "Thìa bạc phải đánh bóng."}, "de": {"w": "polieren", "r": "", "s": "Das Silber muss <b>poliert<\/b> werden.", "sr": "", "t": "Đồ bạc cần đánh bóng."}, "enx": {"w": "polish", "r": "/ˈpɒlɪʃ/", "s": "These silver spoons need <b>polish<\/b>ing.", "sr": "", "t": "Mấy cái thìa bạc này cần đánh bóng."}}, {"en": "fold", "ipa": "/fəʊld/", "pos": "v", "vi": "gấp (khăn, giấy)", "zh": {"w": "摺 (摺好)", "r": "zhé", "s": "她把桌巾<b>摺好<\/b>放進抽屜。", "sr": "Tā bǎ zhuōjīn zhé hǎo fàng jìn chōuti.", "t": "Cô ấy gấp khăn bàn cất vào ngăn kéo."}, "th": {"w": "พับ", "r": "pháp", "s": "<b>พับ<\/b>ผ้าปูโต๊ะ", "sr": "pháp phâa-puu-tó", "t": "Gấp khăn trải bàn."}, "de": {"w": "falten (zusammenfalten)", "r": "", "s": "Sie <b>faltet<\/b> die Tischdecke zusammen.", "sr": "", "t": "Cô ấy gấp khăn trải bàn."}, "enx": {"w": "fold", "r": "/fəʊld/", "s": "She <b>fold<\/b>ed the tablecloth and put it in a drawer.", "sr": "", "t": "Cô ấy gấp khăn trải bàn cất vào ngăn kéo."}}, {"en": "tilt", "ipa": "/tɪlt/", "pos": "v", "vi": "nghiêng", "zh": {"w": "傾斜 (歪)", "r": "qīngxié (wāi)", "s": "托盤不要<b>歪<\/b>，免得杯子滑下去。", "sr": "Tuōpán búyào wāi, miǎnde bēizi huá xiàqù.", "t": "Đừng nghiêng khay kẻo ly trượt."}, "th": {"w": "เอียง", "r": "iang", "s": "อย่า<b>เอียง<\/b>ถาด", "sr": "yàa iang thàat", "t": "Đừng nghiêng khay."}, "de": {"w": "kippen (neigen)", "r": "", "s": "<b>Kipp<\/b> das Tablett nicht!", "sr": "", "t": "Đừng nghiêng khay!"}, "enx": {"w": "tilt", "r": "/tɪlt/", "s": "Don't <b>tilt<\/b> the tray or the glasses will slide off.", "sr": "", "t": "Đừng nghiêng khay kẻo ly trượt xuống."}}, {"en": "handle", "ipa": "/ˈhændl/", "pos": "v", "vi": "cầm, xử lý (cẩn thận); n tay cầm", "zh": {"w": "拿 (小心拿、處理)", "r": "ná", "s": "那個壺要小心<b>拿<\/b>。", "sr": "Nà ge hú yào xiǎoxīn ná.", "t": "Cái bình đó phải cầm cẩn thận."}, "th": {"w": "ถือ (จับ)", "r": "thʉ̌ʉ", "s": "<b>ถือ<\/b>เหยือกดี ๆ", "sr": "thʉ̌ʉ yʉ̀ak dii dii", "t": "Cầm bình cho cẩn thận."}, "de": {"w": "vorsichtig umgehen (behandeln)", "r": "", "s": "Mit dem Krug muss man <b>vorsichtig umgehen<\/b>.", "sr": "", "t": "Cầm bình cẩn thận!"}, "enx": {"w": "handle", "r": "/ˈhændl/", "s": "<b>Handle<\/b> that jug carefully – it breaks easily.", "sr": "", "t": "Cầm cái bình đó cẩn thận – dễ vỡ lắm."}}, {"en": "clatter", "ipa": "/ˈklætə/", "pos": "v/n", "vi": "(tiếng) loảng xoảng", "zh": {"w": "嘩啦 (哐啷作響)", "r": "huālā", "s": "盤子<b>嘩啦<\/b>一聲掉在地上。", "sr": "Pánzi huālā yì shēng diào zài dìshàng.", "t": "Đĩa rơi loảng xoảng xuống đất."}, "th": {"w": "เสียงดังโครม", "r": "sǐang dang khroom", "s": "จานตก<b>เสียงดังโครม<\/b>", "sr": "jaan tòk sǐang dang khroom", "t": "Đĩa rơi loảng xoảng."}, "de": {"w": "klappern (scheppern)", "r": "", "s": "Die Teller <b>schepperten<\/b> auf den Boden.", "sr": "", "t": "Đĩa rơi loảng xoảng xuống sàn."}, "enx": {"w": "clatter", "r": "/ˈklætə/", "s": "The plates <b>clatter<\/b>ed to the floor.", "sr": "", "t": "Đống đĩa rơi loảng xoảng xuống sàn."}}]}, {"title": "Tính chất và cụm từ", "words": [{"en": "blunt", "ipa": "/blʌnt/", "pos": "adj", "vi": "cùn (≠ sharp); thẳng thừng", "zh": {"w": "鈍 (不利)", "r": "dùn", "s": "這把刀很<b>鈍<\/b>，連起司都切不了。", "sr": "Zhè bǎ dāo hěn dùn, lián qǐsī dōu qiē bù liǎo.", "t": "Dao này cùn, đến phô mai cũng cắt không được."}, "th": {"w": "ทื่อ", "r": "thʉ̂ʉ", "s": "มีดเล่มนี้<b>ทื่อ<\/b>", "sr": "mîit lêm níi thʉ̂ʉ", "t": "Con dao này cùn."}, "de": {"w": "stumpf", "r": "", "s": "Das Messer ist total <b>stumpf<\/b>.", "sr": "", "t": "Con dao cùn quá."}, "enx": {"w": "blunt", "r": "/blʌnt/", "s": "This knife is so <b>blunt<\/b> it won't even cut cheese.", "sr": "", "t": "Con dao này cùn đến nỗi cắt phô mai cũng không được."}}, {"en": "crisp", "ipa": "/krɪsp/", "pos": "adj", "vi": "giòn", "zh": {"w": "脆 (酥脆)", "r": "cuì", "s": "餅乾放盒子裡才會保持<b>脆<\/b>。", "sr": "Bǐnggān fàng hézi lǐ cái huì bǎochí cuì.", "t": "Bánh quy để trong hộp mới giữ được giòn."}, "th": {"w": "กรอบ", "r": "grɔ̀ɔp", "s": "ขนมปัง<b>กรอบ<\/b>", "sr": "khà-nǒm-pang grɔ̀ɔp", "t": "Bánh mì giòn."}, "de": {"w": "knusprig", "r": "", "s": "Die Kekse bleiben <b>knusprig<\/b>.", "sr": "", "t": "Bánh quy vẫn giòn."}, "enx": {"w": "crisp", "r": "/krɪsp/", "s": "Keep the biscuits in a tin so they stay <b>crisp<\/b>.", "sr": "", "t": "Để bánh quy trong hộp cho giòn lâu."}}, {"en": "crammed", "ipa": "/kræmd/", "pos": "adj", "vi": "nhồi nhét, chật ních (crammed with)", "zh": {"w": "塞滿", "r": "sāimǎn", "s": "冰箱<b>塞滿<\/b>了派對的食物。", "sr": "Bīngxiāng sāimǎn le pàiduì de shíwù.", "t": "Tủ lạnh nhét đầy đồ ăn cho tiệc."}, "th": {"w": "อัดแน่น (แน่นเอี้ยด)", "r": "àt nɛ̂n", "s": "ตู้เย็น<b>อัดแน่น<\/b>ด้วยอาหาร", "sr": "tûu-yen àt nɛ̂n dûay aa-hǎan", "t": "Tủ lạnh nhét đầy đồ ăn."}, "de": {"w": "vollgestopft", "r": "", "s": "Der Kühlschrank war <b>vollgestopft<\/b>.", "sr": "", "t": "Tủ lạnh chật ních."}, "enx": {"w": "crammed", "r": "/kræmd/", "s": "The fridge was <b>crammed<\/b> with food for the party.", "sr": "", "t": "Tủ lạnh nhồi đầy đồ ăn cho bữa tiệc."}}, {"en": "wholesome", "ipa": "/ˈhəʊlsəm/", "pos": "adj", "vi": "lành mạnh, bổ dưỡng", "zh": {"w": "健康 (有益健康)", "r": "jiànkāng", "s": "媽媽做的菜簡單但很<b>健康<\/b>。", "sr": "Māma zuò de cài jiǎndān dàn hěn jiànkāng.", "t": "Món mẹ nấu đơn giản nhưng lành mạnh."}, "th": {"w": "มีประโยชน์", "r": "mii prà-yòot", "s": "อาหารบ้าน ๆ แต่<b>มีประโยชน์<\/b>", "sr": "aa-hǎan bâan bâan tɛ̀ɛ mii prà-yòot", "t": "Món nhà đơn giản nhưng bổ."}, "de": {"w": "gesund (bekömmlich)", "r": "", "s": "Mamas Essen ist einfach, aber <b>gesund<\/b>.", "sr": "", "t": "Món mẹ nấu đơn giản mà lành mạnh."}, "enx": {"w": "wholesome", "r": "/ˈhəʊlsəm/", "s": "My mother's cooking is plain but <b>wholesome<\/b>.", "sr": "", "t": "Món mẹ nấu đơn giản nhưng bổ dưỡng."}}, {"en": "edge", "ipa": "/edʒ/", "pos": "n", "vi": "mép, rìa, cạnh", "zh": {"w": "邊緣 (邊)", "r": "biānyuán", "s": "盤子就在桌子的<b>邊緣<\/b>。", "sr": "Pánzi jiù zài zhuōzi de biānyuán.", "t": "Cái đĩa nằm ngay mép bàn."}, "th": {"w": "ขอบ (ริม)", "r": "khɔ̀ɔp", "s": "จานอยู่<b>ริม<\/b>ขอบโต๊ะ", "sr": "jaan yùu rim khɔ̀ɔp tó", "t": "Đĩa nằm sát mép bàn."}, "de": {"w": "der Rand, Ränder (die Kante)", "r": "", "s": "Der Teller stand direkt am <b>Rand<\/b>.", "sr": "", "t": "Cái đĩa nằm ngay sát mép."}, "enx": {"w": "edge", "r": "/edʒ/", "s": "The plate was right on the <b>edge<\/b> of the table.", "sr": "", "t": "Cái đĩa nằm sát mép bàn."}}, {"en": "run out of", "ipa": "/ˌrʌn ˈaʊt əv/", "pos": "v", "vi": "hết, cạn (sạch)", "zh": {"w": "用完了 (沒了)", "r": "yòng wán le", "s": "咖啡<b>用完了<\/b>，喝茶可以嗎？", "sr": "Kāfēi yòng wán le, hē chá kěyǐ ma?", "t": "Cà phê hết rồi, uống trà được không?"}, "th": {"w": "หมด", "r": "mòt", "s": "กาแฟ<b>หมด<\/b>แล้ว", "sr": "gaa-fɛɛ mòt lɛ́ɛo", "t": "Hết cà phê rồi."}, "de": {"w": "alle (alle sein, ausgehen)", "r": "", "s": "Der Kaffee ist <b>alle<\/b>.", "sr": "", "t": "Hết cà phê rồi."}, "enx": {"w": "run out of", "r": "/ˌrʌn ˈaʊt əv/", "s": "We've <b>run out of<\/b> coffee – do you mind tea?", "sr": "", "t": "Hết cà phê rồi – uống trà được không?"}}, {"en": "be short of", "ipa": "/bi ˈʃɔːt əv/", "pos": "phr", "vi": "thiếu (một chút)", "zh": {"w": "少一個 (缺)", "r": "shǎo yí ge", "s": "我們<b>少一個<\/b>杯子。", "sr": "Wǒmen shǎo yí ge bēizi.", "t": "Chúng ta thiếu một cái cốc."}, "th": {"w": "ขาด", "r": "khàat", "s": "<b>ขาด<\/b>แก้วอยู่ใบหนึ่ง", "sr": "khàat gɛ̂ɛo yùu bai nʉ̀ng", "t": "Thiếu một cái ly."}, "de": {"w": "fehlen", "r": "", "s": "Uns <b>fehlt<\/b> eine Tasse.", "sr": "", "t": "Chúng ta thiếu một cái cốc."}, "enx": {"w": "be short of", "r": "/bi ˈʃɔːt əv/", "s": "We seem to <b>be short of<\/b> cups – someone will have to use a glass.", "sr": "", "t": "Hình như mình thiếu cốc – ai đó phải dùng ly thủy tinh."}}, {"en": "spoil your appetite", "ipa": "/ˌspɔɪl jər ˈæpɪtaɪt/", "pos": "phr", "vi": "làm mất cảm giác ngon miệng (ăn vặt trước bữa)", "zh": {"w": "影響食慾 (吃不下飯)", "r": "yǐngxiǎng shíyù", "s": "現在別吃糖，免得<b>吃不下飯<\/b>。", "sr": "Xiànzài bié chī táng, miǎnde chī bú xià fàn.", "t": "Giờ đừng ăn kẹo, kẻo không ăn nổi cơm."}, "th": {"w": "เสียความอยากอาหาร (อิ่มก่อน)", "r": "sǐa khwaam-yàak-aa-hǎan", "s": "กินขนมตอนนี้เดี๋ยว<b>อิ่มก่อน<\/b>", "sr": "gin khà-nǒm tɔɔn-níi dǐao ìm gɔ̀ɔn", "t": "Ăn bánh bây giờ lát no trước mất."}, "de": {"w": "sich den Appetit verderben (verdirbst)", "r": "", "s": "Iss jetzt nichts, sonst <b>verdirbst<\/b> du dir den Appetit.", "sr": "", "t": "Đừng ăn gì bây giờ, kẻo mất ngon bữa."}, "enx": {"w": "spoil your appetite", "r": "/ˌspɔɪl jər ˈæpɪtaɪt/", "s": "No sweets now – they'll <b>spoil your appetite<\/b>.", "sr": "", "t": "Không ăn kẹo bây giờ – sẽ mất ngon bữa cơm đấy."}}, {"en": "presently", "ipa": "/ˈprezntli/", "pos": "adv", "vi": "lát nữa (BrE); hiện nay (AmE)", "zh": {"w": "馬上 (不久；目前)", "r": "mǎshàng", "s": "晚餐<b>馬上<\/b>就上。", "sr": "Wǎncān mǎshàng jiù shàng.", "t": "Bữa tối dọn ngay đây."}, "th": {"w": "อีกสักครู่ (ปัจจุบัน)", "r": "ìik sák khrûu", "s": "<b>อีกสักครู่<\/b>จะเสิร์ฟอาหาร", "sr": "ìik sák khrûu jà sə̀əp aa-hǎan", "t": "Lát nữa sẽ dọn món."}, "de": {"w": "gleich (derzeit)", "r": "", "s": "Das Essen wird <b>gleich<\/b> serviert.", "sr": "", "t": "Bữa ăn sẽ dọn ngay."}, "enx": {"w": "presently", "r": "/ˈprezntli/", "s": "Dinner will be served <b>presently<\/b>.", "sr": "", "t": "Bữa tối sẽ được dọn ngay sau đây."}}]}], "confuse": [{"t": "Lid, cap, cork, top", "words": ["lid", "cork"], "x": "<b>lid<\/b>: nắp đậy rời (nồi, hộp, thùng rác); <i>cap<\/i>: nắp vặn nhỏ (chai, bút); <b>cork<\/b>: nút bần chai rượu; <i>top<\/i>: từ chung, nói khẩu ngữ. Tiếng Trung: 蓋子 / 瓶蓋 / 軟木塞."}, {"t": "Jar, jug, flask, bowl", "words": ["jar", "flask"], "x": "<b>jar<\/b>: hũ miệng rộng có nắp (mứt, dưa muối); <i>jug<\/i>: bình có quai và vòi rót (sữa, nước); <b>flask<\/b>: bình giữ nhiệt hoặc bình bẹt đựng rượu; <i>bowl<\/i>: bát/tô. Tiếng Đức gọi hũ mứt là <i>ein Glas<\/i> Marmelade."}, {"t": "Rinse, wash, soak", "words": ["rinse", "polish"], "x": "<i>wash<\/i>: rửa có xà phòng; <b>rinse<\/b>: tráng lại bằng nước sạch cho hết xà phòng; <i>soak<\/i>: ngâm (bài 34); <b>polish<\/b>: đánh bóng (đồ bạc, giày); <i>wipe<\/i>: lau bằng khăn."}, {"t": "Run out of, be short of, do without", "words": ["run out of", "be short of"], "x": "<b>run out of<\/b>: dùng đến hết sạch; <b>be short of<\/b>: thiếu một ít, không đủ; <i>a cup short<\/i> = thiếu một cốc; <i>do without<\/i>: chịu không có. Tiếng Thái: <b>หมด<\/b> (hết) vs <b>ขาด<\/b> (thiếu)."}, {"t": "Presently: Anh vs Mỹ", "words": ["presently"], "x": "<b>presently<\/b> kiểu Anh (cũ, trang trọng) = <i>soon<\/i>, lát nữa; kiểu Mỹ = <i>currently<\/i>, hiện nay. Tránh nhầm với <i>actually<\/i> (thật ra) – “false friend” với <i>aktuell<\/i> tiếng Đức (= hiện tại)."}, {"t": "Blunt, crisp, crammed", "words": ["blunt", "crisp", "crammed"], "x": "<b>blunt<\/b> ≠ <i>sharp<\/i> (dao); nghĩa bóng: nói thẳng thừng. <b>crisp<\/b>: giòn khô (bánh quy, táo tươi) – BrE <i>crisps<\/i> = khoai tây lát; <i>crunchy<\/i>: giòn rụm khi nhai. <b>crammed with<\/b> = <i>packed with<\/i> = chật kín."}], "grammar": {"en": {"t": "Would you mind…? / Do you mind if…?", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Mẫu<\/th><th>Dùng khi<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>Would you mind <b>+ V-ing<\/b>?<\/td><td>nhờ người khác<\/td><td>Would you mind <b>giving<\/b> these plates a wipe?<\/td><\/tr>\n<tr><td>Do you mind <b>if I + hiện tại<\/b>?<\/td><td>xin phép<\/td><td>Do you mind if I <b>open<\/b> the window?<\/td><\/tr>\n<tr><td>Would you mind <b>if I + quá khứ<\/b>?<\/td><td>xin phép lịch sự hơn<\/td><td>Would you mind if I <b>left<\/b> early?<\/td><\/tr>\n<tr><td>Do you mind <b>+ N<\/b>?<\/td><td>hỏi có phiền không<\/td><td>We've run out of coffee – do you mind <b>tea<\/b>?<\/td><\/tr><\/table>\n<p><b>Trả lời<\/b>: “mind” = phiền, nên đồng ý là <b>No, not at all / Of course not / Go ahead<\/b>. Nói “Yes” nghĩa là <i>có phiền<\/i>!<\/p>"}, "zh": {"t": "免得 / 以免 (kẻo, để khỏi)", "lvl": "B1+", "html": "\n<p><b>A，免得 B<\/b>: làm A để tránh B (B là điều không mong muốn).<\/p>\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>把蓋子蓋好，<b>免得<\/b>餅乾受潮。<\/td><td>Đậy nắp kỹ kẻo bánh ỉu.<\/td><\/tr>\n<tr><td>托盤不要歪，<b>免得<\/b>杯子滑下去。<\/td><td>Đừng nghiêng khay kẻo ly trượt.<\/td><\/tr>\n<tr><td>多穿一點，<b>以免<\/b>感冒。<\/td><td>Mặc thêm kẻo cảm.<\/td><\/tr><\/table>\n<p><b>以免<\/b> trang trọng hơn (văn viết, biển báo); <b>免得<\/b> khẩu ngữ. Khác <b>省得<\/b> (đỡ phải): 帶便當，省得出去買。<\/p>"}, "th": {"t": "เดี๋ยว… (kẻo, lát nữa sẽ…) và ระวัง", "lvl": "A2 · Bước 35", "html": "\n<p><b>เดี๋ยว<\/b> + kết quả xấu = <i>kẻo… mất<\/i> (cảnh báo nhẹ, khẩu ngữ):<\/p>\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>อย่ากินขนม <b>เดี๋ยว<\/b>อิ่มก่อน<\/td><td>Đừng ăn bánh, kẻo no trước<\/td><\/tr>\n<tr><td>ใส่ฝาไว้ <b>เดี๋ยว<\/b>ขนมไม่กรอบ<\/td><td>Đậy nắp vào, kẻo bánh hết giòn<\/td><\/tr>\n<tr><td><b>ระวัง<\/b>มีดนะ<\/td><td>Cẩn thận con dao nhé<\/td><\/tr>\n<tr><td><b>ระวัง<\/b>จะหก<\/td><td>Coi chừng đổ<\/td><\/tr><\/table>\n<p><b>เดี๋ยว<\/b> đứng một mình = “đợi chút”: <i>เดี๋ยวก่อน!<\/i> (Khoan đã!). <b>เดี๋ยวนี้<\/b> = ngay bây giờ.<\/p>"}, "de": {"t": "sonst / deshalb / trotzdem (liên từ trạng từ)", "lvl": "A2–B1", "html": "\n<p>Các từ này đứng <b>vị trí 1<\/b> của mệnh đề → động từ đứng ngay sau (đảo ngữ):<\/p>\n<table class=\"g\"><tr><th>Từ<\/th><th>Nghĩa<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>sonst<\/b><\/td><td>nếu không thì<\/td><td>Mach den Deckel drauf, <b>sonst werden<\/b> die Kekse weich.<\/td><\/tr>\n<tr><td><b>deshalb<\/b><\/td><td>vì thế<\/td><td>Der Kaffee ist alle, <b>deshalb trinken<\/b> wir Tee.<\/td><\/tr>\n<tr><td><b>trotzdem<\/b><\/td><td>dù vậy<\/td><td>Das Messer ist stumpf, <b>trotzdem schneidet<\/b> er damit.<\/td><\/tr><\/table>\n<p>So sánh với <i>weil<\/i> (động từ cuối câu): <i>…, weil der Kaffee alle <b>ist<\/b>.<\/i><\/p>"}}, "exercises": {"en": [["Would you mind giving these plates a wipe?", "Bạn lau giúp mấy cái đĩa này được không?"], ["Do you mind if I open the window?", "Tôi mở cửa sổ có phiền bạn không?"], ["Would you mind if I left a bit early?", "Tôi về sớm một chút có được không?"], ["We've run out of coffee – do you mind tea?", "Hết cà phê rồi – uống trà được không?"], ["We're a cup short, so someone will have to use a glass.", "Thiếu một cái cốc nên ai đó phải dùng ly thủy tinh."], ["Put the lid back on the tin, or the biscuits will go soft.", "Đậy nắp hộp lại, không thì bánh quy bị ỉu."], ["No sweets now – they'll spoil your appetite.", "Không ăn kẹo bây giờ – sẽ mất ngon bữa đấy."], ["This knife is so blunt it won't even cut cheese.", "Dao này cùn đến mức cắt phô mai cũng không được."], ["Don't tilt the tray or the glasses will slide off.", "Đừng nghiêng khay kẻo ly trượt xuống."], ["Rinse the plates with clean water after washing them.", "Tráng đĩa bằng nước sạch sau khi rửa."], ["The fridge was crammed with food for the party.", "Tủ lạnh nhồi đầy đồ ăn cho bữa tiệc."], ["Dinner will be served presently.", "Bữa tối sẽ được dọn ngay sau đây."]], "zh": [["把蓋子蓋好，免得餅乾受潮。|Bǎ gàizi gài hǎo, miǎnde bǐnggān shòucháo.", "Đậy nắp kỹ kẻo bánh bị ỉu."], ["托盤不要歪，免得杯子滑下去。|Tuōpán búyào wāi, miǎnde bēizi huá xiàqù.", "Đừng nghiêng khay kẻo ly trượt."], ["多穿一點，以免感冒。|Duō chuān yìdiǎn, yǐmiǎn gǎnmào.", "Mặc thêm kẻo bị cảm."], ["帶便當，省得出去買。|Dài biàndāng, shěngde chūqù mǎi.", "Mang cơm hộp, đỡ phải ra ngoài mua."], ["現在別吃糖，免得吃不下飯。|Xiànzài bié chī táng, miǎnde chī bú xià fàn.", "Giờ đừng ăn kẹo, kẻo không ăn nổi cơm."], ["咖啡用完了，喝茶可以嗎？|Kāfēi yòng wán le, hē chá kěyǐ ma?", "Cà phê hết rồi, uống trà được không?"], ["我們少一個杯子。|Wǒmen shǎo yí ge bēizi.", "Chúng ta thiếu một cái cốc."], ["這把刀很鈍。|Zhè bǎ dāo hěn dùn.", "Con dao này cùn."], ["洗完盤子要用清水沖一下。|Xǐ wán pánzi yào yòng qīngshuǐ chōng yí xià.", "Rửa đĩa xong phải tráng nước sạch."], ["冰箱塞滿了食物。|Bīngxiāng sāimǎn le shíwù.", "Tủ lạnh nhét đầy đồ ăn."], ["把酒放在地窖裡。|Bǎ jiǔ fàng zài dìjiào lǐ.", "Cất rượu dưới hầm."], ["晚餐馬上就上。|Wǎncān mǎshàng jiù shàng.", "Bữa tối dọn ngay đây."]], "th": [["อย่ากินขนม เดี๋ยวอิ่มก่อน|yàa gin khà-nǒm, dǐao ìm gɔ̀ɔn", "Đừng ăn bánh, kẻo no trước."], ["ใส่ฝาไว้ เดี๋ยวขนมไม่กรอบ|sài fǎa wái, dǐao khà-nǒm mâi grɔ̀ɔp", "Đậy nắp vào, kẻo bánh hết giòn."], ["ระวังมีดนะ|rá-wang mîit ná", "Cẩn thận con dao nhé."], ["ระวังจะหก|rá-wang jà hòk", "Coi chừng đổ."], ["เดี๋ยวก่อน|dǐao gɔ̀ɔn", "Khoan đã."], ["กาแฟหมดแล้ว|gaa-fɛɛ mòt lɛ́ɛo", "Hết cà phê rồi."], ["ขาดแก้วอยู่ใบหนึ่ง|khàat gɛ̂ɛo yùu bai nʉ̀ng", "Thiếu một cái ly."], ["มีดเล่มนี้ทื่อ|mîit lêm níi thʉ̂ʉ", "Con dao này cùn."], ["อย่าเอียงถาด|yàa iang thàat", "Đừng nghiêng khay."], ["พับผ้าปูโต๊ะ|pháp phâa-puu-tó", "Gấp khăn trải bàn."], ["วางจานไว้ในอ่างล้างจาน|waang jaan wái nai àang-láang-jaan", "Để đĩa trong bồn rửa."], ["ปิดฝาให้สนิท|pìt fǎa hâi sà-nìt", "Đậy nắp cho kín."]], "de": [["Mach den Deckel drauf, sonst werden die Kekse weich.", "Đậy nắp lại, không thì bánh bị ỉu."], ["Der Kaffee ist alle, deshalb trinken wir Tee.", "Hết cà phê rồi, vì thế ta uống trà."], ["Das Messer ist stumpf, trotzdem schneidet er damit.", "Dao cùn, dù vậy anh ấy vẫn cắt bằng nó."], ["Wir trinken Tee, weil der Kaffee alle ist.", "Ta uống trà vì hết cà phê."], ["Iss jetzt nichts, sonst verdirbst du dir den Appetit.", "Đừng ăn gì bây giờ, kẻo mất ngon bữa."], ["Uns fehlt eine Tasse.", "Chúng ta thiếu một cái cốc."], ["Kipp das Tablett nicht!", "Đừng nghiêng khay!"], ["Die Teller mit klarem Wasser abspülen.", "Tráng đĩa bằng nước sạch."], ["Das Silber muss poliert werden.", "Đồ bạc cần đánh bóng."], ["Der Wein liegt im Keller.", "Rượu cất dưới hầm."], ["Der Kühlschrank war vollgestopft.", "Tủ lạnh chật ních."], ["Das Essen wird gleich serviert.", "Bữa ăn sẽ dọn ngay."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
