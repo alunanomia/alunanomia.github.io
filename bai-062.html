@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 62 – Thể thao (3/4): Giải đấu và nhà vô địch</title>
+<meta name="claude:search" content="Bài học từ vựng Thể thao (3/4): Giải đấu và nhà vô địch với khoảng 19 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 62, "title": "Thể thao (3/4): Giải đấu và nhà vô địch", "en_title": "Sports · 3/4", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 96 (Sports). Ví dụ, giải thích và bài tập được viết mới.", "review": [60, 61]}, "sections": [{"title": "Giải đấu", "words": [{"en": "tournament", "ipa": "/ˈtʊənəmənt/", "pos": "n", "vi": "giải đấu", "zh": {"w": "錦標賽 (賽事)", "r": "jǐnbiāosài", "s": "她今年贏了三大<b>錦標賽<\/b>。", "sr": "Tā jīnnián yíng le sān dà jǐnbiāosài.", "t": "Năm nay cô ấy thắng ba giải lớn."}, "th": {"w": "การแข่งขัน (ทัวร์นาเมนต์)", "r": "thua-naa-men", "s": "ชนะสาม<b>ทัวร์นาเมนต์<\/b>ใหญ่", "sr": "chá-ná sǎam thua-naa-men yài", "t": "Thắng ba giải lớn."}, "de": {"w": "das Turnier, -e", "r": "", "s": "Sie hat drei große <b>Turniere<\/b> gewonnen.", "sr": "", "t": "Cô ấy thắng ba giải lớn."}, "enx": {"w": "tournament", "r": "/ˈtʊənəmənt/", "s": "She has won all three major <b>tournaments<\/b> this year.", "sr": "", "t": "Năm nay cô ấy thắng cả ba giải đấu lớn."}}, {"en": "sponsor", "ipa": "/ˈspɒnsə/", "pos": "n/v", "vi": "nhà tài trợ; tài trợ", "zh": {"w": "贊助商", "r": "zànzhùshāng", "s": "今年的<b>贊助商<\/b>是運動品牌。", "sr": "Jīnnián de zànzhùshāng shì yùndòng pǐnpái.", "t": "Nhà tài trợ năm nay là hãng thể thao."}, "th": {"w": "ผู้สนับสนุน (สปอนเซอร์)", "r": "phûu sà-nàp-sà-nǔn", "s": "<b>ผู้สนับสนุน<\/b>เป็นแบรนด์กีฬา", "sr": "phûu sà-nàp-sà-nǔn pen brɛɛn gii-laa", "t": "Nhà tài trợ là hãng thể thao."}, "de": {"w": "der Sponsor, -en", "r": "", "s": "Der <b>Sponsor<\/b> ist eine Sportfirma.", "sr": "", "t": "Nhà tài trợ là một hãng thể thao."}, "enx": {"w": "sponsor", "r": "/ˈspɒnsə/", "s": "The <b>sponsor<\/b> of this year's championship is a sportswear company.", "sr": "", "t": "Nhà tài trợ giải năm nay là một hãng đồ thể thao."}}, {"en": "title holder", "ipa": "/ˈtaɪtl ˌhəʊldə/", "pos": "n", "vi": "người giữ danh hiệu (đương kim vô địch)", "zh": {"w": "衛冕者 (現任冠軍)", "r": "wèimiǎn zhě", "s": "<b>現任冠軍<\/b>可能被取消頭銜。", "sr": "Xiànrèn guànjūn kěnéng bèi qǔxiāo tóuxián.", "t": "Đương kim vô địch có thể bị tước danh hiệu."}, "th": {"w": "แชมป์เก่า (ผู้ครองแชมป์)", "r": "phûu khrɔɔng chɛ́m", "s": "<b>ผู้ครองแชมป์<\/b>อาจถูกริบตำแหน่ง", "sr": "phûu khrɔɔng chɛ́m àat thùuk ríp tam-nɛ̀ng", "t": "Người giữ danh hiệu có thể bị tước."}, "de": {"w": "der Titelverteidiger, -", "r": "", "s": "Dem <b>Titelverteidiger<\/b> droht der Titelverlust.", "sr": "", "t": "Đương kim vô địch có nguy cơ mất danh hiệu."}, "enx": {"w": "title holder", "r": "/ˈtaɪtl ˌhəʊldə/", "s": "The current <b>title holder<\/b> is in danger of being stripped of it.", "sr": "", "t": "Đương kim vô địch có nguy cơ bị tước danh hiệu."}}, {"en": "undisputed", "ipa": "/ˌʌndɪˈspjuːtɪd/", "pos": "adj", "vi": "không thể bàn cãi", "zh": {"w": "無可爭議", "r": "wú kě zhēngyì", "s": "他是<b>無可爭議<\/b>的世界冠軍。", "sr": "Tā shì wú kě zhēngyì de shìjiè guànjūn.", "t": "Anh ấy là nhà vô địch thế giới không bàn cãi."}, "th": {"w": "ไร้ข้อกังขา", "r": "rái khɔ̂ɔ gang-khǎa", "s": "เขาเป็นแชมป์โลก<b>ไร้ข้อกังขา<\/b>", "sr": "khǎo pen chɛ́m lôok rái khɔ̂ɔ gang-khǎa", "t": "Anh ấy là vô địch thế giới không bàn cãi."}, "de": {"w": "unbestritten", "r": "", "s": "Er ist der <b>unbestrittene<\/b> Weltmeister.", "sr": "", "t": "Anh ấy là nhà vô địch thế giới không bàn cãi."}, "enx": {"w": "undisputed", "r": "/ˌʌndɪˈspjuːtɪd/", "s": "Having beaten all six challengers, he is now the <b>undisputed<\/b> world champion.", "sr": "", "t": "Thắng cả sáu người thách đấu, anh ấy là nhà vô địch thế giới không thể bàn cãi."}}, {"en": "narrowly", "ipa": "/ˈnærəʊli/", "pos": "adv", "vi": "sát nút, suýt soát", "zh": {"w": "險勝", "r": "xiǎnshèng", "s": "雪菲爾以八十六比八十五<b>險勝<\/b>。", "sr": "Xuěfēi'ěr yǐ bāshíliù bǐ bāshíwǔ xiǎnshèng.", "t": "Sheffield thắng sát nút 86–85."}, "th": {"w": "อย่างหวุดหวิด", "r": "yàang wùt-wìt", "s": "ชนะ<b>อย่างหวุดหวิด<\/b>", "sr": "chá-ná yàang wùt-wìt", "t": "Thắng sát nút."}, "de": {"w": "knapp", "r": "", "s": "Sheffield gewann <b>knapp<\/b> mit 86:85.", "sr": "", "t": "Sheffield thắng sát nút 86:85."}, "enx": {"w": "narrowly", "r": "/ˈnærəʊli/", "s": "Sheffield <b>narrowly<\/b> defeated London 86–85.", "sr": "", "t": "Sheffield thắng sát nút London 86–85."}}, {"en": "come out on top", "ipa": "/ˌkʌm aʊt ɒn ˈtɒp/", "pos": "phr", "vi": "giành chiến thắng (cuối cùng)", "zh": {"w": "勝出", "r": "shèngchū", "s": "風向改變，我們可能會<b>勝出<\/b>。", "sr": "Fēngxiàng gǎibiàn, wǒmen kěnéng huì shèngchū.", "t": "Gió đổi chiều, ta có thể thắng."}, "th": {"w": "เป็นฝ่ายชนะ", "r": "pen fàai chá-ná", "s": "ทีมเราอาจ<b>เป็นฝ่ายชนะ<\/b>", "sr": "thiim rao àat pen fàai chá-ná", "t": "Đội ta có thể thắng."}, "de": {"w": "als Sieger hervorgehen", "r": "", "s": "Unser Team könnte <b>als Sieger hervorgehen<\/b>.", "sr": "", "t": "Đội ta có thể giành chiến thắng."}, "enx": {"w": "come out on top", "r": "/ˌkʌm aʊt ɒn ˈtɒp/", "s": "The wind changed, and it seemed our sailing team might <b>come out on top<\/b>.", "sr": "", "t": "Gió đổi chiều, dường như đội thuyền buồm của ta có thể thắng."}}, {"en": "against all odds", "ipa": "/əˌɡenst ˌɔːl ˈɒdz/", "pos": "phr", "vi": "bất chấp mọi khó khăn", "zh": {"w": "逆轉 (不被看好卻)", "r": "bú bèi kànhǎo què", "s": "她<b>不被看好卻<\/b>贏了。", "sr": "Tā bú bèi kànhǎo què yíng le.", "t": "Không ai đánh giá cao nhưng cô ấy vẫn thắng."}, "th": {"w": "ฝ่าทุกอุปสรรค", "r": "fàa thúk ùp-pà-sàk", "s": "เธอชนะ<b>ฝ่าทุกอุปสรรค<\/b>", "sr": "thəə chá-ná fàa thúk ùp-pà-sàk", "t": "Cô ấy thắng vượt mọi trở ngại."}, "de": {"w": "allen Widrigkeiten zum Trotz", "r": "", "s": "Sie gewann <b>allen Widrigkeiten zum Trotz<\/b>.", "sr": "", "t": "Cô ấy thắng bất chấp mọi khó khăn."}, "enx": {"w": "against all odds", "r": "/əˌɡenst ˌɔːl ˈɒdz/", "s": "Deborah won the match <b>against all odds<\/b>.", "sr": "", "t": "Deborah thắng trận bất chấp mọi khó khăn."}}, {"en": "carry off", "ipa": "/ˌkæri ˈɒf/", "pos": "v", "vi": "giành được (giải thưởng)", "zh": {"w": "奪得", "r": "duódé", "s": "經過多年訓練，他<b>奪得<\/b>金牌。", "sr": "Jīngguò duō nián xùnliàn, tā duódé jīnpái.", "t": "Sau nhiều năm tập luyện, anh ấy giành HCV."}, "th": {"w": "คว้า", "r": "khwáa", "s": "<b>คว้า<\/b>เหรียญทอง", "sr": "khwáa rǐan thɔɔng", "t": "Giành huy chương vàng."}, "de": {"w": "davontragen", "r": "", "s": "Sie will die Goldmedaille <b>davontragen<\/b>.", "sr": "", "t": "Anh ấy giành huy chương vàng."}, "enx": {"w": "carry off", "r": "/ˌkæri ˈɒf/", "s": "After years of training, she hopes to <b>carry off<\/b> the gold medal.", "sr": "", "t": "Sau nhiều năm tập luyện, cô ấy hy vọng giành huy chương vàng."}}, {"en": "fulfil", "ipa": "/fʊlˈfɪl/", "pos": "v", "vi": "thực hiện (ước mơ, hoài bão)", "zh": {"w": "實現", "r": "shíxiàn", "s": "他<b>實現<\/b>了攀登聖母峰的夢想。", "sr": "Tā shíxiàn le pāndēng Shèngmǔfēng de mèngxiǎng.", "t": "Anh ấy thực hiện ước mơ leo Everest."}, "th": {"w": "ทำให้เป็นจริง (สานฝัน)", "r": "sǎan fǎn", "s": "เขา<b>สานฝัน<\/b>พิชิตเอเวอเรสต์", "sr": "khǎo sǎan fǎn phí-chít ee-wəə-rèet", "t": "Anh ấy thực hiện giấc mơ chinh phục Everest."}, "de": {"w": "erfüllen", "r": "", "s": "Er hat sich seinen Lebenstraum <b>erfüllt<\/b>.", "sr": "", "t": "Anh ấy đã thực hiện ước mơ cả đời."}, "enx": {"w": "fulfil", "r": "/fʊlˈfɪl/", "s": "He <b>fulfil<\/b>led his lifelong ambition of climbing Everest.", "sr": "", "t": "Anh ấy thực hiện được hoài bão cả đời là leo Everest."}}]}, {"title": "Rèn luyện", "words": [{"en": "build up", "ipa": "/ˌbɪld ˈʌp/", "pos": "v", "vi": "tăng cường, xây dựng dần (sức lực)", "zh": {"w": "增強 (鍛鍊)", "r": "zēngqiáng", "s": "他每天訓練<b>增強<\/b>體力。", "sr": "Tā měitiān xùnliàn zēngqiáng tǐlì.", "t": "Anh ấy tập mỗi ngày tăng thể lực."}, "th": {"w": "เสริมสร้าง", "r": "sə̌əm-sâang", "s": "ซ้อมทุกวัน<b>เสริมสร้าง<\/b>กำลัง", "sr": "sɔ́ɔm thúk wan sə̌əm-sâang gam-lang", "t": "Tập mỗi ngày tăng sức lực."}, "de": {"w": "aufbauen", "r": "", "s": "Er <b>baut<\/b> seine Kraft auf.", "sr": "", "t": "Anh ấy tăng cường sức lực."}, "enx": {"w": "build up", "r": "/ˌbɪld ˈʌp/", "s": "He trains every day to <b>build up<\/b> his strength for the fight.", "sr": "", "t": "Anh ấy tập mỗi ngày để tăng cường sức lực cho trận đấu."}}, {"en": "spur on", "ipa": "/ˌspɜːr ˈɒn/", "pos": "v", "vi": "thúc giục, cổ vũ", "zh": {"w": "激勵 (加油打氣)", "r": "jiāyóu dǎqì", "s": "球迷們為他<b>加油打氣<\/b>。", "sr": "Qiúmímen wèi tā jiāyóu dǎqì.", "t": "Người hâm mộ cổ vũ anh ấy."}, "th": {"w": "เชียร์ (กระตุ้น)", "r": "chia", "s": "แฟน ๆ <b>เชียร์<\/b>ให้เขาสู้", "sr": "fɛɛn fɛɛn chia hâi khǎo sûu", "t": "Fan cổ vũ anh ấy chiến đấu."}, "de": {"w": "anfeuern", "r": "", "s": "Die Fans <b>feuerten<\/b> ihn an.", "sr": "", "t": "Người hâm mộ cổ vũ anh ấy."}, "enx": {"w": "spur on", "r": "/ˌspɜːr ˈɒn/", "s": "His supporters tried everything to <b>spur on<\/b> their hero.", "sr": "", "t": "Người hâm mộ làm mọi cách để cổ vũ anh ấy."}}, {"en": "exhaustion", "ipa": "/ɪɡˈzɔːstʃən/", "pos": "n", "vi": "sự kiệt sức", "zh": {"w": "精疲力竭", "r": "jīng pí lì jié", "s": "馬拉松選手<b>精疲力竭<\/b>地進場。", "sr": "Mǎlāsōng xuǎnshǒu jīng pí lì jié de jìn chǎng.", "t": "Vận động viên marathon kiệt sức vào sân."}, "th": {"w": "เหนื่อยล้า (ความเหนื่อยล้า)", "r": "khwaam nʉ̀ay-láa", "s": "นักวิ่ง<b>เหนื่อยล้า<\/b>สุด ๆ", "sr": "nák wîng nʉ̀ay-láa sùt sùt", "t": "Vận động viên kiệt sức."}, "de": {"w": "die Erschöpfung", "r": "", "s": "Er war am Rande der <b>Erschöpfung<\/b>.", "sr": "", "t": "Anh ấy gần kiệt sức."}, "enx": {"w": "exhaustion", "r": "/ɪɡˈzɔːstʃən/", "s": "Close to complete <b>exhaustion<\/b>, the marathon runner entered the stadium.", "sr": "", "t": "Gần như kiệt sức hoàn toàn, vận động viên marathon chạy vào sân."}}, {"en": "take to", "ipa": "/ˈteɪk tuː/", "pos": "v", "vi": "bắt đầu thích (một việc mới)", "zh": {"w": "喜歡上", "r": "xǐhuan shàng", "s": "她試了風帆，但沒<b>喜歡上<\/b>。", "sr": "Tā shì le fēngfān, dàn méi xǐhuan shàng.", "t": "Cô ấy thử lướt ván buồm nhưng không thích."}, "th": {"w": "ชอบ (ติดใจ)", "r": "tìt jai", "s": "เธอลองแล้วไม่<b>ติดใจ<\/b>", "sr": "thəə lɔɔng lɛ́ɛo mâi tìt jai", "t": "Cô ấy thử rồi không thích."}, "de": {"w": "Gefallen (Gefallen finden an)", "r": "", "s": "Sie fand keinen <b>Gefallen<\/b> am Windsurfen.", "sr": "", "t": "Cô ấy chẳng thích lướt ván buồm."}, "enx": {"w": "take to", "r": "/ˈteɪk tuː/", "s": "She tried windsurfing, but she didn't <b>take to<\/b> it at all.", "sr": "", "t": "Cô ấy thử lướt ván buồm nhưng chẳng thích chút nào."}}, {"en": "at your own risk", "ipa": "/ət jər ˌəʊn ˈrɪsk/", "pos": "phr", "vi": "tự chịu rủi ro", "zh": {"w": "風險自負", "r": "fēngxiǎn zìfù", "s": "登山<b>風險自負<\/b>。", "sr": "Dēngshān fēngxiǎn zìfù.", "t": "Leo núi tự chịu rủi ro."}, "th": {"w": "ความเสี่ยงของตัวเอง", "r": "khwaam sìang khɔ̌ɔng tua-eeng", "s": "ปีนเขาเป็น<b>ความเสี่ยงของตัวเอง<\/b>", "sr": "piin khǎo pen khwaam sìang khɔ̌ɔng tua-eeng", "t": "Leo núi tự chịu rủi ro."}, "de": {"w": "auf eigene Gefahr", "r": "", "s": "Klettern <b>auf eigene Gefahr<\/b>!", "sr": "", "t": "Leo núi tự chịu rủi ro!"}, "enx": {"w": "at your own risk", "r": "/ət jər ˌəʊn ˈrɪsk/", "s": "You can go climbing, but it's entirely <b>at your own risk<\/b>.", "sr": "", "t": "Bạn có thể đi leo núi, nhưng hoàn toàn tự chịu rủi ro."}}]}, {"title": "Sân vận động và báo chí", "words": [{"en": "no end in sight", "ipa": "/ˌnəʊ ˌend ɪn ˈsaɪt/", "pos": "phr", "vi": "chưa thấy hồi kết", "zh": {"w": "遙遙無期", "r": "yáoyáo wú qī", "s": "球場蓋了十幾年，完工<b>遙遙無期<\/b>。", "sr": "Qiúchǎng gài le shí jǐ nián, wángōng yáoyáo wú qī.", "t": "Sân xây hơn mười năm, hoàn công chưa biết khi nào."}, "th": {"w": "ยังไม่เห็นจุดจบ", "r": "yang mâi hěn jùt-jòp", "s": "สร้างมาสิบปี<b>ยังไม่เห็นจุดจบ<\/b>", "sr": "sâang maa sìp pii yang mâi hěn jùt-jòp", "t": "Xây mười năm chưa thấy hồi kết."}, "de": {"w": "kein Ende in Sicht", "r": "", "s": "Beim Stadionbau ist <b>kein Ende in Sicht<\/b>.", "sr": "", "t": "Việc xây sân chưa thấy hồi kết."}, "enx": {"w": "no end in sight", "r": "/ˌnəʊ ˌend ɪn ˈsaɪt/", "s": "The stadium has taken over a decade to build, and there's <b>no end in sight<\/b>.", "sr": "", "t": "Sân vận động xây hơn mười năm mà chưa thấy hồi kết."}}, {"en": "on account of", "ipa": "/ɒn əˈkaʊnt əv/", "pos": "prep", "vi": "vì, do", "zh": {"w": "由於", "r": "yóuyú", "s": "<b>由於<\/b>大雨，比賽取消了。", "sr": "Yóuyú dàyǔ, bǐsài qǔxiāo le.", "t": "Do mưa lớn, trận đấu bị hủy."}, "th": {"w": "เนื่องด้วย", "r": "nʉ̂ang dûay", "s": "ยกเลิก<b>เนื่องด้วย<\/b>ฝนตกหนัก", "sr": "yók-lə̂ək nʉ̂ang dûay fǒn tòk nàk", "t": "Hủy vì mưa lớn."}, "de": {"w": "wegen (aufgrund)", "r": "", "s": "Das Spiel fällt <b>wegen<\/b> Regen aus.", "sr": "", "t": "Trận đấu bị hủy vì mưa."}, "enx": {"w": "on account of", "r": "/ɒn əˈkaʊnt əv/", "s": "Today's match has been cancelled <b>on account of<\/b> the heavy rain.", "sr": "", "t": "Trận hôm nay bị hủy vì mưa lớn."}}, {"en": "scrutiny", "ipa": "/ˈskruːtəni/", "pos": "n", "vi": "sự soi xét kỹ lưỡng", "zh": {"w": "檢視 (放大檢視)", "r": "fàngdà jiǎnshì", "s": "奪冠後他的私生活被<b>放大檢視<\/b>。", "sr": "Duóguàn hòu tā de sīshēnghuó bèi fàngdà jiǎnshì.", "t": "Sau khi vô địch, đời tư anh ấy bị soi kỹ."}, "th": {"w": "จับตามอง (การจับตามอง)", "r": "gaan jàp-taa-mɔɔng", "s": "ชีวิตส่วนตัวถูก<b>จับตามอง<\/b>", "sr": "chii-wít sùan-tua thùuk jàp-taa-mɔɔng", "t": "Đời tư bị theo dõi sát."}, "de": {"w": "die genaue Prüfung (unter Beobachtung)", "r": "", "s": "Sein Privatleben steht <b>unter Beobachtung<\/b>.", "sr": "", "t": "Đời tư anh ấy bị soi xét."}, "enx": {"w": "scrutiny", "r": "/ˈskruːtəni/", "s": "His private life has come under close public <b>scrutiny<\/b> since he won the title.", "sr": "", "t": "Đời tư anh ấy bị công chúng soi kỹ từ khi giành danh hiệu."}}, {"en": "in short", "ipa": "/ɪn ˈʃɔːt/", "pos": "phr", "vi": "tóm lại", "zh": {"w": "總之", "r": "zǒngzhī", "s": "<b>總之<\/b>，他是完美的選手。", "sr": "Zǒngzhī, tā shì wánměi de xuǎnshǒu.", "t": "Tóm lại anh ấy là đấu thủ hoàn hảo."}, "th": {"w": "สรุปก็คือ", "r": "sà-rùp gɔ̂ɔ khʉʉ", "s": "<b>สรุปก็คือ<\/b>เขาเป็นนักกีฬาที่สมบูรณ์แบบ", "sr": "sà-rùp gɔ̂ɔ khʉʉ khǎo pen nák-gii-laa thîi sǒm-buun-bɛ̀ɛp", "t": "Tóm lại anh ấy là vận động viên hoàn hảo."}, "de": {"w": "kurz gesagt", "r": "", "s": "<b>Kurz gesagt<\/b>: der perfekte Sportler.", "sr": "", "t": "Tóm lại: vận động viên hoàn hảo."}, "enx": {"w": "in short", "r": "/ɪn ˈʃɔːt/", "s": "Tom trains hard, is talented and eager – <b>in short<\/b>, the perfect competitor.", "sr": "", "t": "Tom tập chăm, có tài và khát khao – tóm lại, một đấu thủ hoàn hảo."}}, {"en": "poles apart", "ipa": "/ˌpəʊlz əˈpɑːt/", "pos": "idiom", "vi": "khác nhau một trời một vực", "zh": {"w": "天差地遠", "r": "tiān chā dì yuǎn", "s": "兄弟倆的成績<b>天差地遠<\/b>。", "sr": "Xiōngdì liǎ de chéngjī tiān chā dì yuǎn.", "t": "Thành tích hai anh em cách xa nhau."}, "th": {"w": "ต่างกันราวฟ้ากับดิน", "r": "tàang gan raao fáa gàp din", "s": "สองพี่น้อง<b>ต่างกันราวฟ้ากับดิน<\/b>", "sr": "sɔ̌ɔng phîi-nɔ́ɔng tàang gan raao fáa gàp din", "t": "Hai anh em khác nhau một trời một vực."}, "de": {"w": "Welten (Welten liegen zwischen)", "r": "", "s": "Zwischen den Brüdern liegen <b>Welten<\/b>.", "sr": "", "t": "Hai anh em khác nhau một trời một vực."}, "enx": {"w": "poles apart", "r": "/ˌpəʊlz əˈpɑːt/", "s": "The brothers remain <b>poles apart<\/b> in sporting achievement.", "sr": "", "t": "Hai anh em khác nhau một trời một vực về thành tích thể thao."}}]}], "confuse": [{"t": "Tournament, championship, league", "words": ["tournament", "title holder", "undisputed"], "x": "<b>tournament<\/b>: giải đấu loại (tennis, cờ); <i>championship<\/i>: giải vô địch; <i>league<\/i>: giải vòng tròn tính điểm (bóng đá). <b>title holder<\/b>: đương kim vô địch; <b>undisputed<\/b>: không thể bàn cãi."}, {"t": "Narrowly, barely, come out on top", "words": ["narrowly", "come out on top", "against all odds"], "x": "<b>narrowly<\/b>: sát nút (<i>narrowly win/lose/escape<\/i>); <i>barely<\/i>: vừa đủ; <b>come out on top<\/b>: thắng cuối cùng; <b>against all (the) odds<\/b>: bất chấp nghịch cảnh (khác <i>the odds are against<\/i> – bài 61)."}, {"t": "Carry off, fulfil, achieve", "words": ["carry off", "fulfil"], "x": "<b>carry off<\/b> a prize: giành giải; cũng = làm trót lọt việc khó (<i>carry it off<\/i>); <b>fulfil<\/b> an ambition/dream/promise; <i>achieve<\/i> a goal; <i>realise<\/i> a dream."}, {"t": "Build up, spur on, exhaustion", "words": ["build up", "spur on", "exhaustion"], "x": "<b>build up<\/b> strength/stamina: tăng dần; <b>spur sb on<\/b>: thúc ai tiến lên (<i>spur<\/i> = cựa thúc ngựa; <i>on the spur of the moment<\/i> = bột phát); <b>exhaustion<\/b>: kiệt sức (<i>exhausted<\/i>)."}, {"t": "Take to, take up, go in for", "words": ["take to", "at your own risk"], "x": "<b>take to<\/b> sth: bắt đầu thích (tự nhiên); <i>take up<\/i>: bắt đầu tập (bài 60); <i>go in for<\/i>: thích/tham gia (bài 63). <b>at your own risk<\/b>: tự chịu trách nhiệm."}, {"t": "On account of, in short, poles apart", "words": ["on account of", "in short", "poles apart", "no end in sight", "scrutiny"], "x": "<b>on account of<\/b> = <i>because of / owing to<\/i> (trang trọng); <b>in short<\/b> = <i>in a word<\/i>; <b>poles apart<\/b>: khác biệt hoàn toàn; <b>no end in sight<\/b>: chưa thấy hồi kết; <b>under scrutiny<\/b>: bị soi xét."}], "grammar": {"en": {"t": "Tương lai hoàn thành (future perfect)", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Thì<\/th><th>Cấu trúc<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>Future perfect<\/td><td>will have + V3<\/td><td>By 2030 they <b>will have built<\/b> a new stadium.<\/td><\/tr>\n<tr><td>Future perfect continuous<\/td><td>will have been + V-ing<\/td><td>By June she <b>will have been training<\/b> for ten years.<\/td><\/tr>\n<tr><td>Phủ định<\/td><td>won't have + V3<\/td><td>They <b>won't have finished<\/b> it by then.<\/td><\/tr><\/table>\n<p>Dấu hiệu: <b>by + thời điểm<\/b>, <b>by the time<\/b> + hiện tại đơn, <b>before<\/b>: <i>By the time the Games start, the stadium <b>will have been completed<\/b>.<\/i><\/p>"}, "zh": {"t": "到…的時候 / 以前就…了 (đến lúc… đã…)", "lvl": "B1+", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>到<\/b>二〇三〇年，新球場<b>就<\/b>蓋好<b>了<\/b>。<\/td><td>Đến 2030, sân mới đã xây xong.<\/td><\/tr>\n<tr><td><b>等<\/b>比賽開始<b>的時候<\/b>，他<b>已經<\/b>訓練十年<b>了<\/b>。<\/td><td>Đến lúc giải bắt đầu, anh ấy đã tập mười năm.<\/td><\/tr>\n<tr><td>六月<b>以前<\/b>一定<b>會<\/b>完工。<\/td><td>Trước tháng Sáu chắc chắn sẽ xong.<\/td><\/tr><\/table>\n<p>Tiếng Trung không có thì; dùng mốc thời gian + 就/已經 + V + 了 để diễn đạt “sẽ đã xong”.<\/p>"}, "th": {"t": "ภายใน… จะ…เสร็จ / พอถึง…ก็…แล้ว", "lvl": "A2–B1 · Bước 62", "html": "\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>ภายใน<\/b>ปี 2030 <b>จะ<\/b>สร้างสนาม<b>เสร็จ<\/b><\/td><td>Trong năm 2030 sẽ xây xong sân<\/td><\/tr>\n<tr><td><b>พอถึง<\/b>เดือนมิถุนา เธอ<b>ก็<\/b>ซ้อมมาสิบปี<b>แล้ว<\/b><\/td><td>Đến tháng Sáu, cô ấy đã tập mười năm<\/td><\/tr>\n<tr><td><b>คงจะ<\/b>เสร็จ<b>แล้ว<\/b><\/td><td>Chắc sẽ xong rồi<\/td><\/tr><\/table>"}, "de": {"t": "Futur II (wird … gebaut haben)", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Ví dụ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>werden + P2 + haben<\/td><td>Bis 2030 <b>wird<\/b> man das Stadion <b>gebaut haben<\/b>.<\/td><td>Đến 2030 người ta sẽ đã xây xong sân.<\/td><\/tr>\n<tr><td>werden + P2 + sein<\/td><td>Bis dahin <b>wird<\/b> sie ins Finale <b>gekommen sein<\/b>.<\/td><td>Đến lúc đó cô ấy sẽ đã vào chung kết.<\/td><\/tr>\n<tr><td>Phỏng đoán quá khứ<\/td><td>Er <b>wird<\/b> den Zug <b>verpasst haben<\/b>.<\/td><td>Chắc anh ấy đã lỡ tàu.<\/td><\/tr><\/table>\n<p>Trong khẩu ngữ người Đức thường dùng Perfekt + mốc thời gian thay Futur II: <i>Bis 2030 ist das Stadion fertig.<\/i><\/p>"}}, "exercises": {"en": [["By 2030 they will have built a new stadium.", "Đến 2030 họ sẽ xây xong một sân vận động mới."], ["By June she will have been training for ten years.", "Đến tháng Sáu cô ấy sẽ tập được mười năm."], ["They won't have finished it by then.", "Đến lúc đó họ vẫn chưa xong."], ["She has won all three major tournaments this year.", "Năm nay cô ấy thắng cả ba giải lớn."], ["He is now the undisputed world champion.", "Anh ấy giờ là nhà vô địch thế giới không bàn cãi."], ["Sheffield narrowly defeated London.", "Sheffield thắng sát nút London."], ["Deborah won the match against all odds.", "Deborah thắng bất chấp mọi khó khăn."], ["He fulfilled his lifelong ambition.", "Anh ấy thực hiện được hoài bão cả đời."], ["His supporters did everything to spur him on.", "Người hâm mộ làm mọi cách để cổ vũ anh ấy."], ["She tried windsurfing but didn't take to it.", "Cô ấy thử lướt ván buồm nhưng không thích."], ["The match was cancelled on account of the rain.", "Trận đấu bị hủy vì mưa."], ["In short, he's the perfect competitor.", "Tóm lại, anh ấy là đấu thủ hoàn hảo."]], "zh": [["到二〇三〇年，新球場就蓋好了。|Dào èr líng sān líng nián, xīn qiúchǎng jiù gài hǎo le.", "Đến 2030 sân mới đã xây xong."], ["等比賽開始的時候，他已經訓練十年了。|Děng bǐsài kāishǐ de shíhou, tā yǐjīng xùnliàn shí nián le.", "Đến lúc giải bắt đầu anh ấy đã tập mười năm."], ["六月以前一定會完工。|Liù yuè yǐqián yídìng huì wángōng.", "Trước tháng Sáu chắc chắn xong."], ["她今年贏了三大錦標賽。|Tā jīnnián yíng le sān dà jǐnbiāosài.", "Năm nay cô ấy thắng ba giải lớn."], ["他是無可爭議的世界冠軍。|Tā shì wú kě zhēngyì de shìjiè guànjūn.", "Anh ấy là vô địch thế giới không bàn cãi."], ["雪菲爾險勝倫敦。|Xuěfēi'ěr xiǎnshèng Lúndūn.", "Sheffield thắng sát nút London."], ["他奪得金牌。|Tā duódé jīnpái.", "Anh ấy giành huy chương vàng."], ["他實現了夢想。|Tā shíxiàn le mèngxiǎng.", "Anh ấy thực hiện được ước mơ."], ["球迷們為他加油打氣。|Qiúmímen wèi tā jiāyóu dǎqì.", "Người hâm mộ cổ vũ anh ấy."], ["登山風險自負。|Dēngshān fēngxiǎn zìfù.", "Leo núi tự chịu rủi ro."], ["由於大雨，比賽取消了。|Yóuyú dàyǔ, bǐsài qǔxiāo le.", "Do mưa lớn, trận đấu bị hủy."], ["兄弟倆的成績天差地遠。|Xiōngdì liǎ de chéngjī tiān chā dì yuǎn.", "Thành tích hai anh em cách xa nhau."]], "th": [["ภายในปี 2030 จะสร้างสนามเสร็จ|phaai-nai pii sɔ̌ɔng-phan-sǎam-sìp jà sâang sà-nǎam sèt", "Trong năm 2030 sẽ xây xong sân."], ["พอถึงเดือนมิถุนา เธอก็ซ้อมมาสิบปีแล้ว|phɔɔ thʉ̌ng dʉan mí-thù-naa, thəə gɔ̂ɔ sɔ́ɔm maa sìp pii lɛ́ɛo", "Đến tháng Sáu cô ấy đã tập mười năm."], ["คงจะเสร็จแล้ว|khong jà sèt lɛ́ɛo", "Chắc sẽ xong rồi."], ["ชนะสามทัวร์นาเมนต์ใหญ่|chá-ná sǎam thua-naa-men yài", "Thắng ba giải lớn."], ["ชนะอย่างหวุดหวิด|chá-ná yàang wùt-wìt", "Thắng sát nút."], ["คว้าเหรียญทอง|khwáa rǐan thɔɔng", "Giành huy chương vàng."], ["เธอชนะฝ่าทุกอุปสรรค|thəə chá-ná fàa thúk ùp-pà-sàk", "Cô ấy thắng vượt mọi trở ngại."], ["แฟน ๆ เชียร์ให้เขาสู้|fɛɛn fɛɛn chia hâi khǎo sûu", "Fan cổ vũ anh ấy chiến đấu."], ["เธอลองแล้วไม่ติดใจ|thəə lɔɔng lɛ́ɛo mâi tìt jai", "Cô ấy thử rồi không thích."], ["ยกเลิกเนื่องด้วยฝนตกหนัก|yók-lə̂ək nʉ̂ang dûay fǒn tòk nàk", "Hủy vì mưa lớn."], ["ชีวิตส่วนตัวถูกจับตามอง|chii-wít sùan-tua thùuk jàp-taa-mɔɔng", "Đời tư bị theo dõi sát."], ["สองพี่น้องต่างกันราวฟ้ากับดิน|sɔ̌ɔng phîi-nɔ́ɔng tàang gan raao fáa gàp din", "Hai anh em khác nhau một trời một vực."]], "de": [["Bis 2030 wird man das Stadion gebaut haben.", "Đến 2030 người ta sẽ xây xong sân."], ["Bis dahin wird sie ins Finale gekommen sein.", "Đến lúc đó cô ấy sẽ đã vào chung kết."], ["Er wird den Zug verpasst haben.", "Chắc anh ấy đã lỡ tàu."], ["Sie hat drei große Turniere gewonnen.", "Cô ấy thắng ba giải lớn."], ["Er ist der unbestrittene Weltmeister.", "Anh ấy là nhà vô địch không bàn cãi."], ["Sheffield gewann knapp.", "Sheffield thắng sát nút."], ["Er trug die Goldmedaille davon.", "Anh ấy giành huy chương vàng."], ["Er hat sich seinen Lebenstraum erfüllt.", "Anh ấy thực hiện ước mơ cả đời."], ["Die Fans feuerten ihn an.", "Người hâm mộ cổ vũ anh ấy."], ["Klettern auf eigene Gefahr!", "Leo núi tự chịu rủi ro!"], ["Das Spiel fällt wegen Regen aus.", "Trận đấu bị hủy vì mưa."], ["Zwischen den Brüdern liegen Welten.", "Hai anh em khác nhau một trời một vực."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
