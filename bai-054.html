@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 54 – Kỳ nghỉ (1/2): Điểm đến và kế hoạch</title>
+<meta name="claude:search" content="Bài học từ vựng Kỳ nghỉ (1/2): Điểm đến và kế hoạch với khoảng 20 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 54, "title": "Kỳ nghỉ (1/2): Điểm đến và kế hoạch", "en_title": "Holidays · 1/2", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 60 (Holidays). Ví dụ, giải thích và bài tập được viết mới.", "review": [52, 53]}, "sections": [{"title": "Điểm đến", "words": [{"en": "tourist attraction", "ipa": "/ˈtʊərɪst əˌtrækʃn/", "pos": "n", "vi": "điểm thu hút khách du lịch", "zh": {"w": "觀光景點", "r": "guānguāng jǐngdiǎn", "s": "九份是熱門的<b>觀光景點<\/b>。", "sr": "Jiǔfèn shì rèmén de guānguāng jǐngdiǎn.", "t": "Cửu Phần là điểm du lịch nổi tiếng."}, "th": {"w": "สถานที่ท่องเที่ยว", "r": "sà-thǎan-thîi thɔ̂ng-thîaw", "s": "วัดพระแก้วเป็น<b>สถานที่ท่องเที่ยว<\/b>ยอดนิยม", "sr": "wát phrá-gɛ̂ɛo pen sà-thǎan-thîi thɔ̂ng-thîaw yɔ̂ɔt ní-yom", "t": "Chùa Phật Ngọc là điểm du lịch nổi tiếng."}, "de": {"w": "die Sehenswürdigkeit, -en", "r": "", "s": "Das Brandenburger Tor ist eine bekannte <b>Sehenswürdigkeit<\/b>.", "sr": "", "t": "Cổng Brandenburg là thắng cảnh nổi tiếng."}, "enx": {"w": "tourist attraction", "r": "/ˈtʊərɪst əˌtrækʃn/", "s": "The Statue of Liberty is a popular <b>tourist attraction<\/b>.", "sr": "", "t": "Tượng Nữ thần Tự do là điểm du lịch nổi tiếng."}}, {"en": "holiday resort", "ipa": "/ˈhɒlədeɪ rɪˌzɔːt/", "pos": "n", "vi": "khu nghỉ dưỡng", "zh": {"w": "度假勝地", "r": "dùjià shèngdì", "s": "墾丁是有名的<b>度假勝地<\/b>。", "sr": "Kěndīng shì yǒumíng de dùjià shèngdì.", "t": "Khẩn Đinh là khu nghỉ dưỡng nổi tiếng."}, "th": {"w": "รีสอร์ต (เมืองตากอากาศ)", "r": "ríi-sɔ̀ɔt", "s": "หัวหินเป็น<b>เมืองตากอากาศ<\/b>", "sr": "hǔa-hǐn pen mʉang tàak aa-gàat", "t": "Hua Hin là thị trấn nghỉ mát."}, "de": {"w": "der Ferienort, -e", "r": "", "s": "Wir fahren jeden Sommer in denselben <b>Ferienort<\/b>.", "sr": "", "t": "Hè nào chúng tôi cũng đến cùng một khu nghỉ."}, "enx": {"w": "holiday resort", "r": "/ˈhɒlədeɪ rɪˌzɔːt/", "s": "Every summer the Browns go to a <b>holiday resort<\/b> on the Spanish coast.", "sr": "", "t": "Hè nào nhà Brown cũng đến một khu nghỉ dưỡng ở bờ biển Tây Ban Nha."}}, {"en": "secluded", "ipa": "/sɪˈkluːdɪd/", "pos": "adj", "vi": "hẻo lánh, kín đáo, ít người", "zh": {"w": "隱密 (幽靜)", "r": "yǐnmì", "s": "島上有幾個<b>隱密<\/b>的海灘。", "sr": "Dǎo shàng yǒu jǐ ge yǐnmì de hǎitān.", "t": "Trên đảo có vài bãi biển kín đáo."}, "th": {"w": "สงบเงียบ (ลับตาคน)", "r": "láp taa khon", "s": "เกาะมีหาด<b>ลับตาคน<\/b>", "sr": "gɔ̀ mii hàat láp taa khon", "t": "Đảo có bãi biển vắng người."}, "de": {"w": "abgelegen (einsam)", "r": "", "s": "Die Insel hat <b>einsame<\/b> Strände.", "sr": "", "t": "Hòn đảo có những bãi biển vắng vẻ."}, "enx": {"w": "secluded", "r": "/sɪˈkluːdɪd/", "s": "The island has some lovely <b>secluded<\/b> beaches.", "sr": "", "t": "Hòn đảo có vài bãi biển vắng vẻ rất đẹp."}}, {"en": "off the beaten track", "ipa": "/ˌɒf ðə ˌbiːtn ˈtræk/", "pos": "idiom", "vi": "xa nơi đông đúc, ít người biết", "zh": {"w": "人跡罕至 (偏僻)", "r": "piānpì", "s": "我們住在一個<b>偏僻<\/b>的希臘小村。", "sr": "Wǒmen zhù zài yí ge piānpì de Xīlà xiǎo cūn.", "t": "Chúng tôi ở một làng Hy Lạp hẻo lánh."}, "th": {"w": "นอกเส้นทางท่องเที่ยว", "r": "nɔ̂ɔk sên-thaang thɔ̂ng-thîaw", "s": "หมู่บ้านนี้อยู่<b>นอกเส้นทางท่องเที่ยว<\/b>", "sr": "mùu-bâan níi yùu nɔ̂ɔk sên-thaang thɔ̂ng-thîaw", "t": "Làng này nằm ngoài tuyến du lịch."}, "de": {"w": "abseits der Touristenpfade", "r": "", "s": "Das Dorf liegt <b>abseits der Touristenpfade<\/b>.", "sr": "", "t": "Ngôi làng nằm xa các tuyến du lịch."}, "enx": {"w": "off the beaten track", "r": "/ˌɒf ðə ˌbiːtn ˈtræk/", "s": "We stay in a little Greek village, miles from anywhere and really <b>off the beaten track<\/b>.", "sr": "", "t": "Chúng tôi ở một làng nhỏ Hy Lạp, xa xôi hẻo lánh hẳn."}}, {"en": "breathtaking", "ipa": "/ˈbreθteɪkɪŋ/", "pos": "adj", "vi": "đẹp ngoạn mục, ngoạn mục đến nín thở", "zh": {"w": "令人屏息 (美得驚人)", "r": "měi de jīngrén", "s": "山頂的風景<b>美得驚人<\/b>。", "sr": "Shāndǐng de fēngjǐng měi de jīngrén.", "t": "Cảnh trên đỉnh núi đẹp kinh ngạc."}, "th": {"w": "สวยจนตะลึง", "r": "sǔay jon tà-lʉng", "s": "วิวบนยอดเขา<b>สวยจนตะลึง<\/b>", "sr": "wiw bon yɔ̂ɔt khǎo sǔay jon tà-lʉng", "t": "Cảnh trên đỉnh núi đẹp đến sững sờ."}, "de": {"w": "atemberaubend", "r": "", "s": "Die Aussicht ist <b>atemberaubend<\/b>.", "sr": "", "t": "Cảnh đẹp ngoạn mục."}, "enx": {"w": "breathtaking", "r": "/ˈbreθteɪkɪŋ/", "s": "The view from the top of the mountain is <b>breathtaking<\/b>.", "sr": "", "t": "Cảnh từ đỉnh núi đẹp ngoạn mục."}}, {"en": "historic", "ipa": "/hɪˈstɒrɪk/", "pos": "adj", "vi": "có ý nghĩa lịch sử (historical: thuộc về lịch sử)", "zh": {"w": "具歷史意義 (古蹟)", "r": "gǔjì", "s": "出國一定要參觀<b>古蹟<\/b>。", "sr": "Chūguó yídìng yào cānguān gǔjì.", "t": "Ra nước ngoài nhất định phải thăm di tích."}, "th": {"w": "ประวัติศาสตร์ (โบราณสถาน)", "r": "boo-raan-sà-thǎan", "s": "ต้องไปชม<b>โบราณสถาน<\/b>", "sr": "tɔ̂ng pai chom boo-raan-sà-thǎan", "t": "Phải đi thăm di tích lịch sử."}, "de": {"w": "historisch", "r": "", "s": "<b>Historische<\/b> Denkmäler muss man gesehen haben.", "sr": "", "t": "Phải đến xem các di tích lịch sử."}, "enx": {"w": "historic", "r": "/hɪˈstɒrɪk/", "s": "Visiting <b>historic<\/b> monuments is a must when travelling abroad.", "sr": "", "t": "Thăm các di tích lịch sử là việc phải làm khi đi nước ngoài."}}, {"en": "potential", "ipa": "/pəˈtenʃl/", "pos": "n", "vi": "tiềm năng", "zh": {"w": "潛力", "r": "qiánlì", "s": "這個地區很有發展觀光的<b>潛力<\/b>。", "sr": "Zhè ge dìqū hěn yǒu fāzhǎn guānguāng de qiánlì.", "t": "Vùng này rất có tiềm năng phát triển du lịch."}, "th": {"w": "ศักยภาพ", "r": "sàk-gà-yá-phâap", "s": "พื้นที่นี้มี<b>ศักยภาพ<\/b>ด้านท่องเที่ยว", "sr": "phʉ́ʉn-thîi níi mii sàk-gà-yá-phâap dâan thɔ̂ng-thîaw", "t": "Vùng này có tiềm năng du lịch."}, "de": {"w": "das Potenzial", "r": "", "s": "Die Gegend hat großes <b>Potenzial<\/b> für den Tourismus.", "sr": "", "t": "Vùng này có tiềm năng du lịch lớn."}, "enx": {"w": "potential", "r": "/pəˈtenʃl/", "s": "The area has great <b>potential<\/b> for development as a tourist resort.", "sr": "", "t": "Khu vực có tiềm năng lớn để phát triển thành khu du lịch."}}]}, {"title": "Kế hoạch chuyến đi", "words": [{"en": "package holiday", "ipa": "/ˈpækɪdʒ ˌhɒlədeɪ/", "pos": "n", "vi": "tour trọn gói", "zh": {"w": "套裝行程 (跟團)", "r": "gēntuán", "s": "去年夏天我們<b>跟團<\/b>去土耳其。", "sr": "Qùnián xiàtiān wǒmen gēntuán qù Tǔ'ěrqí.", "t": "Hè năm ngoái chúng tôi đi theo đoàn sang Thổ Nhĩ Kỳ."}, "th": {"w": "ทัวร์แบบแพ็กเกจ", "r": "thua bɛ̀ɛp phɛ́k-gèt", "s": "ไป<b>ทัวร์แบบแพ็กเกจ<\/b>ที่ตุรกี", "sr": "pai thua bɛ̀ɛp phɛ́k-gèt thîi tù-rá-gii", "t": "Đi tour trọn gói sang Thổ Nhĩ Kỳ."}, "de": {"w": "die Pauschalreise, -n", "r": "", "s": "Wir haben eine <b>Pauschalreise<\/b> in die Türkei gemacht.", "sr": "", "t": "Chúng tôi đi tour trọn gói sang Thổ Nhĩ Kỳ."}, "enx": {"w": "package holiday", "r": "/ˈpækɪdʒ ˌhɒlədeɪ/", "s": "Last summer we went on a <b>package holiday<\/b> to Turkey.", "sr": "", "t": "Hè năm ngoái chúng tôi đi tour trọn gói sang Thổ Nhĩ Kỳ."}}, {"en": "pitch", "ipa": "/pɪtʃ/", "pos": "v", "vi": "dựng (lều)", "zh": {"w": "搭 (搭帳篷)", "r": "dā", "s": "他們在山谷裡<b>搭帳篷<\/b>。", "sr": "Tāmen zài shāngǔ lǐ dā zhàngpeng.", "t": "Họ dựng lều trong thung lũng."}, "th": {"w": "กาง (กางเต็นท์)", "r": "gaang", "s": "<b>กางเต็นท์<\/b>ในหุบเขา", "sr": "gaang ten nai hùp-khǎo", "t": "Dựng lều trong thung lũng."}, "de": {"w": "aufschlagen", "r": "", "s": "Wir wollen unser Zelt im Tal <b>aufschlagen<\/b>.", "sr": "", "t": "Họ dựng lều trong thung lũng."}, "enx": {"w": "pitch", "r": "/pɪtʃ/", "s": "The campers <b>pitch<\/b>ed their tent in a sheltered valley.", "sr": "", "t": "Nhóm cắm trại dựng lều trong một thung lũng kín gió."}}, {"en": "expire", "ipa": "/ɪkˈspaɪə/", "pos": "v", "vi": "hết hạn", "zh": {"w": "過期 (到期)", "r": "dàoqī", "s": "我的護照<b>過期<\/b>了，得辦新的。", "sr": "Wǒ de hùzhào guòqī le, děi bàn xīn de.", "t": "Hộ chiếu tôi hết hạn, phải làm cái mới."}, "th": {"w": "หมดอายุ", "r": "mòt aa-yú", "s": "หนังสือเดินทาง<b>หมดอายุ<\/b>", "sr": "nǎng-sʉ̌ʉ dəən-thaang mòt aa-yú", "t": "Hộ chiếu hết hạn."}, "de": {"w": "ablaufen", "r": "", "s": "Mein Pass ist <b>abgelaufen<\/b>.", "sr": "", "t": "Hộ chiếu của tôi hết hạn."}, "enx": {"w": "expire", "r": "/ɪkˈspaɪə/", "s": "My passport has <b>expire<\/b>d, so I'll have to get a new one.", "sr": "", "t": "Hộ chiếu tôi hết hạn rồi nên phải làm cái mới."}}, {"en": "call off", "ipa": "/ˌkɔːl ˈɒf/", "pos": "v", "vi": "hủy bỏ (kế hoạch, sự kiện)", "zh": {"w": "取消", "r": "qǔxiāo", "s": "病得太重就得<b>取消<\/b>旅行。", "sr": "Bìng de tài zhòng jiù děi qǔxiāo lǚxíng.", "t": "Ốm nặng quá thì phải hủy chuyến đi."}, "th": {"w": "ยกเลิก", "r": "yók-lə̂ək", "s": "ป่วยหนักต้อง<b>ยกเลิก<\/b>ทริป", "sr": "pùay nàk tɔ̂ng yók-lə̂ək thríp", "t": "Ốm nặng phải hủy chuyến."}, "de": {"w": "absagen", "r": "", "s": "Wir mussten den Urlaub <b>absagen<\/b>.", "sr": "", "t": "Chúng tôi phải hủy kỳ nghỉ."}, "enx": {"w": "call off", "r": "/ˌkɔːl ˈɒf/", "s": "You'll have to <b>call off<\/b> your holiday if you're too ill to travel.", "sr": "", "t": "Nếu ốm quá không đi được thì bạn phải hủy chuyến nghỉ."}}, {"en": "fall through", "ipa": "/ˌfɔːl ˈθruː/", "pos": "v", "vi": "(kế hoạch) đổ bể, không thành", "zh": {"w": "泡湯 (落空)", "r": "pàotāng", "s": "我環遊世界的計畫<b>泡湯<\/b>了。", "sr": "Wǒ huányóu shìjiè de jìhuà pàotāng le.", "t": "Kế hoạch đi vòng quanh thế giới của tôi tan tành."}, "th": {"w": "ล่ม (ไม่เป็นไปตามแผน)", "r": "lôm", "s": "แผนเที่ยวรอบโลก<b>ล่ม<\/b>", "sr": "phɛ̌ɛn thîaw rɔ̂ɔp lôok lôm", "t": "Kế hoạch du lịch vòng quanh thế giới đổ bể."}, "de": {"w": "ins Wasser fallen (platzen)", "r": "", "s": "Meine Reisepläne sind ins Wasser <b>gefallen<\/b>.", "sr": "", "t": "Kế hoạch du lịch của tôi đổ bể."}, "enx": {"w": "fall through", "r": "/ˌfɔːl ˈθruː/", "s": "Without enough savings, my plan to travel round the world may <b>fall through<\/b>.", "sr": "", "t": "Không để dành đủ tiền, kế hoạch đi vòng quanh thế giới có thể đổ bể."}}, {"en": "conduct", "ipa": "/kənˈdʌkt/", "pos": "v", "vi": "dẫn (đoàn), hướng dẫn tham quan", "zh": {"w": "帶領", "r": "dàilǐng", "s": "導遊<b>帶領<\/b>遊客穿過窄道。", "sr": "Dǎoyóu dàilǐng yóukè chuānguò zhǎi dào.", "t": "Hướng dẫn viên dẫn khách qua lối hẹp."}, "th": {"w": "นำ (พาเที่ยว)", "r": "nam", "s": "ไกด์<b>นำ<\/b>นักท่องเที่ยวเข้าถ้ำ", "sr": "gái nam nák-thɔ̂ng-thîaw khâo thâm", "t": "Hướng dẫn viên dẫn du khách vào hang."}, "de": {"w": "führen", "r": "", "s": "Der <b>Führer<\/b> führte die Gruppe durch den Gang.", "sr": "", "t": "Hướng dẫn viên dẫn đoàn qua lối đi."}, "enx": {"w": "conduct", "r": "/kənˈdʌkt/", "s": "The guide <b>conduct<\/b>ed a line of tourists through the narrow passage.", "sr": "", "t": "Hướng dẫn viên dẫn hàng du khách đi qua lối hẹp."}}, {"en": "privilege", "ipa": "/ˈprɪvəlɪdʒ/", "pos": "n", "vi": "đặc quyền", "zh": {"w": "特權 (專屬權利)", "r": "tèquán", "s": "只有房客有使用私人海灘的<b>特權<\/b>。", "sr": "Zhǐyǒu fángkè yǒu shǐyòng sīrén hǎitān de tèquán.", "t": "Chỉ khách ở mới có quyền dùng bãi biển riêng."}, "th": {"w": "สิทธิพิเศษ", "r": "sìt-thí phí-sèet", "s": "แขกโรงแรมมี<b>สิทธิพิเศษ<\/b>", "sr": "khɛ̀ɛk roong-rɛɛm mii sìt-thí phí-sèet", "t": "Khách khách sạn có đặc quyền."}, "de": {"w": "das Privileg, -ien (das Vorrecht)", "r": "", "s": "Nur Hotelgäste haben das <b>Vorrecht<\/b>.", "sr": "", "t": "Chỉ khách khách sạn mới có đặc quyền."}, "enx": {"w": "privilege", "r": "/ˈprɪvəlɪdʒ/", "s": "Only hotel guests have the <b>privilege<\/b> of using the private beach.", "sr": "", "t": "Chỉ khách khách sạn mới có đặc quyền dùng bãi biển riêng."}}]}, {"title": "Du lịch và tác động", "words": [{"en": "the lion's share", "ipa": "/ðə ˌlaɪənz ˈʃeə/", "pos": "idiom", "vi": "phần lớn nhất (phần của sư tử)", "zh": {"w": "最大份 (大部分)", "r": "dà bùfen", "s": "大型旅行社拿走<b>大部分<\/b>利潤。", "sr": "Dàxíng lǚxíngshè ná zǒu dà bùfen lìrùn.", "t": "Các hãng lữ hành lớn lấy phần lớn lợi nhuận."}, "th": {"w": "ส่วนแบ่งก้อนโต", "r": "sùan-bɛ̀ng gɔ̂n too", "s": "บริษัทใหญ่ได้<b>ส่วนแบ่งก้อนโต<\/b>", "sr": "bɔɔ-rí-sàt yài dâi sùan-bɛ̀ng gɔ̂n too", "t": "Công ty lớn hưởng phần lớn."}, "de": {"w": "der Löwenanteil", "r": "", "s": "Die großen Veranstalter bekommen den <b>Löwenanteil<\/b>.", "sr": "", "t": "Các hãng lớn hưởng phần lớn nhất."}, "enx": {"w": "the lion's share", "r": "/ðə ˌlaɪənz ˈʃeə/", "s": "The big tour operators take <b>the lion's share<\/b> of the profits.", "sr": "", "t": "Các hãng lữ hành lớn hưởng phần lớn lợi nhuận."}}, {"en": "attributable to", "ipa": "/əˈtrɪbjətəbl tə/", "pos": "adj", "vi": "có thể quy cho, do", "zh": {"w": "歸因於 (多虧)", "r": "guīyīn yú", "s": "這裡很多新工作<b>歸因於<\/b>觀光業。", "sr": "Zhèlǐ hěn duō xīn gōngzuò guīyīn yú guānguāngyè.", "t": "Nhiều việc làm mới ở đây là nhờ ngành du lịch."}, "th": {"w": "เป็นผลมาจาก", "r": "pen phǒn maa jàak", "s": "งานใหม่<b>เป็นผลมาจาก<\/b>การท่องเที่ยว", "sr": "ngaan mài pen phǒn maa jàak gaan thɔ̂ng-thîaw", "t": "Việc làm mới là nhờ du lịch."}, "de": {"w": "zurückzuführen (zurückzuführen auf)", "r": "", "s": "Viele Jobs sind auf den Tourismus <b>zurückzuführen<\/b>.", "sr": "", "t": "Nhiều việc làm là nhờ du lịch."}, "enx": {"w": "attributable to", "r": "/əˈtrɪbjətəbl tə/", "s": "Many of the new jobs in this area are directly <b>attributable to<\/b> tourism.", "sr": "", "t": "Nhiều việc làm mới ở vùng này là nhờ trực tiếp vào du lịch."}}, {"en": "in droves", "ipa": "/ɪn ˈdrəʊvz/", "pos": "phr", "vi": "từng đoàn đông đúc, ùn ùn", "zh": {"w": "成群結隊", "r": "chéng qún jié duì", "s": "旺季時遊客<b>成群結隊<\/b>地來。", "sr": "Wàngjì shí yóukè chéng qún jié duì de lái.", "t": "Mùa cao điểm du khách kéo đến thành đoàn."}, "th": {"w": "มากันเป็นฝูง", "r": "maa gan pen fǔung", "s": "ช่วงไฮซีซั่นนักท่องเที่ยว<b>มากันเป็นฝูง<\/b>", "sr": "chûang hai-sii-sân nák-thɔ̂ng-thîaw maa gan pen fǔung", "t": "Mùa cao điểm du khách kéo đến từng đoàn."}, "de": {"w": "in Scharen", "r": "", "s": "In der Hochsaison kommen die Touristen <b>in Scharen<\/b>.", "sr": "", "t": "Mùa cao điểm du khách kéo đến từng đoàn."}, "enx": {"w": "in droves", "r": "/ɪn ˈdrəʊvz/", "s": "In the high season, tourists arrive <b>in droves<\/b>.", "sr": "", "t": "Mùa cao điểm du khách kéo đến ùn ùn."}}, {"en": "petty theft", "ipa": "/ˌpeti ˈθeft/", "pos": "n", "vi": "trộm vặt", "zh": {"w": "小偷小摸 (扒竊)", "r": "páqiè", "s": "遊客常成為<b>扒竊<\/b>的受害者。", "sr": "Yóukè cháng chéngwéi páqiè de shòuhàizhě.", "t": "Du khách hay là nạn nhân của móc túi."}, "th": {"w": "ลักเล็กขโมยน้อย (การลักเล็กขโมยน้อย)", "r": "lák lék khà-mooi nɔ́ɔy", "s": "นักท่องเที่ยวมักโดน<b>ลักเล็กขโมยน้อย<\/b>", "sr": "nák-thɔ̂ng-thîaw mák doon lák lék khà-mooi nɔ́ɔy", "t": "Du khách hay bị trộm vặt."}, "de": {"w": "der Taschendiebstahl", "r": "", "s": "Touristen werden oft Opfer von <b>Taschendiebstahl<\/b>.", "sr": "", "t": "Du khách hay bị móc túi."}, "enx": {"w": "petty theft", "r": "/ˌpeti ˈθeft/", "s": "It's not uncommon for tourists to become victims of <b>petty theft<\/b>.", "sr": "", "t": "Du khách bị trộm vặt không phải chuyện hiếm."}}, {"en": "enrich", "ipa": "/ɪnˈrɪtʃ/", "pos": "v", "vi": "làm phong phú", "zh": {"w": "豐富", "r": "fēngfù", "s": "旅行<b>豐富<\/b>了她的人生。", "sr": "Lǚxíng fēngfù le tā de rénshēng.", "t": "Du lịch làm phong phú cuộc đời cô ấy."}, "th": {"w": "ทำให้ชีวิตมีสีสัน (เติมเต็ม)", "r": "təəm tem", "s": "การเดินทาง<b>เติมเต็ม<\/b>ชีวิตเธอ", "sr": "gaan dəən-thaang təəm tem chii-wít thəə", "t": "Du lịch làm đầy cuộc sống cô ấy."}, "de": {"w": "bereichern", "r": "", "s": "Das Reisen hat ihr Leben <b>bereichert<\/b>.", "sr": "", "t": "Du lịch đã làm phong phú cuộc đời cô ấy."}, "enx": {"w": "enrich", "r": "/ɪnˈrɪtʃ/", "s": "She felt that travelling had greatly <b>enrich<\/b>ed her life.", "sr": "", "t": "Cô ấy cảm thấy du lịch đã làm cuộc sống mình phong phú hơn nhiều."}}, {"en": "accordingly", "ipa": "/əˈkɔːdɪŋli/", "pos": "adv", "vi": "do đó, vì vậy; cho phù hợp", "zh": {"w": "因此", "r": "yīncǐ", "s": "她愛曬太陽，<b>因此<\/b>每年都去希臘。", "sr": "Tā ài shài tàiyáng, yīncǐ měi nián dōu qù Xīlà.", "t": "Cô ấy thích tắm nắng nên năm nào cũng đi Hy Lạp."}, "th": {"w": "ดังนั้น", "r": "dang-nán", "s": "เธอชอบแดด <b>ดังนั้น<\/b>จึงไปกรีซทุกปี", "sr": "thəə chɔ̂ɔp dɛ̀ɛt, dang-nán jʉng pai grìit thúk pii", "t": "Cô ấy thích nắng nên năm nào cũng đi Hy Lạp."}, "de": {"w": "dementsprechend (deshalb)", "r": "", "s": "Sie liebt die Sonne und fährt <b>dementsprechend<\/b> nach Griechenland.", "sr": "", "t": "Cô ấy yêu nắng nên đi Hy Lạp."}, "enx": {"w": "accordingly", "r": "/əˈkɔːdɪŋli/", "s": "She worships the sun and <b>accordingly<\/b> spends every holiday in Greece.", "sr": "", "t": "Cô ấy mê nắng, vì vậy kỳ nghỉ nào cũng đến Hy Lạp."}}]}], "confuse": [{"t": "Historic và historical", "words": ["historic", "tourist attraction"], "x": "<b>historic<\/b>: quan trọng, có ý nghĩa lịch sử (<i>a historic building/day<\/i>); <i>historical<\/i>: thuộc về lịch sử, liên quan đến quá khứ (<i>historical novel, historical records<\/i>). <b>tourist attraction<\/b>: điểm thu hút khách."}, {"t": "Resort: hai nghĩa", "words": ["holiday resort", "package holiday"], "x": "<b>(holiday) resort<\/b> (danh từ): khu nghỉ dưỡng; <i>resort to<\/i> (động từ, bài 47): đành dùng đến. <i>as a last resort<\/i> = phương án cuối cùng. <b>package holiday<\/b>: tour trọn gói (vé + khách sạn)."}, {"t": "Secluded, remote, off the beaten track", "words": ["secluded", "off the beaten track", "breathtaking"], "x": "<b>secluded<\/b>: kín đáo, ít người lui tới (tích cực – bãi biển, khu vườn); <i>remote<\/i>: xa xôi, cách biệt; <b>off the beaten track<\/b>: ngoài tuyến du lịch phổ biến. <b>breathtaking<\/b> mạnh hơn <i>beautiful<\/i>, <i>stunning<\/i>."}, {"t": "Call off, fall through, put off", "words": ["call off", "fall through", "expire"], "x": "<b>call off<\/b>: chủ động hủy; <b>fall through<\/b>: tự đổ bể (không thành); <i>put off<\/i>: hoãn lại. <b>expire<\/b>: hết hạn (hộ chiếu, visa, hợp đồng) – <i>expiry date<\/i>."}, {"t": "Conduct, guide, lead", "words": ["conduct", "pitch", "privilege"], "x": "<b>conduct<\/b> a tour: dẫn đoàn (trang trọng) – cũng là chỉ huy dàn nhạc, tiến hành (khảo sát); <i>guide<\/i>: hướng dẫn; <i>lead<\/i>: dẫn đầu. <b>pitch<\/b> a tent ≠ <i>put up<\/i> a tent (đồng nghĩa)."}, {"t": "Lion's share, in droves, petty theft", "words": ["the lion's share", "in droves", "petty theft", "attributable to"], "x": "<b>the lion's share<\/b>: phần lớn nhất; <b>in droves<\/b> ≈ <i>in their thousands<\/i>: ùn ùn; <b>petty<\/b>: vặt vãnh (<i>petty crime, petty cash<\/i>). <b>attributable to<\/b> = <i>due to / caused by<\/i>."}], "grammar": {"en": {"t": "Tương lai trong quá khứ: was going to / was about to / was to have", "lvl": "C1", "html": "\n<table class=\"g\"><tr><th>Mẫu<\/th><th>Ý nghĩa<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>was/were going to<\/b> + V<\/td><td>đã định (thường không thành)<\/td><td>We <b>were going to<\/b> fly to Greece, but the plans fell through.<\/td><\/tr>\n<tr><td><b>was about to<\/b> + V<\/td><td>sắp sửa thì…<\/td><td>I <b>was about to<\/b> book when the price went up.<\/td><\/tr>\n<tr><td><b>was to have<\/b> + V3<\/td><td>(trang trọng) lẽ ra đã… nhưng không<\/td><td>The tour <b>was to have started<\/b> on Monday.<\/td><\/tr>\n<tr><td><b>was supposed to<\/b> + V<\/td><td>đáng lẽ phải<\/td><td>The guide <b>was supposed to<\/b> meet us at 9.<\/td><\/tr>\n<tr><td><b>would<\/b> + V<\/td><td>tương lai nhìn từ quá khứ<\/td><td>We didn't know the trip <b>would<\/b> be so expensive.<\/td><\/tr><\/table>"}, "zh": {"t": "本來…後來… / 原本 (vốn định… sau đó…)", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>我們<b>本來<\/b>要去希臘，<b>後來<\/b>計畫泡湯了。<\/td><td>Vốn định đi Hy Lạp, sau đó kế hoạch đổ bể.<\/td><\/tr>\n<tr><td>他<b>原本<\/b>想跟團，<b>結果<\/b>自己去了。<\/td><td>Anh ấy định đi theo đoàn, rốt cuộc lại tự đi.<\/td><\/tr>\n<tr><td><b>差點<\/b>錯過飛機。<\/td><td>Suýt nữa lỡ máy bay.<\/td><\/tr><\/table>\n<p>本來 còn nghĩa “vốn dĩ, đương nhiên”: 這<b>本來<\/b>就是你的錯。(Vốn dĩ là lỗi của bạn.)<\/p>"}, "th": {"t": "ตั้งใจจะ…แต่… / ว่าจะ…", "lvl": "A2 · Bước 54", "html": "\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>ตั้งใจจะ<\/b>ไปกรีซ <b>แต่<\/b>แผนล่ม<\/td><td>Định đi Hy Lạp nhưng kế hoạch đổ bể<\/td><\/tr>\n<tr><td><b>ว่าจะ<\/b>ไปเที่ยวทะเล<\/td><td>Đang tính đi biển<\/td><\/tr>\n<tr><td><b>เกือบจะ<\/b>ตกเครื่อง<\/td><td>Suýt lỡ máy bay<\/td><\/tr>\n<tr><td><b>กำลังจะ<\/b>จองแล้วเชียว<\/td><td>Đang sắp đặt rồi đấy<\/td><\/tr><\/table>\n<p><b>ว่าจะ<\/b> (khẩu ngữ) = định, tính làm; <b>ตั้งใจ<\/b> = quyết tâm / cố ý.<\/p>"}, "de": {"t": "wollte / sollte eigentlich (định / lẽ ra)", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>Wir <b>wollten eigentlich<\/b> nach Griechenland fahren.<\/td><td>Chúng tôi vốn định đi Hy Lạp.<\/td><\/tr>\n<tr><td>Der Flug <b>sollte<\/b> um 9 Uhr <b>starten<\/b>.<\/td><td>Chuyến bay lẽ ra cất cánh lúc 9 giờ.<\/td><\/tr>\n<tr><td>Ich <b>wollte gerade<\/b> buchen, als…<\/td><td>Tôi vừa định đặt thì…<\/td><\/tr><\/table>\n<p>Präteritum của modal: <i>wollen → wollte, sollen → sollte, müssen → musste, können → konnte<\/i> (không có biến âm).<\/p>"}}, "exercises": {"en": [["We were going to fly to Greece, but the plans fell through.", "Chúng tôi định bay sang Hy Lạp nhưng kế hoạch đổ bể."], ["I was about to book when the price went up.", "Tôi sắp đặt thì giá tăng."], ["The tour was to have started on Monday.", "Chuyến tham quan lẽ ra bắt đầu vào thứ Hai."], ["The guide was supposed to meet us at nine.", "Hướng dẫn viên đáng lẽ gặp chúng tôi lúc chín giờ."], ["The island has some lovely secluded beaches.", "Đảo có vài bãi biển vắng vẻ rất đẹp."], ["The village is really off the beaten track.", "Ngôi làng thật sự hẻo lánh."], ["The view from the top is breathtaking.", "Cảnh từ đỉnh núi đẹp ngoạn mục."], ["My passport has expired.", "Hộ chiếu tôi hết hạn rồi."], ["The campers pitched their tent in a sheltered valley.", "Nhóm cắm trại dựng lều trong thung lũng kín gió."], ["The big tour operators take the lion's share of the profits.", "Các hãng lữ hành lớn hưởng phần lớn lợi nhuận."], ["In the high season, tourists arrive in droves.", "Mùa cao điểm du khách kéo đến ùn ùn."], ["Travelling has greatly enriched her life.", "Du lịch làm cuộc đời cô ấy phong phú hơn nhiều."]], "zh": [["我們本來要去希臘，後來計畫泡湯了。|Wǒmen běnlái yào qù Xīlà, hòulái jìhuà pàotāng le.", "Vốn định đi Hy Lạp, sau đó kế hoạch đổ bể."], ["他原本想跟團，結果自己去了。|Tā yuánběn xiǎng gēntuán, jiéguǒ zìjǐ qù le.", "Anh ấy định đi theo đoàn, rốt cuộc tự đi."], ["我差點錯過飛機。|Wǒ chàdiǎn cuòguò fēijī.", "Tôi suýt lỡ máy bay."], ["九份是熱門的觀光景點。|Jiǔfèn shì rèmén de guānguāng jǐngdiǎn.", "Cửu Phần là điểm du lịch nổi tiếng."], ["島上有幾個隱密的海灘。|Dǎo shàng yǒu jǐ ge yǐnmì de hǎitān.", "Trên đảo có vài bãi biển kín đáo."], ["山頂的風景美得驚人。|Shāndǐng de fēngjǐng měi de jīngrén.", "Cảnh trên đỉnh núi đẹp kinh ngạc."], ["我的護照過期了。|Wǒ de hùzhào guòqī le.", "Hộ chiếu tôi hết hạn rồi."], ["病得太重就得取消旅行。|Bìng de tài zhòng jiù děi qǔxiāo lǚxíng.", "Ốm nặng quá thì phải hủy chuyến đi."], ["他們在山谷裡搭帳篷。|Tāmen zài shāngǔ lǐ dā zhàngpeng.", "Họ dựng lều trong thung lũng."], ["旺季時遊客成群結隊地來。|Wàngjì shí yóukè chéng qún jié duì de lái.", "Mùa cao điểm du khách kéo đến thành đoàn."], ["這個地區很有潛力。|Zhè ge dìqū hěn yǒu qiánlì.", "Vùng này rất có tiềm năng."], ["旅行豐富了她的人生。|Lǚxíng fēngfù le tā de rénshēng.", "Du lịch làm phong phú cuộc đời cô ấy."]], "th": [["ตั้งใจจะไปกรีซ แต่แผนล่ม|tâng-jai jà pai grìit, tɛ̀ɛ phɛ̌ɛn lôm", "Định đi Hy Lạp nhưng kế hoạch đổ bể."], ["ว่าจะไปเที่ยวทะเล|wâa jà pai thîaw thá-lee", "Đang tính đi biển."], ["เกือบจะตกเครื่อง|gʉ̀ap jà tòk khrʉ̂ang", "Suýt lỡ máy bay."], ["หัวหินเป็นเมืองตากอากาศ|hǔa-hǐn pen mʉang tàak aa-gàat", "Hua Hin là thị trấn nghỉ mát."], ["เกาะมีหาดลับตาคน|gɔ̀ mii hàat láp taa khon", "Đảo có bãi biển vắng người."], ["วิวสวยจนตะลึง|wiw sǔay jon tà-lʉng", "Cảnh đẹp đến sững sờ."], ["หนังสือเดินทางหมดอายุ|nǎng-sʉ̌ʉ dəən-thaang mòt aa-yú", "Hộ chiếu hết hạn."], ["ป่วยหนักต้องยกเลิกทริป|pùay nàk tɔ̂ng yók-lə̂ək thríp", "Ốm nặng phải hủy chuyến."], ["กางเต็นท์ในหุบเขา|gaang ten nai hùp-khǎo", "Dựng lều trong thung lũng."], ["แขกโรงแรมมีสิทธิพิเศษ|khɛ̀ɛk roong-rɛɛm mii sìt-thí phí-sèet", "Khách khách sạn có đặc quyền."], ["นักท่องเที่ยวมากันเป็นฝูง|nák-thɔ̂ng-thîaw maa gan pen fǔung", "Du khách kéo đến từng đoàn."], ["ต้องไปชมโบราณสถาน|tɔ̂ng pai chom boo-raan-sà-thǎan", "Phải đi thăm di tích lịch sử."]], "de": [["Wir wollten eigentlich nach Griechenland fahren.", "Chúng tôi vốn định đi Hy Lạp."], ["Der Flug sollte um 9 Uhr starten.", "Chuyến bay lẽ ra cất cánh lúc 9 giờ."], ["Ich wollte gerade buchen, als der Preis stieg.", "Tôi vừa định đặt thì giá tăng."], ["Meine Reisepläne sind ins Wasser gefallen.", "Kế hoạch du lịch của tôi đổ bể."], ["Die Insel hat einsame Strände.", "Hòn đảo có những bãi biển vắng vẻ."], ["Die Aussicht ist atemberaubend.", "Cảnh đẹp ngoạn mục."], ["Mein Pass ist abgelaufen.", "Hộ chiếu của tôi hết hạn."], ["Wir mussten den Urlaub absagen.", "Chúng tôi phải hủy kỳ nghỉ."], ["Sie schlugen ihr Zelt im Tal auf.", "Họ dựng lều trong thung lũng."], ["Wir haben eine Pauschalreise gemacht.", "Chúng tôi đi tour trọn gói."], ["In der Hochsaison kommen die Touristen in Scharen.", "Mùa cao điểm du khách kéo đến từng đoàn."], ["Das Reisen hat ihr Leben bereichert.", "Du lịch đã làm phong phú cuộc đời cô ấy."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
