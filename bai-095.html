@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 95 – Du lịch hàng không và đường biển (3/3): Tàu thuyền</title>
+<meta name="claude:search" content="Bài học từ vựng Du lịch hàng không và đường biển (3/3): Tàu thuyền với khoảng 22 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 95, "title": "Du lịch hàng không và đường biển (3/3): Tàu thuyền", "en_title": "Air & Sea Travel · 3/3", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 3 (Air & Sea Travel). Ví dụ, giải thích và bài tập được viết mới.", "review": [93, 94]}, "sections": [{"title": "Ra khơi", "words": [{"en": "set sail", "ipa": "/ˌset ˈseɪl/", "pos": "phr", "vi": "nhổ neo, ra khơi", "zh": {"w": "啟航", "r": "qǐháng", "s": "船早上六點<b>啟航<\/b>。", "sr": "Chuán zǎoshang liù diǎn qǐháng.", "t": "Tàu khởi hành lúc sáu giờ sáng."}, "th": {"w": "ออกเรือ", "r": "ɔ̀ɔk rʉa", "s": "เรือจะ<b>ออกเรือ<\/b>ตอนหกโมงเช้า", "sr": "rʉa jà ɔ̀ɔk rʉa tɔɔn hòk moong cháo", "t": "Tàu ra khơi lúc sáu giờ sáng."}, "de": {"w": "in See stechen", "r": "", "s": "Das Schiff wird um sechs Uhr <b>in See stechen<\/b>.", "sr": "", "t": "Tàu sẽ ra khơi lúc sáu giờ."}, "enx": {"w": "set sail", "r": "/ˌset ˈseɪl/", "s": "The ship will <b>set sail<\/b> from Dover at six in the morning.", "sr": "", "t": "Con tàu sẽ nhổ neo rời Dover lúc sáu giờ sáng."}}, {"en": "at sea", "ipa": "/ət ˈsiː/", "pos": "phr", "vi": "trên biển", "zh": {"w": "在海上", "r": "zài hǎishàng", "s": "十天<b>在海上<\/b>，十天在港口。", "sr": "Shí tiān zài hǎishàng, shí tiān zài gǎngkǒu.", "t": "Mười ngày trên biển, mười ngày ở cảng."}, "th": {"w": "กลางทะเล", "r": "glaang thá-lee", "s": "สิบวันอยู่<b>กลางทะเล<\/b>", "sr": "sìp wan yùu glaang thá-lee", "t": "Mười ngày ở giữa biển."}, "de": {"w": "auf See", "r": "", "s": "Zehn Tage verbringen wir <b>auf See<\/b>.", "sr": "", "t": "Chúng tôi ở trên biển mười ngày."}, "enx": {"w": "at sea", "r": "/ət ˈsiː/", "s": "During the cruise, ten days will be spent <b>at sea<\/b> and ten in port.", "sr": "", "t": "Trong chuyến du ngoạn, mười ngày trên biển và mười ngày ở cảng."}}, {"en": "aboard", "ipa": "/əˈbɔːd/", "pos": "adv/prep", "vi": "trên tàu", "zh": {"w": "船上 (在船上)", "r": "chuán shàng", "s": "<b>船上<\/b>有多少人？", "sr": "Chuán shàng yǒu duōshao rén?", "t": "Trên tàu có bao nhiêu người?"}, "th": {"w": "บนเรือ", "r": "bon rʉa", "s": "<b>บนเรือ<\/b>มีกี่คน", "sr": "bon rʉa mii gìi khon", "t": "Trên tàu có mấy người?"}, "de": {"w": "an Bord", "r": "", "s": "Wie viele Menschen waren <b>an Bord<\/b>?", "sr": "", "t": "Có bao nhiêu người trên tàu?"}, "enx": {"w": "aboard", "r": "/əˈbɔːd/", "s": "How many people were <b>aboard<\/b> the ship?", "sr": "", "t": "Có bao nhiêu người trên tàu?"}}, {"en": "choppy", "ipa": "/ˈtʃɒpi/", "pos": "adj", "vi": "(biển) gợn sóng, động nhẹ", "zh": {"w": "波濤洶湧 (浪大)", "r": "làng dà", "s": "海上<b>浪大<\/b>，很多人暈船。", "sr": "Hǎishàng làng dà, hěn duō rén yūnchuán.", "t": "Biển sóng lớn, nhiều người say sóng."}, "th": {"w": "คลื่นแรง", "r": "khlʉ̂ʉn rɛɛng", "s": "ทะเล<b>คลื่นแรง<\/b>จนคนเมาเรือ", "sr": "thá-lee khlʉ̂ʉn rɛɛng jon khon mao rʉa", "t": "Biển sóng mạnh khiến người say sóng."}, "de": {"w": "kabbelig (unruhig)", "r": "", "s": "Die See war so <b>unruhig<\/b>, dass viele seekrank wurden.", "sr": "", "t": "Biển động đến mức nhiều người say sóng."}, "enx": {"w": "choppy", "r": "/ˈtʃɒpi/", "s": "The sea was so <b>choppy<\/b> that most of the passengers were seasick.", "sr": "", "t": "Biển động đến mức phần lớn hành khách say sóng."}}, {"en": "seasick", "ipa": "/ˈsiːsɪk/", "pos": "adj", "vi": "say sóng", "zh": {"w": "暈船", "r": "yūnchuán", "s": "海浪大我就<b>暈船<\/b>。", "sr": "Hǎilàng dà wǒ jiù yūnchuán.", "t": "Sóng lớn là tôi say sóng."}, "th": {"w": "เมาเรือ", "r": "mao rʉa", "s": "ฉัน<b>เมาเรือ<\/b>ทุกครั้ง", "sr": "chǎn mao rʉa thúk khráng", "t": "Lần nào tôi cũng say sóng."}, "de": {"w": "seekrank", "r": "", "s": "Bei rauer See werde ich <b>seekrank<\/b>.", "sr": "", "t": "Biển động là tôi say sóng."}, "enx": {"w": "seasick", "r": "/ˈsiːsɪk/", "s": "I'm always <b>seasick<\/b> when the sea is rough.", "sr": "", "t": "Biển động là tôi say sóng."}}, {"en": "make for", "ipa": "/ˈmeɪk fə/", "pos": "v", "vi": "hướng về, tiến về", "zh": {"w": "駛向", "r": "shǐ xiàng", "s": "我們<b>駛向<\/b>最近的港口。", "sr": "Wǒmen shǐ xiàng zuìjìn de gǎngkǒu.", "t": "Chúng tôi tiến về cảng gần nhất."}, "th": {"w": "มุ่งหน้าไป", "r": "mûng nâa pai", "s": "เรา<b>มุ่งหน้าไป<\/b>ท่าเรือที่ใกล้ที่สุด", "sr": "rao mûng nâa pai thâa-rʉa thîi glâi thîi-sùt", "t": "Chúng tôi hướng về cảng gần nhất."}, "de": {"w": "ansteuern", "r": "", "s": "Wir steuerten den nächsten Hafen an (<b>ansteuern<\/b>).", "sr": "", "t": "Chúng tôi tiến về cảng gần nhất."}, "enx": {"w": "make for", "r": "/ˈmeɪk fə/", "s": "Hearing the storm warning, we decided to <b>make for<\/b> the nearest port.", "sr": "", "t": "Nghe báo bão, chúng tôi hướng về cảng gần nhất."}}, {"en": "moored", "ipa": "/mʊəd/", "pos": "adj", "vi": "(tàu) neo đậu, buộc dây", "zh": {"w": "停泊", "r": "tíngbó", "s": "港口<b>停泊<\/b>著很多漁船。", "sr": "Gǎngkǒu tíngbó zhe hěn duō yúchuán.", "t": "Bến có nhiều thuyền cá neo đậu."}, "th": {"w": "จอด (จอดเรือ)", "r": "jɔ̀ɔt", "s": "มีเรือประมง<b>จอด<\/b>อยู่ในท่า", "sr": "mii rʉa prà-mong jɔ̀ɔt yùu nai thâa", "t": "Có thuyền cá đậu trong bến."}, "de": {"w": "festgemacht", "r": "", "s": "Im Hafen lagen viele Fischerboote <b>festgemacht<\/b>.", "sr": "", "t": "Nhiều thuyền cá neo trong bến."}, "enx": {"w": "moored", "r": "/mʊəd/", "s": "There were a number of fishing boats <b>moored<\/b> in the harbour.", "sr": "", "t": "Có nhiều thuyền đánh cá neo trong bến."}}, {"en": "buoys", "ipa": "/bɔɪz/", "pos": "n", "vi": "phao (tiêu)", "zh": {"w": "浮標", "r": "fúbiāo", "s": "航道用<b>浮標<\/b>標示。", "sr": "Hángdào yòng fúbiāo biāoshì.", "t": "Luồng tàu được đánh dấu bằng phao."}, "th": {"w": "ทุ่น", "r": "thûn", "s": "มี<b>ทุ่น<\/b>บอกทางเข้าท่าเรือ", "sr": "mii thûn bɔ̀ɔk thaang khâo thâa-rʉa", "t": "Có phao chỉ lối vào cảng."}, "de": {"w": "die Boje, -n", "r": "", "s": "<b>Bojen<\/b> markieren die Hafeneinfahrt.", "sr": "", "t": "Phao đánh dấu lối vào cảng."}, "enx": {"w": "buoys", "r": "/bɔɪz/", "s": "The route into the harbour was marked by a line of <b>buoys<\/b>.", "sr": "", "t": "Luồng vào cảng được đánh dấu bằng một hàng phao."}}, {"en": "outboard", "ipa": "/ˈaʊtbɔːd/", "pos": "adj", "vi": "(động cơ) gắn ngoài", "zh": {"w": "舷外 (舷外馬達)", "r": "xiánwài mǎdá", "s": "這艘船有<b>舷外馬達<\/b>。", "sr": "Zhè sōu chuán yǒu xiánwài mǎdá.", "t": "Thuyền này có động cơ gắn ngoài."}, "th": {"w": "เครื่องติดท้าย", "r": "khrʉ̂ang tìt tháai", "s": "เรือมี<b>เครื่องติดท้าย<\/b>", "sr": "rʉa mii khrʉ̂ang tìt tháai", "t": "Thuyền có máy gắn đuôi."}, "de": {"w": "der Außenbordmotor", "r": "", "s": "Das Boot hat einen <b>Außenbordmotor<\/b>.", "sr": "", "t": "Thuyền có động cơ gắn ngoài."}, "enx": {"w": "outboard", "r": "/ˈaʊtbɔːd/", "s": "That boat has an <b>outboard<\/b> motor at the back.", "sr": "", "t": "Chiếc thuyền đó có động cơ gắn ngoài ở đuôi."}}, {"en": "shallow", "ipa": "/ˈʃæləʊ/", "pos": "adj", "vi": "nông, cạn", "zh": {"w": "淺", "r": "qiǎn", "s": "這段河太<b>淺<\/b>了。", "sr": "Zhè duàn hé tài qiǎn le.", "t": "Đoạn sông này quá cạn."}, "th": {"w": "ตื้น", "r": "tʉ̂ʉn", "s": "แม่น้ำตรงนี้<b>ตื้น<\/b>มาก", "sr": "mɛ̂ɛ-náam trong níi tʉ̂ʉn mâak", "t": "Sông chỗ này rất cạn."}, "de": {"w": "seicht (flach)", "r": "", "s": "Der Fluss ist hier zu <b>seicht<\/b>.", "sr": "", "t": "Sông ở đây quá cạn."}, "enx": {"w": "shallow", "r": "/ˈʃæləʊ/", "s": "The river is so <b>shallow<\/b> here that you can't use even a small boat.", "sr": "", "t": "Đoạn sông này cạn đến mức thuyền nhỏ cũng không đi được."}}]}, {"title": "Tai nạn trên biển", "words": [{"en": "drift", "ipa": "/drɪft/", "pos": "v", "vi": "trôi dạt", "zh": {"w": "漂流", "r": "piāoliú", "s": "小船隨水<b>漂流<\/b>。", "sr": "Xiǎo chuán suí shuǐ piāoliú.", "t": "Thuyền nhỏ trôi theo dòng."}, "th": {"w": "ลอยไป", "r": "lɔɔy pai", "s": "เรือ<b>ลอยไป<\/b>ตามกระแสน้ำ", "sr": "rʉa lɔɔy pai taam grà-sɛ̌ɛ náam", "t": "Thuyền trôi theo dòng nước."}, "de": {"w": "trieb (treiben)", "r": "", "s": "Das Boot <b>trieb<\/b> mit der Strömung.", "sr": "", "t": "Thuyền trôi theo dòng."}, "enx": {"w": "drift", "r": "/drɪft/", "s": "After its engine failed, the small boat <b>drift<\/b>ed with the current.", "sr": "", "t": "Hỏng máy, chiếc thuyền nhỏ trôi theo dòng nước."}}, {"en": "capsize", "ipa": "/kæpˈsaɪz/", "pos": "v", "vi": "lật úp (thuyền)", "zh": {"w": "翻覆 (翻船)", "r": "fānchuán", "s": "浪太大，小船<b>翻覆<\/b>了。", "sr": "Làng tài dà, xiǎo chuán fānfù le.", "t": "Sóng quá lớn, thuyền nhỏ bị lật."}, "th": {"w": "คว่ำ (เรือคว่ำ)", "r": "rʉa khwâm", "s": "เรือลำเล็ก<b>คว่ำ<\/b>", "sr": "rʉa lam lék khwâm", "t": "Thuyền nhỏ bị lật."}, "de": {"w": "kentern", "r": "", "s": "Das kleine Boot <b>kenterte<\/b>.", "sr": "", "t": "Thuyền nhỏ bị lật."}, "enx": {"w": "capsize", "r": "/kæpˈsaɪz/", "s": "The sea was so rough that the little boat <b>capsize<\/b>d.", "sr": "", "t": "Biển động đến mức thuyền nhỏ bị lật."}}, {"en": "run aground", "ipa": "/ˌrʌn əˈɡraʊnd/", "pos": "phr", "vi": "mắc cạn", "zh": {"w": "擱淺", "r": "gēqiǎn", "s": "船在礁石上<b>擱淺<\/b>。", "sr": "Chuán zài jiāoshí shàng gēqiǎn.", "t": "Tàu mắc cạn trên đá ngầm."}, "th": {"w": "เกยตื้น", "r": "gəəi tʉ̂ʉn", "s": "เรือ<b>เกยตื้น<\/b>ที่แนวปะการัง", "sr": "rʉa gəəi tʉ̂ʉn thîi nɛɛw pà-gaa-rang", "t": "Tàu mắc cạn trên rạn san hô."}, "de": {"w": "lief auf Grund (auf Grund laufen)", "r": "", "s": "Das Schiff <b>lief auf Grund<\/b>.", "sr": "", "t": "Con tàu mắc cạn."}, "enx": {"w": "run aground", "r": "/ˌrʌn əˈɡraʊnd/", "s": "In fog, ships can easily <b>run aground<\/b> on the reef.", "sr": "", "t": "Trong sương mù, tàu dễ mắc cạn trên rạn san hô."}}, {"en": "abandon ship", "ipa": "/əˌbændən ˈʃɪp/", "pos": "phr", "vi": "bỏ tàu", "zh": {"w": "棄船", "r": "qìchuán", "s": "船長下令<b>棄船<\/b>。", "sr": "Chuánzhǎng xiàlìng qìchuán.", "t": "Thuyền trưởng ra lệnh bỏ tàu."}, "th": {"w": "สละเรือ", "r": "sà-là rʉa", "s": "กัปตันสั่ง<b>สละเรือ<\/b>", "sr": "gàp-tan sàng sà-là rʉa", "t": "Thuyền trưởng ra lệnh bỏ tàu."}, "de": {"w": "das Schiff verlassen (verlassen)", "r": "", "s": "Der Kapitän befahl, das Schiff zu <b>verlassen<\/b>.", "sr": "", "t": "Thuyền trưởng ra lệnh bỏ tàu."}, "enx": {"w": "abandon ship", "r": "/əˌbændən ˈʃɪp/", "s": "He pleaded with the captain to <b>abandon ship<\/b> before it was too late.", "sr": "", "t": "Anh ấy nài thuyền trưởng bỏ tàu trước khi quá muộn."}}, {"en": "seabed", "ipa": "/ˈsiːbed/", "pos": "n", "vi": "đáy biển", "zh": {"w": "海底", "r": "hǎidǐ", "s": "沉船還躺在<b>海底<\/b>。", "sr": "Chénchuán hái tǎng zài hǎidǐ.", "t": "Tàu đắm vẫn nằm dưới đáy biển."}, "th": {"w": "ก้นทะเล", "r": "gôn thá-lee", "s": "ซากเรืออยู่ที่<b>ก้นทะเล<\/b>", "sr": "sâak rʉa yùu thîi gôn thá-lee", "t": "Xác tàu nằm dưới đáy biển."}, "de": {"w": "der Meeresboden", "r": "", "s": "Das Wrack liegt noch auf dem <b>Meeresboden<\/b>.", "sr": "", "t": "Xác tàu vẫn nằm dưới đáy biển."}, "enx": {"w": "seabed", "r": "/ˈsiːbed/", "s": "The wrecked liner is still lying on the <b>seabed<\/b>.", "sr": "", "t": "Con tàu đắm vẫn nằm dưới đáy biển."}}, {"en": "wreckage", "ipa": "/ˈrekɪdʒ/", "pos": "n", "vi": "mảnh vỡ, xác (tàu, máy bay)", "zh": {"w": "殘骸", "r": "cánhái", "s": "船的<b>殘骸<\/b>被沖上岸。", "sr": "Chuán de cánhái bèi chōng shàng àn.", "t": "Xác tàu bị sóng đánh dạt vào bờ."}, "th": {"w": "ซากเรือ", "r": "sâak rʉa", "s": "<b>ซากเรือ<\/b>ถูกคลื่นซัดขึ้นฝั่ง", "sr": "sâak rʉa thùuk khlʉ̂ʉn sát khʉ̂n fàng", "t": "Xác tàu bị sóng đánh vào bờ."}, "de": {"w": "die Trümmer (Pl.)", "r": "", "s": "<b>Trümmer<\/b> wurden an den Strand gespült.", "sr": "", "t": "Mảnh vỡ dạt vào bờ."}, "enx": {"w": "wreckage", "r": "/ˈrekɪdʒ/", "s": "After the storm, the <b>wreckage<\/b> of a small ship was washed up on the shore.", "sr": "", "t": "Sau bão, xác một con tàu nhỏ dạt vào bờ."}}, {"en": "narrow escape", "ipa": "/ˌnærəʊ ɪˈskeɪp/", "pos": "n", "vi": "thoát chết trong gang tấc", "zh": {"w": "死裡逃生", "r": "sǐ lǐ táo shēng", "s": "他翻船後<b>死裡逃生<\/b>。", "sr": "Tā fānchuán hòu sǐ lǐ táo shēng.", "t": "Lật thuyền, anh ấy thoát chết trong gang tấc."}, "th": {"w": "รอดตายหวุดหวิด", "r": "rɔ̂ɔt taai wùt-wìt", "s": "เขา<b>รอดตายหวุดหวิด<\/b>", "sr": "khǎo rɔ̂ɔt taai wùt-wìt", "t": "Anh ấy thoát chết sát nút."}, "de": {"w": "knapp entkommen", "r": "", "s": "Er ist dem Tod <b>knapp entkommen<\/b>.", "sr": "", "t": "Anh ấy thoát chết trong gang tấc."}, "enx": {"w": "narrow escape", "r": "/ˌnærəʊ ɪˈskeɪp/", "s": "He had a <b>narrow escape<\/b> when his boat was capsized by a sudden gust of wind.", "sr": "", "t": "Anh ấy thoát chết trong gang tấc khi thuyền bị gió lật."}}, {"en": "stand by", "ipa": "/ˌstænd ˈbaɪ/", "pos": "v", "vi": "túc trực, sẵn sàng", "zh": {"w": "待命", "r": "dàimìng", "s": "救生艇隊員<b>待命<\/b>。", "sr": "Jiùshēngtǐng duìyuán dàimìng.", "t": "Đội cứu hộ túc trực."}, "th": {"w": "เตรียมพร้อม", "r": "triam phrɔ́ɔm", "s": "ทีมกู้ภัย<b>เตรียมพร้อม<\/b>", "sr": "thiim gûu-phai triam phrɔ́ɔm", "t": "Đội cứu hộ sẵn sàng."}, "de": {"w": "in Bereitschaft (Bereitschaft)", "r": "", "s": "Die Rettungsmannschaft ist <b>in Bereitschaft<\/b>.", "sr": "", "t": "Đội cứu hộ túc trực."}, "enx": {"w": "stand by", "r": "/ˌstænd ˈbaɪ/", "s": "The lifeboat crew were asked to <b>stand by<\/b> in case of emergency.", "sr": "", "t": "Đội cứu hộ được yêu cầu túc trực phòng khẩn cấp."}}]}, {"title": "Hàng hóa và thủy thủ", "words": [{"en": "cargo", "ipa": "/ˈkɑːɡəʊ/", "pos": "n", "vi": "hàng hóa (tàu chở)", "zh": {"w": "貨物", "r": "huòwù", "s": "<b>貨物<\/b>在風暴中移位。", "sr": "Huòwù zài fēngbào zhōng yíwèi.", "t": "Hàng hóa bị xê dịch trong bão."}, "th": {"w": "สินค้า (สินค้าในเรือ)", "r": "sǐn-kháa", "s": "<b>สินค้า<\/b>เลื่อนไปมา", "sr": "sǐn-kháa lʉ̂an pai maa", "t": "Hàng hóa xê dịch."}, "de": {"w": "die Ladung", "r": "", "s": "Die <b>Ladung<\/b> verrutschte im Sturm.", "sr": "", "t": "Hàng hóa xê dịch trong bão."}, "enx": {"w": "cargo", "r": "/ˈkɑːɡəʊ/", "s": "The <b>cargo<\/b> in the hold shifted many times during the storm.", "sr": "", "t": "Hàng trong khoang dịch chuyển nhiều lần trong bão."}}, {"en": "stowaway", "ipa": "/ˈstəʊəweɪ/", "pos": "n", "vi": "người đi lậu (trốn trên tàu)", "zh": {"w": "偷渡客", "r": "tōudùkè", "s": "在貨艙發現<b>偷渡客<\/b>。", "sr": "Zài huòcāng fāxiàn tōudùkè.", "t": "Phát hiện người đi lậu trong khoang hàng."}, "th": {"w": "ผู้ลักลอบขึ้นเรือ", "r": "phûu lák-lɔ̂ɔp khʉ̂n rʉa", "s": "พบ<b>ผู้ลักลอบขึ้นเรือ<\/b>", "sr": "phóp phûu lák-lɔ̂ɔp khʉ̂n rʉa", "t": "Phát hiện người trốn lên tàu."}, "de": {"w": "blinden Passagier (der blinde Passagier)", "r": "", "s": "Im Laderaum fand man einen <b>blinden Passagier<\/b>.", "sr": "", "t": "Tìm thấy người đi lậu trong khoang."}, "enx": {"w": "stowaway", "r": "/ˈstəʊəweɪ/", "s": "When the ship docked at Hamburg, they found a <b>stowaway<\/b> in the hold.", "sr": "", "t": "Tàu cập Hamburg, họ phát hiện một người đi lậu trong khoang."}}, {"en": "mutiny", "ipa": "/ˈmjuːtəni/", "pos": "n", "vi": "cuộc nổi loạn (thủy thủ)", "zh": {"w": "叛變", "r": "pànbiàn", "s": "船上發生<b>叛變<\/b>。", "sr": "Chuán shàng fāshēng pànbiàn.", "t": "Trên tàu xảy ra binh biến."}, "th": {"w": "การก่อกบฏ (กบฏ)", "r": "gà-bòt", "s": "ลูกเรือก่อ<b>กบฏ<\/b>", "sr": "lûuk-rʉa gɔ̀ɔ gà-bòt", "t": "Thủy thủ nổi loạn."}, "de": {"w": "die Meuterei", "r": "", "s": "An Bord gab es eine <b>Meuterei<\/b>.", "sr": "", "t": "Trên tàu có nổi loạn."}, "enx": {"w": "mutiny", "r": "/ˈmjuːtəni/", "s": "There was a <b>mutiny<\/b> on board, and the crew set the captain adrift.", "sr": "", "t": "Trên tàu có nổi loạn và thủy thủ thả thuyền trưởng trôi dạt."}}, {"en": "make contact", "ipa": "/ˌmeɪk ˈkɒntækt/", "pos": "phr", "vi": "liên lạc được", "zh": {"w": "聯絡 (聯絡上)", "r": "liánluò shàng", "s": "兩天<b>聯絡<\/b>不上那艘船。", "sr": "Liǎng tiān liánluò bú shàng nà sōu chuán.", "t": "Hai ngày không liên lạc được với tàu."}, "th": {"w": "ติดต่อ (ติดต่อได้)", "r": "tìt-tɔ̀ɔ", "s": "<b>ติดต่อ<\/b>เรือไม่ได้สองวัน", "sr": "tìt-tɔ̀ɔ rʉa mâi dâi sɔ̌ɔng wan", "t": "Hai ngày không liên lạc được với tàu."}, "de": {"w": "Kontakt aufnehmen (Kontakt)", "r": "", "s": "Wir konnten keinen <b>Kontakt aufnehmen<\/b>.", "sr": "", "t": "Chúng tôi không liên lạc được."}, "enx": {"w": "make contact", "r": "/ˌmeɪk ˈkɒntækt/", "s": "We have been unable to <b>make contact<\/b> with the ship by radio for two days.", "sr": "", "t": "Hai ngày nay không liên lạc được với tàu bằng radio."}}]}], "confuse": [{"t": "Set sail, make for, at sea, aboard", "words": ["set sail", "make for", "at sea", "aboard"], "x": "<b>set sail (from/for)<\/b>: ra khơi; <b>make for<\/b>: hướng về; <b>at sea<\/b>: trên biển (cũng: bối rối – <i>all at sea<\/i>); <b>aboard / on board<\/b>: trên tàu."}, {"t": "Choppy, seasick, shallow", "words": ["choppy", "seasick", "shallow"], "x": "<b>choppy<\/b>: sóng lăn tăn (≠ <i>calm<\/i>; mạnh hơn: <i>rough<\/i>); <b>seasick<\/b>: say sóng (<i>airsick, carsick<\/i>); <b>shallow<\/b> ≠ <i>deep<\/i>."}, {"t": "Moored, buoys, outboard", "words": ["moored", "buoys", "outboard"], "x": "<b>moored<\/b>: buộc neo (khác <i>anchored<\/i>: thả neo); <b>buoys<\/b> /bɔɪz/: phao tiêu; <b>outboard motor<\/b>: máy gắn ngoài."}, {"t": "Drift, capsize, run aground", "words": ["drift", "capsize", "run aground"], "x": "<b>drift<\/b>: trôi dạt; <b>capsize<\/b>: lật úp (≠ <i>sink<\/i>: chìm); <b>run aground<\/b>: mắc cạn."}, {"t": "Abandon ship, seabed, wreckage, narrow escape, stand by", "words": ["abandon ship", "seabed", "wreckage", "narrow escape", "stand by"], "x": "<b>abandon ship<\/b>: bỏ tàu; <b>seabed<\/b>: đáy biển; <b>wreckage<\/b>: mảnh vỡ (không đếm được; <i>wreck<\/i>: xác tàu); <b>have a narrow escape<\/b>: thoát chết trong gang tấc; <b>stand by<\/b>: túc trực."}, {"t": "Cargo, stowaway, mutiny, make contact", "words": ["cargo", "stowaway", "mutiny", "make contact"], "x": "<b>cargo<\/b>: hàng (tàu/máy bay); <b>stowaway<\/b>: người đi lậu; <b>mutiny<\/b>: thủy thủ nổi loạn; <b>make contact with<\/b>: liên lạc được."}], "grammar": {"en": {"t": "Tính từ/trạng từ bắt đầu bằng a-: aboard, aground, adrift, afloat, asleep, alive", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Từ<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>aboard<\/b><\/td><td>There were 300 people <b>aboard<\/b>.<\/td><\/tr>\n<tr><td><b>aground<\/b><\/td><td>The ship ran <b>aground<\/b>.<\/td><\/tr>\n<tr><td><b>adrift<\/b><\/td><td>The captain was set <b>adrift<\/b>.<\/td><\/tr>\n<tr><td><b>afloat<\/b><\/td><td>The damaged boat stayed <b>afloat<\/b>.<\/td><\/tr>\n<tr><td><b>asleep / alive / alone<\/b><\/td><td>The passengers were <b>asleep<\/b>.<\/td><\/tr><\/table>\n<p>Những từ này chỉ đứng <b>sau động từ<\/b>, không đứng trước danh từ: <s>an asleep child<\/s> → <i>a sleeping child<\/i>; <s>an alive man<\/s> → <i>a living man<\/i>.<\/p>"}, "zh": {"t": "V + 著 chỉ trạng thái (停泊著 / 躺著 / 掛著)", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>港口停泊<b>著<\/b>很多漁船。<\/td><td>Bến đang đậu nhiều thuyền cá.<\/td><\/tr>\n<tr><td>門口站<b>著<\/b>一位船員。<\/td><td>Ở cửa có một thủy thủ đang đứng.<\/td><\/tr>\n<tr><td>船上掛<b>著<\/b>一面旗子。<\/td><td>Trên tàu treo một lá cờ.<\/td><\/tr><\/table>\n<p>Mẫu tồn tại: <b>Nơi chốn + V著 + vật<\/b> (岸邊停著一條船).<\/p>"}, "th": {"t": "V + อยู่ chỉ trạng thái (จอดอยู่ / ลอยอยู่ / นอนอยู่)", "lvl": "A2 · Bước 95", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>เรือประมงจอด<b>อยู่<\/b>ในท่า<\/td><td>Thuyền cá đang đậu trong bến.<\/td><\/tr>\n<tr><td>เรือลำเล็กลอย<b>อยู่<\/b>กลางทะเล<\/td><td>Thuyền nhỏ đang trôi giữa biển.<\/td><\/tr>\n<tr><td>ซากเรือนอน<b>อยู่<\/b>ก้นทะเล<\/td><td>Xác tàu nằm dưới đáy biển.<\/td><\/tr><\/table>"}, "de": {"t": "liegen/legen, stehen/stellen: Wo? (Dativ) – Wohin? (Akkusativ)", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Wo? + Dativ<\/th><th>Wohin? + Akkusativ<\/th><\/tr>\n<tr><td>Das Boot <b>liegt<\/b> im Hafen.<\/td><td>Er <b>legt<\/b> das Seil auf das Deck.<\/td><\/tr>\n<tr><td>Das Wrack liegt auf <b>dem<\/b> Meeresboden.<\/td><td>Das Schiff sank auf <b>den<\/b> Meeresboden.<\/td><\/tr>\n<tr><td>Wir sind <b>auf dem<\/b> Schiff.<\/td><td>Wir gehen <b>auf das<\/b> (aufs) Schiff.<\/td><\/tr><\/table>\n<p>Trạng thái → Dativ; chuyển động có hướng → Akkusativ.<\/p>"}}, "exercises": {"en": [["There were 300 people aboard.", "Có 300 người trên tàu."], ["The ship ran aground on the reef.", "Con tàu mắc cạn trên rạn san hô."], ["The damaged boat stayed afloat.", "Thuyền hỏng vẫn nổi."], ["The captain was set adrift.", "Thuyền trưởng bị thả trôi."], ["We set sail at dawn.", "Chúng tôi ra khơi lúc bình minh."], ["We made for the nearest port.", "Chúng tôi hướng về cảng gần nhất."], ["The sea was choppy.", "Biển gợn sóng."], ["I always get seasick.", "Tôi lúc nào cũng say sóng."], ["The little boat capsized.", "Chiếc thuyền nhỏ bị lật."], ["He had a narrow escape.", "Anh ấy thoát chết trong gang tấc."], ["The lifeboat crew stood by.", "Đội cứu hộ túc trực."], ["They found a stowaway in the hold.", "Họ phát hiện người đi lậu trong khoang."]], "zh": [["港口停泊著很多漁船。|Gǎngkǒu tíngbó zhe hěn duō yúchuán.", "Bến đậu nhiều thuyền cá."], ["船上掛著一面旗子。|Chuán shàng guà zhe yí miàn qízi.", "Trên tàu treo một lá cờ."], ["岸邊停著一條船。|Àn biān tíng zhe yì tiáo chuán.", "Bên bờ đậu một chiếc thuyền."], ["船早上六點啟航。|Chuán zǎoshang liù diǎn qǐháng.", "Tàu khởi hành sáu giờ sáng."], ["船上有多少人？|Chuán shàng yǒu duōshao rén?", "Trên tàu có bao nhiêu người?"], ["海浪大我就暈船。|Hǎilàng dà wǒ jiù yūnchuán.", "Sóng lớn là tôi say sóng."], ["這段河太淺了。|Zhè duàn hé tài qiǎn le.", "Đoạn sông này quá cạn."], ["小船隨水漂流。|Xiǎo chuán suí shuǐ piāoliú.", "Thuyền nhỏ trôi theo dòng."], ["船在礁石上擱淺。|Chuán zài jiāoshí shàng gēqiǎn.", "Tàu mắc cạn trên đá ngầm."], ["船長下令棄船。|Chuánzhǎng xiàlìng qìchuán.", "Thuyền trưởng ra lệnh bỏ tàu."], ["他死裡逃生。|Tā sǐ lǐ táo shēng.", "Anh ấy thoát chết."], ["船上發生叛變。|Chuán shàng fāshēng pànbiàn.", "Trên tàu xảy ra nổi loạn."]], "th": [["เรือประมงจอดอยู่ในท่า|rʉa prà-mong jɔ̀ɔt yùu nai thâa", "Thuyền cá đậu trong bến."], ["เรือลำเล็กลอยอยู่กลางทะเล|rʉa lam lék lɔɔy yùu glaang thá-lee", "Thuyền nhỏ trôi giữa biển."], ["ซากเรือนอนอยู่ก้นทะเล|sâak rʉa nɔɔn yùu gôn thá-lee", "Xác tàu nằm dưới đáy biển."], ["เรือจะออกเรือตอนหกโมงเช้า|rʉa jà ɔ̀ɔk rʉa tɔɔn hòk moong cháo", "Tàu ra khơi lúc sáu giờ sáng."], ["บนเรือมีกี่คน|bon rʉa mii gìi khon", "Trên tàu có mấy người?"], ["ฉันเมาเรือทุกครั้ง|chǎn mao rʉa thúk khráng", "Lần nào tôi cũng say sóng."], ["แม่น้ำตรงนี้ตื้นมาก|mɛ̂ɛ-náam trong níi tʉ̂ʉn mâak", "Sông chỗ này rất cạn."], ["เรือลำเล็กคว่ำ|rʉa lam lék khwâm", "Thuyền nhỏ bị lật."], ["เรือเกยตื้น|rʉa gəəi tʉ̂ʉn", "Tàu mắc cạn."], ["กัปตันสั่งสละเรือ|gàp-tan sàng sà-là rʉa", "Thuyền trưởng ra lệnh bỏ tàu."], ["เขารอดตายหวุดหวิด|khǎo rɔ̂ɔt taai wùt-wìt", "Anh ấy thoát chết sát nút."], ["ทีมกู้ภัยเตรียมพร้อม|thiim gûu-phai triam phrɔ́ɔm", "Đội cứu hộ sẵn sàng."]], "de": [["Das Boot liegt im Hafen.", "Thuyền nằm trong bến."], ["Das Wrack liegt auf dem Meeresboden.", "Xác tàu nằm dưới đáy biển."], ["Das Schiff sank auf den Meeresboden.", "Con tàu chìm xuống đáy biển."], ["Wir gehen aufs Schiff.", "Chúng tôi lên tàu."], ["Das Schiff sticht um sechs in See.", "Tàu ra khơi lúc sáu giờ."], ["Wie viele Menschen waren an Bord?", "Có bao nhiêu người trên tàu?"], ["Bei rauer See werde ich seekrank.", "Biển động là tôi say sóng."], ["Das kleine Boot kenterte.", "Thuyền nhỏ bị lật."], ["Das Schiff lief auf Grund.", "Con tàu mắc cạn."], ["Er ist dem Tod knapp entkommen.", "Anh ấy thoát chết trong gang tấc."], ["Die Ladung verrutschte im Sturm.", "Hàng hóa xê dịch trong bão."], ["An Bord gab es eine Meuterei.", "Trên tàu có nổi loạn."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
