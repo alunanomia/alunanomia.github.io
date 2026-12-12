@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 121 – Tiền và ngân hàng (2/3): Tiêu dùng, nợ nần, di chúc</title>
+<meta name="claude:search" content="Bài học từ vựng Tiền và ngân hàng (2/3): Tiêu dùng, nợ nần, di chúc với khoảng 22 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 121, "title": "Tiền và ngân hàng (2/3): Tiêu dùng, nợ nần, di chúc", "en_title": "Money & Banking · 2/3", "level": "Cấp 4 · Nâng cao", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 71 (Money & Banking). Ví dụ, giải thích và bài tập được viết mới.", "review": [119, 120]}, "sections": [{"title": "Tiền trong đời sống", "words": [{"en": "old age pensioner", "ipa": "/ˌəʊld eɪdʒ ˈpenʃənə/", "pos": "n", "vi": "người hưởng lương hưu", "zh": {"w": "領退休金的老人 (老人)", "r": "lǎorén", "s": "<b>老人<\/b>要靠很少的錢過日子。", "sr": "Lǎorén yào kào hěn shǎo de qián guò rìzi.", "t": "Người già phải sống bằng ít tiền."}, "th": {"w": "ผู้รับบำนาญ (คนชรา)", "r": "khon chá-raa", "s": "<b>คนชรา<\/b>ต้องอยู่ด้วยเงินน้อย ๆ", "sr": "khon chá-raa tɔ̂ng yùu dûay ngən nɔ́ɔy nɔ́ɔy", "t": "Người già phải sống bằng ít tiền."}, "de": {"w": "der Rentner", "r": "", "s": "Als <b>Rentner<\/b> muss man mit wenig Geld auskommen.", "sr": "", "t": "Là người hưu phải sống bằng ít tiền."}, "enx": {"w": "old age pensioner", "r": "/ˌəʊld eɪdʒ ˈpenʃənə/", "s": "When you are an <b>old age pensioner<\/b>, you have to learn to live on a very small income.", "sr": "", "t": "Khi đã là người về hưu, bạn phải học cách sống bằng thu nhập rất ít."}}, {"en": "pocket money", "ipa": "/ˈpɒkɪt ˌmʌni/", "pos": "n", "vi": "tiền tiêu vặt", "zh": {"w": "零用錢", "r": "língyòngqián", "s": "她每週給孩子<b>零用錢<\/b>。", "sr": "Tā měi zhōu gěi háizi língyòngqián.", "t": "Bà mỗi tuần cho con tiền tiêu vặt."}, "th": {"w": "ค่าขนม", "r": "khâa khà-nǒm", "s": "แม่ให้<b>ค่าขนม<\/b>ลูกทุกสัปดาห์", "sr": "mɛ̂ɛ hâi khâa khà-nǒm lûuk thúk sàp-daa", "t": "Mẹ cho con tiền tiêu vặt mỗi tuần."}, "de": {"w": "das Taschengeld", "r": "", "s": "Sie gibt den Kindern jede Woche <b>Taschengeld<\/b>.", "sr": "", "t": "Bà cho con tiền tiêu vặt mỗi tuần."}, "enx": {"w": "pocket money", "r": "/ˈpɒkɪt ˌmʌni/", "s": "She gives each of her children fifty pence a week <b>pocket money<\/b>.", "sr": "", "t": "Bà cho mỗi đứa con 50 xu tiền tiêu vặt mỗi tuần."}}, {"en": "in cash", "ipa": "/ɪn ˈkæʃ/", "pos": "phr", "vi": "bằng tiền mặt", "zh": {"w": "付現 (現金)", "r": "xiànjīn", "s": "我們不收支票，請<b>付現<\/b>金。", "sr": "Wǒmen bù shōu zhīpiào, qǐng fù xiànjīn.", "t": "Chúng tôi không nhận séc, xin trả tiền mặt."}, "th": {"w": "เงินสด", "r": "ngən sòt", "s": "กรุณาจ่ายเป็น<b>เงินสด<\/b>", "sr": "gà-rú-naa jàai pen ngən sòt", "t": "Xin trả bằng tiền mặt."}, "de": {"w": "bar", "r": "", "s": "Bitte zahlen Sie <b>bar<\/b>.", "sr": "", "t": "Xin trả tiền mặt."}, "enx": {"w": "in cash", "r": "/ɪn ˈkæʃ/", "s": "We don't take cheques, so you'll have to pay <b>in cash<\/b>.", "sr": "", "t": "Chúng tôi không nhận séc, bạn phải trả tiền mặt."}}, {"en": "flat broke", "ipa": "/ˌflæt ˈbrəʊk/", "pos": "adj", "vi": "cháy túi, không một xu", "zh": {"w": "身無分文 (沒錢)", "r": "méi qián", "s": "我現在<b>身無分文<\/b>。", "sr": "Wǒ xiànzài shēn wú fēn wén.", "t": "Giờ tôi không một xu dính túi."}, "th": {"w": "ถังแตก", "r": "thǎng tɛ̀ɛk", "s": "ตอนนี้ฉัน<b>ถังแตก<\/b>", "sr": "tɔɔn-níi chǎn thǎng tɛ̀ɛk", "t": "Giờ tôi cháy túi."}, "de": {"w": "pleite (total pleite)", "r": "", "s": "Ich bin <b>total pleite<\/b>.", "sr": "", "t": "Tôi hết sạch tiền."}, "enx": {"w": "flat broke", "r": "/ˌflæt ˈbrəʊk/", "s": "I don't have any cash just now. I'm <b>flat broke<\/b>.", "sr": "", "t": "Giờ tôi không có tiền. Cháy túi rồi."}}, {"en": "short of", "ipa": "/ˈʃɔːt əv/", "pos": "adj", "vi": "thiếu", "zh": {"w": "手頭 (緊)", "r": "shǒutóu jǐn", "s": "我現在<b>手頭<\/b>很緊。", "sr": "Wǒ xiànzài shǒutóu hěn jǐn.", "t": "Giờ tôi kẹt tiền lắm."}, "th": {"w": "ขาดเงิน (ช็อต)", "r": "khàat ngən", "s": "ตอนนี้ฉัน<b>ขาดเงิน<\/b>", "sr": "tɔɔn-níi chǎn khàat ngən", "t": "Giờ tôi thiếu tiền."}, "de": {"w": "knapp bei Kasse", "r": "", "s": "Ich bin gerade <b>knapp bei Kasse<\/b>.", "sr": "", "t": "Giờ tôi đang kẹt tiền."}, "enx": {"w": "short of", "r": "/ˈʃɔːt əv/", "s": "Could you lend me some money? I'm very <b>short of<\/b> cash at the moment.", "sr": "", "t": "Cho tôi mượn ít tiền nhé? Lúc này tôi rất thiếu tiền."}}, {"en": "debts", "ipa": "/dets/", "pos": "n", "vi": "nợ nần", "zh": {"w": "債 (債務)", "r": "zhài", "s": "他請父母幫他還<b>債<\/b>。", "sr": "Tā qǐng fùmǔ bāng tā huán zhài.", "t": "Anh nhờ bố mẹ trả nợ giúp."}, "th": {"w": "หนี้", "r": "nîi", "s": "เขาขอให้พ่อแม่ใช้<b>หนี้<\/b>ให้", "sr": "khǎo khɔ̌ɔ hâi phɔ̂ɔ-mɛ̂ɛ chái nîi hâi", "t": "Anh nhờ bố mẹ trả nợ hộ."}, "de": {"w": "die Schulden (Pl.)", "r": "", "s": "Seine Eltern sollen seine <b>Schulden<\/b> bezahlen.", "sr": "", "t": "Bố mẹ trả nợ giúp anh."}, "enx": {"w": "debts", "r": "/dets/", "s": "John asked his parents if they would pay off his <b>debts<\/b>.", "sr": "", "t": "John hỏi bố mẹ có trả nợ giúp không."}}, {"en": "get into debt", "ipa": "/ˌɡet ɪntə ˈdet/", "pos": "phr", "vi": "mắc nợ", "zh": {"w": "負債 (欠債)", "r": "qiànzhài", "s": "不小心花錢會<b>欠債<\/b>。", "sr": "Bù xiǎoxīn huā qián huì qiànzhài.", "t": "Tiêu không cẩn thận sẽ mắc nợ."}, "th": {"w": "เป็นหนี้", "r": "pen nîi", "s": "ใช้เงินไม่ระวังจะ<b>เป็นหนี้<\/b>", "sr": "chái ngən mâi rá-wang jà pen nîi", "t": "Tiêu không cẩn thận sẽ mắc nợ."}, "de": {"w": "sich verschulden (verschulden)", "r": "", "s": "Wer nicht aufpasst, wird <b>sich verschulden<\/b>.", "sr": "", "t": "Ai không cẩn thận sẽ mắc nợ."}, "enx": {"w": "get into debt", "r": "/ˌɡet ɪntə ˈdet/", "s": "If they aren't more careful with their money, they'll <b>get into debt<\/b>.", "sr": "", "t": "Nếu không cẩn thận tiền bạc, họ sẽ mắc nợ."}}, {"en": "in the red", "ipa": "/ɪn ðə ˈred/", "pos": "phr", "vi": "bị lỗ, âm tiền", "zh": {"w": "虧損 (赤字)", "r": "chìzì", "s": "公司連年<b>赤字<\/b>後倒閉。", "sr": "Gōngsī liánnián chìzì hòu dǎobì.", "t": "Công ty lỗ nhiều năm rồi đóng cửa."}, "th": {"w": "ขาดทุน", "r": "khàat thun", "s": "บริษัท<b>ขาดทุน<\/b>หนักจนล้มละลาย", "sr": "bɔɔ-rí-sàt khàat thun nàk jon lóm lá-laai", "t": "Công ty lỗ nặng đến phá sản."}, "de": {"w": "in den roten Zahlen (roten Zahlen)", "r": "", "s": "Die Firma geriet tief in die <b>roten Zahlen<\/b>.", "sr": "", "t": "Công ty lỗ ngày càng sâu."}, "enx": {"w": "in the red", "r": "/ɪn ðə ˈred/", "s": "The company had been <b>in the red<\/b> for years before it went bankrupt.", "sr": "", "t": "Công ty đã lỗ nhiều năm trước khi phá sản."}}, {"en": "financial difficulties", "ipa": "/faɪˌnænʃl ˈdɪfɪkəltiz/", "pos": "n", "vi": "khó khăn tài chính", "zh": {"w": "財務困難", "r": "cáiwù kùnnán", "s": "電影業又陷入<b>財務困難<\/b>。", "sr": "Diànyǐngyè yòu xiànrù cáiwù kùnnán.", "t": "Ngành điện ảnh lại gặp khó khăn tài chính."}, "th": {"w": "ปัญหาการเงิน", "r": "pan-hǎa gaan-ngən", "s": "อุตสาหกรรมหนังมี<b>ปัญหาการเงิน<\/b>", "sr": "ùt-sǎa-hà-gam nǎng mii pan-hǎa gaan-ngən", "t": "Ngành phim gặp vấn đề tài chính."}, "de": {"w": "finanzielle Schwierigkeiten (Schwierigkeiten)", "r": "", "s": "Die Filmbranche steckt in finanziellen <b>Schwierigkeiten<\/b>.", "sr": "", "t": "Ngành phim gặp khó khăn tài chính."}, "enx": {"w": "financial difficulties", "r": "/faɪˌnænʃl ˈdɪfɪkəltiz/", "s": "Once again the film industry finds itself in serious <b>financial difficulties<\/b>.", "sr": "", "t": "Ngành điện ảnh lại gặp khó khăn tài chính nghiêm trọng."}}, {"en": "earnings", "ipa": "/ˈɜːnɪŋz/", "pos": "n", "vi": "thu nhập", "zh": {"w": "收入", "r": "shōurù", "s": "他每週<b>收入<\/b>七十四英鎊。", "sr": "Tā měi zhōu shōurù qīshísì yīngbàng.", "t": "Thu nhập hằng tuần của anh 74 bảng."}, "th": {"w": "รายได้", "r": "raai-dâi", "s": "<b>รายได้<\/b>ของเขาสัปดาห์ละเจ็ดสิบสี่ปอนด์", "sr": "raai-dâi khɔ̌ɔng khǎo sàp-daa lá jèt-sìp-sìi pɔn", "t": "Thu nhập anh 74 bảng/tuần."}, "de": {"w": "der Verdienst", "r": "", "s": "Sein <b>Verdienst<\/b> liegt bei 74 Pfund pro Woche.", "sr": "", "t": "Thu nhập anh 74 bảng/tuần."}, "enx": {"w": "earnings", "r": "/ˈɜːnɪŋz/", "s": "Roger's <b>earnings<\/b> are £74 a week.", "sr": "", "t": "Thu nhập của Roger là 74 bảng một tuần."}}, {"en": "takings", "ipa": "/ˈteɪkɪŋz/", "pos": "n", "vi": "doanh thu (trong ngày của cửa hàng)", "zh": {"w": "營業額 (當天收入)", "r": "yíngyè'é", "s": "老闆把當天<b>營業額<\/b>存進銀行。", "sr": "Lǎobǎn bǎ dàngtiān yíngyè'é cún jìn yínháng.", "t": "Chủ tiệm gửi doanh thu ngày vào ngân hàng."}, "th": {"w": "รายรับประจำวัน (รายรับ)", "r": "raai-ráp", "s": "เจ้าของร้านเอา<b>รายรับ<\/b>ไปฝากธนาคาร", "sr": "jâo-khɔ̌ɔng ráan ao raai-ráp pai fàak thá-naa-khaan", "t": "Chủ tiệm mang doanh thu đi gửi."}, "de": {"w": "die Tageseinnahmen (Pl.)", "r": "", "s": "Er brachte die <b>Tageseinnahmen<\/b> zur Bank.", "sr": "", "t": "Ông mang doanh thu ngày đến ngân hàng."}, "enx": {"w": "takings", "r": "/ˈteɪkɪŋz/", "s": "At the end of the day, the shopkeeper took the day's <b>takings<\/b> to the bank.", "sr": "", "t": "Cuối ngày, chủ tiệm mang doanh thu trong ngày đến ngân hàng."}}, {"en": "expenses", "ipa": "/ɪkˈspensɪz/", "pos": "n", "vi": "chi phí", "zh": {"w": "費用", "r": "fèiyòng", "s": "保險會支付醫療<b>費用<\/b>。", "sr": "Bǎoxiǎn huì zhīfù yīliáo fèiyòng.", "t": "Bảo hiểm sẽ trả chi phí y tế."}, "th": {"w": "ค่าใช้จ่าย", "r": "khâa chái-jàai", "s": "ประกันจ่าย<b>ค่าใช้จ่าย<\/b>ทางการแพทย์", "sr": "prà-gan jàai khâa chái-jàai thaang gaan-phɛ̂ɛt", "t": "Bảo hiểm trả chi phí y tế."}, "de": {"w": "die Kosten (Pl.)", "r": "", "s": "Die Versicherung übernimmt die Arzt<b>kosten<\/b>.", "sr": "", "t": "Bảo hiểm chi trả chi phí y tế."}, "enx": {"w": "expenses", "r": "/ɪkˈspensɪz/", "s": "We have arranged special insurance to cover medical <b>expenses<\/b> in the event of an accident.", "sr": "", "t": "Chúng tôi mua bảo hiểm đặc biệt để chi trả chi phí y tế nếu có tai nạn."}}, {"en": "free of charge", "ipa": "/ˌfriː əv ˈtʃɑːdʒ/", "pos": "phr", "vi": "miễn phí", "zh": {"w": "免費", "r": "miǎnfèi", "s": "有學生證可以<b>免費<\/b>入場。", "sr": "Yǒu xuéshēngzhèng kěyǐ miǎnfèi rùchǎng.", "t": "Có thẻ sinh viên được vào miễn phí."}, "th": {"w": "ฟรี (ไม่เสียค่าใช้จ่าย)", "r": "frii", "s": "มีบัตรนักศึกษาเข้า<b>ฟรี<\/b>", "sr": "mii bàt nák-sʉ̀k-sǎa khâo frii", "t": "Có thẻ sinh viên vào miễn phí."}, "de": {"w": "kostenlos", "r": "", "s": "Mit Studentenausweis ist der Eintritt <b>kostenlos<\/b>.", "sr": "", "t": "Có thẻ sinh viên được vào miễn phí."}, "enx": {"w": "free of charge", "r": "/ˌfriː əv ˈtʃɑːdʒ/", "s": "If you've got a student card, you can get into the exhibition <b>free of charge<\/b>.", "sr": "", "t": "Có thẻ sinh viên, bạn vào triển lãm miễn phí."}}, {"en": "in plentiful supply", "ipa": "/ɪn ˌplentɪfl səˈplaɪ/", "pos": "phr", "vi": "dồi dào", "zh": {"w": "供應充足 (充足)", "r": "chōngzú", "s": "現在資金暫時很<b>充足<\/b>。", "sr": "Xiànzài zījīn zànshí hěn chōngzú.", "t": "Hiện vốn tạm thời dồi dào."}, "th": {"w": "มีเหลือเฟือ (เหลือเฟือ)", "r": "lʉ̌a fʉa", "s": "ตอนนี้เงิน<b>มีเหลือเฟือ<\/b>", "sr": "tɔɔn-níi ngən mii lʉ̌a fʉa", "t": "Hiện tiền dư dả."}, "de": {"w": "reichlich vorhanden (reichlich)", "r": "", "s": "Geld ist im Moment <b>reichlich vorhanden<\/b>.", "sr": "", "t": "Hiện tiền đang dồi dào."}, "enx": {"w": "in plentiful supply", "r": "/ɪn ˌplentɪfl səˈplaɪ/", "s": "Money appears temporarily to be <b>in plentiful supply<\/b>.", "sr": "", "t": "Tiền có vẻ đang tạm thời dồi dào."}}]}, {"title": "Thuế, di chúc, giấy tờ", "words": [{"en": "tax evasion", "ipa": "/ˈtæks ɪˌveɪʒn/", "pos": "n", "vi": "trốn thuế", "zh": {"w": "逃稅", "r": "táoshuì", "s": "<b>逃稅<\/b>讓國家損失很多錢。", "sr": "Táoshuì ràng guójiā sǔnshī hěn duō qián.", "t": "Trốn thuế làm nhà nước thất thu nhiều."}, "th": {"w": "การเลี่ยงภาษี (หนีภาษี)", "r": "nǐi phaa-sǐi", "s": "การ<b>หนีภาษี<\/b>ทำให้รัฐเสียเงินมาก", "sr": "gaan nǐi phaa-sǐi tham-hâi rát sǐa ngən mâak", "t": "Trốn thuế làm nhà nước mất nhiều tiền."}, "de": {"w": "die Steuerhinterziehung", "r": "", "s": "<b>Steuerhinterziehung<\/b> kostet den Staat Millionen.", "sr": "", "t": "Trốn thuế làm nhà nước mất hàng triệu."}, "enx": {"w": "tax evasion", "r": "/ˈtæks ɪˌveɪʒn/", "s": "<b>Tax evasion<\/b> deprives the state of several million pounds a year.", "sr": "", "t": "Trốn thuế làm nhà nước mất vài triệu bảng mỗi năm."}}, {"en": "duty", "ipa": "/ˈdjuːti/", "pos": "n", "vi": "thuế (hải quan)", "zh": {"w": "關稅", "r": "guānshuì", "s": "帶相機回國要繳<b>關稅<\/b>。", "sr": "Dài xiàngjī huí guó yào jiǎo guānshuì.", "t": "Mang máy ảnh về phải đóng thuế quan."}, "th": {"w": "ภาษีศุลกากร (ภาษี)", "r": "phaa-sǐi", "s": "เอากล้องกลับต้องเสีย<b>ภาษีศุลกากร<\/b>", "sr": "ao glɔ̂ng glàp tɔ̂ng sǐa phaa-sǐi sǔn-lá-gaa-gɔɔn", "t": "Mang máy ảnh về phải nộp thuế quan."}, "de": {"w": "der Zoll", "r": "", "s": "Für die Kamera musst du <b>Zoll<\/b> zahlen.", "sr": "", "t": "Máy ảnh phải đóng thuế hải quan."}, "enx": {"w": "duty", "r": "/ˈdjuːti/", "s": "If you take that camera back to England, you will have to pay customs <b>duty<\/b> on it.", "sr": "", "t": "Mang máy ảnh về Anh, bạn phải đóng thuế hải quan."}}, {"en": "will", "ipa": "/wɪl/", "pos": "n", "vi": "di chúc", "zh": {"w": "遺囑", "r": "yízhǔ", "s": "姑媽在<b>遺囑<\/b>裡留給他們很多錢。", "sr": "Gūmā zài yízhǔ lǐ liú gěi tāmen hěn duō qián.", "t": "Di chúc của dì để lại cho họ nhiều tiền."}, "th": {"w": "พินัยกรรม", "r": "phí-nai-gam", "s": "ป้าทิ้งเงินไว้ใน<b>พินัยกรรม<\/b>", "sr": "pâa thíng ngən wái nai phí-nai-gam", "t": "Dì để tiền lại trong di chúc."}, "de": {"w": "das Testament", "r": "", "s": "Die Tante hinterließ ihnen viel Geld im <b>Testament<\/b>.", "sr": "", "t": "Dì để lại nhiều tiền trong di chúc."}, "enx": {"w": "will", "r": "/wɪl/", "s": "They were left a lot of money in their aunt's <b>will<\/b>.", "sr": "", "t": "Họ được hưởng nhiều tiền theo di chúc của dì."}}, {"en": "beneficiary", "ipa": "/ˌbenɪˈfɪʃəri/", "pos": "n", "vi": "người thụ hưởng", "zh": {"w": "受益人", "r": "shòuyìrén", "s": "他是唯一的<b>受益人<\/b>。", "sr": "Tā shì wéiyī de shòuyìrén.", "t": "Anh là người thụ hưởng duy nhất."}, "th": {"w": "ผู้รับผลประโยชน์", "r": "phûu ráp phǒn-prà-yòot", "s": "เขาเป็น<b>ผู้รับผลประโยชน์<\/b>คนเดียว", "sr": "khǎo pen phûu ráp phǒn-prà-yòot khon diao", "t": "Anh là người thụ hưởng duy nhất."}, "de": {"w": "der Begünstigte (Alleinerbe)", "r": "", "s": "Er war der <b>Alleinerbe<\/b> seiner Tante.", "sr": "", "t": "Anh là người thừa kế duy nhất của dì."}, "enx": {"w": "beneficiary", "r": "/ˌbenɪˈfɪʃəri/", "s": "As his aunt's only <b>beneficiary<\/b>, he came into a fortune on her death.", "sr": "", "t": "Là người thụ hưởng duy nhất, anh được thừa hưởng gia tài khi dì mất."}}, {"en": "proof of identity", "ipa": "/ˌpruːf əv aɪˈdentəti/", "pos": "n", "vi": "giấy tờ tùy thân", "zh": {"w": "身分證明", "r": "shēnfèn zhèngmíng", "s": "銀行要我出示<b>身分證明<\/b>。", "sr": "Yínháng yào wǒ chūshì shēnfèn zhèngmíng.", "t": "Ngân hàng yêu cầu tôi xuất trình giấy tờ."}, "th": {"w": "หลักฐานแสดงตัวตน", "r": "làk-thǎan sà-dɛɛng tua-ton", "s": "ธนาคารขอ<b>หลักฐานแสดงตัวตน<\/b>", "sr": "thá-naa-khaan khɔ̌ɔng làk-thǎan sà-dɛɛng tua-ton", "t": "Ngân hàng xin giấy tờ tùy thân."}, "de": {"w": "der Ausweis (Identitätsnachweis)", "r": "", "s": "Die Bank verlangte einen <b>Ausweis<\/b>.", "sr": "", "t": "Ngân hàng yêu cầu giấy tờ tùy thân."}, "enx": {"w": "proof of identity", "r": "/ˌpruːf əv aɪˈdentəti/", "s": "The bank clerk asked for some <b>proof of identity<\/b>, such as a passport.", "sr": "", "t": "Nhân viên ngân hàng yêu cầu giấy tờ tùy thân như hộ chiếu."}}, {"en": "gambling debts", "ipa": "/ˈɡæmblɪŋ dets/", "pos": "n", "vi": "nợ cờ bạc", "zh": {"w": "賭債", "r": "dǔzhài", "s": "他挪用公款還<b>賭債<\/b>。", "sr": "Tā nuóyòng gōngkuǎn huán dǔzhài.", "t": "Anh biển thủ tiền công để trả nợ cờ bạc."}, "th": {"w": "หนี้พนัน", "r": "nîi phá-nan", "s": "เขาเอาเงินบริษัทไปใช้<b>หนี้พนัน<\/b>", "sr": "khǎo ao ngən bɔɔ-rí-sàt pai chái nîi phá-nan", "t": "Anh lấy tiền công ty trả nợ cờ bạc."}, "de": {"w": "die Spielschulden (Pl.)", "r": "", "s": "Er bezahlte seine <b>Spielschulden<\/b> mit Firmengeld.", "sr": "", "t": "Anh trả nợ cờ bạc bằng tiền công ty."}, "enx": {"w": "gambling debts", "r": "/ˈɡæmblɪŋ dets/", "s": "He was convicted of using the company's money to pay off his <b>gambling debts<\/b>.", "sr": "", "t": "Anh bị kết tội dùng tiền công ty trả nợ cờ bạc."}}, {"en": "heated debate", "ipa": "/ˌhiːtɪd dɪˈbeɪt/", "pos": "n", "vi": "cuộc tranh luận nảy lửa", "zh": {"w": "激烈爭論 (爭論)", "r": "zhēnglùn", "s": "國民年金引起<b>激烈爭論<\/b>。", "sr": "Guómín niánjīn yǐnqǐ jīliè zhēnglùn.", "t": "Lương hưu gây tranh cãi gay gắt."}, "th": {"w": "การถกเถียงอย่างดุเดือด (ถกเถียง)", "r": "thòk-thǐang", "s": "เรื่องบำนาญถูก<b>ถกเถียง<\/b>อย่างดุเดือด", "sr": "rʉ̂ang bam-naan thùuk thòk-thǐang yàang dù-dʉ̀at", "t": "Chuyện lương hưu bị tranh luận gay gắt."}, "de": {"w": "die hitzige Debatte (Debatte)", "r": "", "s": "Die Renten stehen im Mittelpunkt einer hitzigen <b>Debatte<\/b>.", "sr": "", "t": "Lương hưu là tâm điểm tranh luận gay gắt."}, "enx": {"w": "heated debate", "r": "/ˌhiːtɪd dɪˈbeɪt/", "s": "State pensions are currently at the centre of a <b>heated debate<\/b>.", "sr": "", "t": "Lương hưu nhà nước đang là tâm điểm cuộc tranh luận nảy lửa."}}, {"en": "heed", "ipa": "/hiːd/", "pos": "v", "vi": "lưu tâm (lời cảnh báo)", "zh": {"w": "聽從 (重視警告)", "r": "tīngcóng", "s": "首相如果不<b>聽從<\/b>警告，通膨會上升。", "sr": "Shǒuxiàng rúguǒ bù tīngcóng jǐnggào, tōngpéng huì shàngshēng.", "t": "Nếu thủ tướng không nghe cảnh báo, lạm phát sẽ tăng."}, "th": {"w": "ใส่ใจ (ฟังคำเตือน)", "r": "sài-jai", "s": "ถ้านายกไม่<b>ใส่ใจ<\/b>คำเตือน เงินเฟ้อจะพุ่ง", "sr": "thâa naa-yók mâi sài-jai kham tʉan ngən fə́ə jà phûng", "t": "Thủ tướng không để ý cảnh báo thì lạm phát sẽ vọt."}, "de": {"w": "beherzigen (beherzigt)", "r": "", "s": "Wenn er die Warnung nicht <b>beherzigt<\/b>, steigt die Inflation.", "sr": "", "t": "Nếu ông không nghe cảnh báo, lạm phát tăng."}, "enx": {"w": "heed", "r": "/hiːd/", "s": "Unless the Prime Minister <b>heeds<\/b> the warning, inflation will rise rapidly.", "sr": "", "t": "Nếu thủ tướng không lưu tâm cảnh báo, lạm phát sẽ tăng nhanh."}}]}], "confuse": [{"t": "Old age pensioner, pocket money, earnings, takings", "words": ["old age pensioner", "pocket money", "earnings", "takings"], "x": "<b>old age pensioner<\/b> (OAP); <b>pocket money<\/b>: tiền tiêu vặt trẻ con; <b>earnings<\/b>: thu nhập cá nhân; <b>takings<\/b>: doanh thu của cửa hàng (≠ <i>profits<\/i>)."}, {"t": "In cash, free of charge, expenses", "words": ["in cash", "free of charge", "expenses"], "x": "<b>pay in cash<\/b> / by cheque / by card; <b>free of charge<\/b> (không nói <s>free of cost<\/s>); <b>medical/travel expenses<\/b> (≠ <i>fee<\/i>: phí dịch vụ)."}, {"t": "Flat broke, short of, in plentiful supply", "words": ["flat broke", "short of", "in plentiful supply"], "x": "<b>flat broke<\/b> (không nói <s>flat broken<\/s>); <b>short of<\/b> cash; <b>in plentiful supply<\/b> ≠ <i>in short supply<\/i>."}, {"t": "Debts, get into debt, in the red, gambling debts", "words": ["debts", "get into debt", "in the red", "gambling debts"], "x": "<b>pay off one's debts<\/b>; <b>get into debt<\/b> / <i>be in debt<\/i>; <b>in the red<\/b>: lỗ (≠ <i>in the black<\/i>: có lãi); <b>gambling debts<\/b>."}, {"t": "Tax evasion, duty", "words": ["tax evasion", "duty"], "x": "<b>tax evasion<\/b>: trốn thuế (phạm pháp) ≠ <i>tax avoidance<\/i>: tránh thuế (hợp pháp); <b>customs duty<\/b>: thuế nhập khẩu."}, {"t": "Will, beneficiary, proof of identity", "words": ["will", "beneficiary", "proof of identity"], "x": "<b>leave sb sth in one's will<\/b> (≠ <i>testament<\/i>: ít dùng); <b>beneficiary<\/b>; <b>proof of identity<\/b> (không nói <s>signal of identity<\/s>)."}, {"t": "Financial difficulties, heated debate, heed", "words": ["financial difficulties", "heated debate", "heed"], "x": "<b>in financial difficulties<\/b>; <b>at the centre of a heated debate<\/b>; <b>heed a warning<\/b>: lưu tâm."}], "grammar": {"en": {"t": "the + tính từ = nhóm người: the elderly, the poor, the unemployed", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Cụm<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>the elderly<\/b><\/td><td>người cao tuổi<\/td><\/tr>\n<tr><td><b>the rich<\/b> / <b>the poor<\/b><\/td><td>người giàu / người nghèo<\/td><\/tr>\n<tr><td><b>the unemployed<\/b><\/td><td>người thất nghiệp<\/td><\/tr>\n<tr><td><b>the young<\/b> / <b>the homeless<\/b><\/td><td>người trẻ / người vô gia cư<\/td><\/tr><\/table>\n<p>Động từ chia <b>số nhiều<\/b>: <i>The rich <b>are<\/b> getting richer.<\/i> Không thêm -s: <s>the richs<\/s>. Một người: <i>a rich man<\/i>, <i>an elderly person<\/i>.<\/p>"}, "zh": {"t": "Tính từ + 人 / 者: 有錢人, 窮人, 老人, 失業者", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Từ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>有錢<b>人<\/b> / 窮<b>人<\/b><\/td><td>người giàu / người nghèo<\/td><\/tr>\n<tr><td>老<b>人<\/b> / 年輕<b>人<\/b><\/td><td>người già / người trẻ<\/td><\/tr>\n<tr><td>失業<b>者<\/b> / 受益<b>人<\/b><\/td><td>người thất nghiệp / người thụ hưởng (trang trọng)<\/td><\/tr><\/table>"}, "th": {"t": "คน / ผู้ + tính từ: คนรวย, คนจน, ผู้สูงอายุ", "lvl": "A2–B1 · Bước 121", "html": "\n<table class=\"g\"><tr><th>Từ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>คน<\/b>รวย / <b>คน<\/b>จน<\/td><td>người giàu / người nghèo<\/td><\/tr>\n<tr><td><b>ผู้<\/b>สูงอายุ<\/td><td>người cao tuổi (lịch sự)<\/td><\/tr>\n<tr><td><b>คน<\/b>ว่างงาน / <b>ผู้<\/b>รับผลประโยชน์<\/td><td>người thất nghiệp / người thụ hưởng<\/td><\/tr><\/table>\n<p><b>ผู้<\/b> trang trọng hơn <b>คน<\/b>.<\/p>"}, "de": {"t": "Nominalisierte Adjektive: die Reichen, ein Arbeitsloser", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Cụm<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>die Reichen<\/b> / <b>die Armen<\/b><\/td><td>người giàu / người nghèo<\/td><\/tr>\n<tr><td><b>die Arbeitslosen<\/b><\/td><td>người thất nghiệp<\/td><\/tr>\n<tr><td><b>ein Arbeitsloser<\/b> / <b>eine Arbeitslose<\/b><\/td><td>một người thất nghiệp (nam/nữ)<\/td><\/tr>\n<tr><td><b>der Begünstigte<\/b><\/td><td>người thụ hưởng<\/td><\/tr><\/table>\n<p>Viết hoa và vẫn chia đuôi như tính từ.<\/p>"}}, "exercises": {"en": [["The rich are getting richer.", "Người giàu ngày càng giàu."], ["The elderly need more support.", "Người cao tuổi cần hỗ trợ nhiều hơn."], ["The unemployed receive benefits.", "Người thất nghiệp được nhận trợ cấp."], ["Please pay in cash.", "Xin trả tiền mặt."], ["I'm flat broke.", "Tôi cháy túi rồi."], ["I'm a bit short of cash.", "Tôi hơi thiếu tiền."], ["Be careful or you'll get into debt.", "Cẩn thận kẻo mắc nợ."], ["The company is in the red.", "Công ty đang lỗ."], ["Students get in free of charge.", "Sinh viên vào miễn phí."], ["Tax evasion is a crime.", "Trốn thuế là phạm tội."], ["She left him everything in her will.", "Bà để lại hết cho anh trong di chúc."], ["He didn't heed the warning.", "Anh ta không lưu tâm lời cảnh báo."]], "zh": [["有錢人越來越有錢。|Yǒuqiánrén yuè lái yuè yǒuqián.", "Người giàu ngày càng giàu."], ["老人需要更多幫助。|Lǎorén xūyào gèng duō bāngzhù.", "Người già cần thêm giúp đỡ."], ["失業者可以領救濟金。|Shīyèzhě kěyǐ lǐng jiùjìjīn.", "Người thất nghiệp được nhận trợ cấp."], ["請付現金。|Qǐng fù xiànjīn.", "Xin trả tiền mặt."], ["我現在手頭很緊。|Wǒ xiànzài shǒutóu hěn jǐn.", "Giờ tôi kẹt tiền."], ["他欠了很多債。|Tā qiàn le hěn duō zhài.", "Anh ấy nợ rất nhiều."], ["學生可以免費入場。|Xuéshēng kěyǐ miǎnfèi rùchǎng.", "Sinh viên vào miễn phí."], ["逃稅是犯罪。|Táoshuì shì fànzuì.", "Trốn thuế là phạm tội."], ["她在遺囑裡留給他很多錢。|Tā zài yízhǔ lǐ liú gěi tā hěn duō qián.", "Bà để lại cho anh nhiều tiền trong di chúc."], ["請出示身分證明。|Qǐng chūshì shēnfèn zhèngmíng.", "Xin xuất trình giấy tờ tùy thân."], ["她每週給孩子零用錢。|Tā měi zhōu gěi háizi língyòngqián.", "Bà cho con tiền tiêu vặt hằng tuần."], ["公司連年赤字。|Gōngsī liánnián chìzì.", "Công ty lỗ liên tục nhiều năm."]], "th": [["คนรวยยิ่งรวยขึ้น|khon ruay yîng ruay khʉ̂n", "Người giàu càng giàu."], ["ผู้สูงอายุต้องการความช่วยเหลือ|phûu sǔung aa-yú tɔ̂ng-gaan khwaam chûay-lʉ̌a", "Người cao tuổi cần giúp đỡ."], ["คนว่างงานได้เงินช่วยเหลือ|khon wâang-ngaan dâi ngən chûay-lʉ̌a", "Người thất nghiệp được trợ cấp."], ["จ่ายเป็นเงินสด|jàai pen ngən sòt", "Trả bằng tiền mặt."], ["ตอนนี้ฉันถังแตก|tɔɔn-níi chǎn thǎng tɛ̀ɛk", "Giờ tôi cháy túi."], ["ระวังจะเป็นหนี้|rá-wang jà pen nîi", "Coi chừng mắc nợ."], ["บริษัทขาดทุน|bɔɔ-rí-sàt khàat thun", "Công ty lỗ."], ["นักศึกษาเข้าฟรี|nák-sʉ̀k-sǎa khâo frii", "Sinh viên vào miễn phí."], ["การหนีภาษีผิดกฎหมาย|gaan nǐi phaa-sǐi phìt gòt-mǎai", "Trốn thuế là phạm pháp."], ["ป้าทิ้งเงินไว้ในพินัยกรรม|pâa thíng ngən wái nai phí-nai-gam", "Dì để tiền lại trong di chúc."], ["แม่ให้ค่าขนมลูก|mɛ̂ɛ hâi khâa khà-nǒm lûuk", "Mẹ cho con tiền tiêu vặt."], ["ธนาคารขอหลักฐานแสดงตัวตน|thá-naa-khaan khɔ̌ɔ làk-thǎan sà-dɛɛng tua-ton", "Ngân hàng xin giấy tờ tùy thân."]], "de": [["Die Reichen werden immer reicher.", "Người giàu ngày càng giàu."], ["Die Arbeitslosen bekommen Hilfe.", "Người thất nghiệp được giúp đỡ."], ["Er ist ein Arbeitsloser.", "Anh ấy là một người thất nghiệp."], ["Bitte zahlen Sie bar.", "Xin trả tiền mặt."], ["Ich bin total pleite.", "Tôi hết sạch tiền."], ["Ich bin knapp bei Kasse.", "Tôi đang kẹt tiền."], ["Die Firma ist in den roten Zahlen.", "Công ty đang lỗ."], ["Der Eintritt ist kostenlos.", "Vào cửa miễn phí."], ["Steuerhinterziehung ist strafbar.", "Trốn thuế là phạm pháp."], ["Sie gibt den Kindern Taschengeld.", "Bà cho con tiền tiêu vặt."], ["Für die Kamera musst du Zoll zahlen.", "Máy ảnh phải đóng thuế hải quan."], ["Die Bank verlangte einen Ausweis.", "Ngân hàng yêu cầu giấy tờ tùy thân."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
