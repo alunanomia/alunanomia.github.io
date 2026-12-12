@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 89 – Âm nhạc (1/2): Nhạc cổ điển và biểu diễn</title>
+<meta name="claude:search" content="Bài học từ vựng Âm nhạc (1/2): Nhạc cổ điển và biểu diễn với khoảng 23 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 89, "title": "Âm nhạc (1/2): Nhạc cổ điển và biểu diễn", "en_title": "Music · 1/2", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 75 (Music). Ví dụ, giải thích và bài tập được viết mới.", "review": [87, 88]}, "sections": [{"title": "Nhạc cụ và kỹ năng", "words": [{"en": "strings", "ipa": "/strɪŋz/", "pos": "n", "vi": "dây đàn; bộ dây (dàn nhạc)", "zh": {"w": "琴弦 (弦)", "r": "qínxián", "s": "他的小提琴斷了一根<b>弦<\/b>。", "sr": "Tā de xiǎotíqín duàn le yì gēn xián.", "t": "Đàn vĩ cầm của anh ấy đứt một dây."}, "th": {"w": "สาย (สายไวโอลิน)", "r": "sǎai", "s": "<b>สายไวโอลิน<\/b>ขาด", "sr": "sǎai wai-oo-lin khàat", "t": "Dây vĩ cầm bị đứt."}, "de": {"w": "die Saite, -n", "r": "", "s": "Eine <b>Saite<\/b> seiner Geige ist gerissen.", "sr": "", "t": "Một dây đàn vĩ cầm của anh ấy bị đứt."}, "enx": {"w": "strings", "r": "/strɪŋz/", "s": "Just as the violinist began to play, one of the <b>strings<\/b> on his violin broke.", "sr": "", "t": "Nghệ sĩ vĩ cầm vừa chơi thì một dây đàn bị đứt."}}, {"en": "bow", "ipa": "/bəʊ/", "pos": "n", "vi": "vĩ (kéo đàn)", "zh": {"w": "琴弓", "r": "qíngōng", "s": "他的<b>琴弓<\/b>被偷了。", "sr": "Tā de qíngōng bèi tōu le.", "t": "Cây vĩ của anh ấy bị trộm."}, "th": {"w": "คันชัก", "r": "khan-chák", "s": "<b>คันชัก<\/b>ไวโอลินหายไป", "sr": "khan-chák wai-oo-lin hǎai pai", "t": "Cây vĩ đàn vĩ cầm biến mất."}, "de": {"w": "der Bogen, Bögen", "r": "", "s": "Jemand hat seinen <b>Bogen<\/b> gestohlen.", "sr": "", "t": "Ai đó đã lấy mất cây vĩ."}, "enx": {"w": "bow", "r": "/bəʊ/", "s": "When he opened his violin case, he found that someone had stolen his <b>bow<\/b>.", "sr": "", "t": "Mở hộp đàn ra anh thấy ai đó đã lấy mất cây vĩ."}}, {"en": "wind instruments", "ipa": "/ˈwɪnd ˌɪnstrəmənts/", "pos": "n", "vi": "nhạc cụ hơi", "zh": {"w": "管樂器", "r": "guǎnyuèqì", "s": "雙簧管是<b>管樂器<\/b>。", "sr": "Shuānghuángguǎn shì guǎnyuèqì.", "t": "Kèn oboe là nhạc cụ hơi."}, "th": {"w": "เครื่องเป่า", "r": "khrʉ̂ang pào", "s": "โอโบเป็น<b>เครื่องเป่า<\/b>", "sr": "oo-boo pen khrʉ̂ang pào", "t": "Kèn oboe là nhạc cụ thổi."}, "de": {"w": "die Blasinstrumente (Pl.)", "r": "", "s": "Oboe und Fagott sind <b>Blasinstrumente<\/b>.", "sr": "", "t": "Oboe và fagốt là nhạc cụ hơi."}, "enx": {"w": "wind instruments", "r": "/ˈwɪnd ˌɪnstrəmənts/", "s": "The oboe and the bassoon are two of the <b>wind instruments<\/b> in the orchestra.", "sr": "", "t": "Kèn oboe và kèn fagốt là hai nhạc cụ hơi trong dàn nhạc."}}, {"en": "out of tune", "ipa": "/ˌaʊt əv ˈtjuːn/", "pos": "phr", "vi": "lạc điệu, sai tông (≠ in tune)", "zh": {"w": "走音", "r": "zǒuyīn", "s": "這架鋼琴<b>走音<\/b>了。", "sr": "Zhè jià gāngqín zǒuyīn le.", "t": "Cây đàn piano này lệch âm rồi."}, "th": {"w": "เสียงเพี้ยน", "r": "sǐang phían", "s": "เปียโน<b>เสียงเพี้ยน<\/b>", "sr": "pia-noo sǐang phían", "t": "Đàn piano bị lệch tông."}, "de": {"w": "verstimmt", "r": "", "s": "Das Klavier ist völlig <b>verstimmt<\/b>.", "sr": "", "t": "Đàn piano bị lệch tông hoàn toàn."}, "enx": {"w": "out of tune", "r": "/ˌaʊt əv ˈtjuːn/", "s": "The piano is badly <b>out of tune<\/b>, I'm afraid.", "sr": "", "t": "Tôi e là đàn piano lệch tông nặng."}}, {"en": "keep time", "ipa": "/ˌkiːp ˈtaɪm/", "pos": "phr", "vi": "giữ đúng nhịp", "zh": {"w": "跟上節拍 (節拍)", "r": "jiépāi", "s": "樂團沒<b>跟上節拍<\/b>。", "sr": "Yuètuán méi gēn shàng jiépāi.", "t": "Dàn nhạc không theo kịp nhịp."}, "th": {"w": "รักษาจังหวะ", "r": "rák-sǎa jang-wà", "s": "วงดนตรีไม่<b>รักษาจังหวะ<\/b>", "sr": "wong don-trii mâi rák-sǎa jang-wà", "t": "Ban nhạc không giữ nhịp."}, "de": {"w": "den Takt halten (Takt)", "r": "", "s": "Das Orchester hielt den <b>Takt<\/b> nicht.", "sr": "", "t": "Dàn nhạc không giữ nhịp."}, "enx": {"w": "keep time", "r": "/ˌkiːp ˈtaɪm/", "s": "The conductor told the orchestra to <b>keep time<\/b>.", "sr": "", "t": "Nhạc trưởng bảo dàn nhạc giữ đúng nhịp."}}, {"en": "play by ear", "ipa": "/ˌpleɪ baɪ ˈɪə/", "pos": "phr", "vi": "chơi theo tai nghe (không cần bản nhạc)", "zh": {"w": "憑耳朵彈 (憑感覺)", "r": "píng ěrduo tán", "s": "她沒學過鋼琴，但能<b>憑耳朵彈<\/b>。", "sr": "Tā méi xué guò gāngqín, dàn néng píng ěrduo tán.", "t": "Chưa học piano nhưng cô ấy chơi được theo tai."}, "th": {"w": "เล่นด้วยหู (แกะเพลงเอง)", "r": "gɛ̀ wâai phleeng eeng", "s": "เธอเล่นเปียโนแบบ<b>แกะเพลงเอง<\/b>", "sr": "thəə lên pia-noo bɛ̀ɛp gɛ̀ phleeng eeng", "t": "Cô ấy tự nghe và chơi piano."}, "de": {"w": "nach Gehör spielen", "r": "", "s": "Sie <b>spielt<\/b> nach Gehör.", "sr": "", "t": "Cô ấy chơi theo tai nghe."}, "enx": {"w": "play by ear", "r": "/ˌpleɪ baɪ ˈɪə/", "s": "She never learnt the piano, but she can <b>play by ear<\/b>.", "sr": "", "t": "Cô ấy chưa từng học piano nhưng chơi được theo tai nghe."}}, {"en": "read music", "ipa": "/ˌriːd ˈmjuːzɪk/", "pos": "phr", "vi": "đọc nhạc (bản nhạc)", "zh": {"w": "看譜", "r": "kàn pǔ", "s": "我會彈琴但不會<b>看譜<\/b>。", "sr": "Wǒ huì tán qín dàn bú huì kàn pǔ.", "t": "Tôi biết chơi đàn nhưng không biết đọc nhạc."}, "th": {"w": "อ่านโน้ต", "r": "àan nóot", "s": "ฉัน<b>อ่านโน้ต<\/b>ไม่เป็น", "sr": "chǎn àan nóot mâi pen", "t": "Tôi không biết đọc nốt."}, "de": {"w": "Noten lesen", "r": "", "s": "Ich kann keine <b>Noten lesen<\/b>.", "sr": "", "t": "Tôi không biết đọc nốt nhạc."}, "enx": {"w": "read music", "r": "/ˌriːd ˈmjuːzɪk/", "s": "Although I play the piano quite well, I still can't <b>read music<\/b>.", "sr": "", "t": "Dù chơi piano khá, tôi vẫn không biết đọc nốt."}}, {"en": "technique", "ipa": "/tekˈniːk/", "pos": "n", "vi": "kỹ thuật", "zh": {"w": "技巧", "r": "jìqiǎo", "s": "他的<b>技巧<\/b>很好。", "sr": "Tā de jìqiǎo hěn hǎo.", "t": "Kỹ thuật của anh ấy rất tốt."}, "th": {"w": "เทคนิค", "r": "thék-ník", "s": "<b>เทคนิค<\/b>เขายอดเยี่ยม", "sr": "thék-ník khǎo yɔ̂ɔt-yîam", "t": "Kỹ thuật anh ấy xuất sắc."}, "de": {"w": "die Technik", "r": "", "s": "Seine <b>Technik<\/b> ist brillant.", "sr": "", "t": "Kỹ thuật của anh ấy tuyệt vời."}, "enx": {"w": "technique", "r": "/tekˈniːk/", "s": "As a pianist his <b>technique<\/b> is brilliant, but I don't care for his interpretation.", "sr": "", "t": "Kỹ thuật piano của anh ấy tuyệt vời nhưng tôi không thích cách diễn giải."}}, {"en": "quintet", "ipa": "/kwɪnˈtet/", "pos": "n", "vi": "nhóm ngũ tấu", "zh": {"w": "五重奏", "r": "wǔ chóngzòu", "s": "他們偶爾組<b>五重奏<\/b>。", "sr": "Tāmen ǒu'ěr zǔ wǔ chóngzòu.", "t": "Họ thỉnh thoảng lập nhóm ngũ tấu."}, "th": {"w": "วงห้าชิ้น", "r": "wong hâa chín", "s": "พวกเขาเล่น<b>วงห้าชิ้น<\/b>", "sr": "phûak khǎo lên wong hâa chín", "t": "Họ chơi nhóm năm người."}, "de": {"w": "das Quintett", "r": "", "s": "Sie spielen manchmal im <b>Quintett<\/b>.", "sr": "", "t": "Họ đôi khi chơi ngũ tấu."}, "enx": {"w": "quintet", "r": "/kwɪnˈtet/", "s": "They sometimes play together in a <b>quintet<\/b>.", "sr": "", "t": "Họ đôi khi chơi cùng nhau trong một nhóm ngũ tấu."}}]}, {"title": "Tài năng", "words": [{"en": "infant prodigy", "ipa": "/ˌɪnfənt ˈprɒdədʒi/", "pos": "n", "vi": "thần đồng", "zh": {"w": "神童", "r": "shéntóng", "s": "莫札特小時候是<b>神童<\/b>。", "sr": "Mòzhátè xiǎoshíhou shì shéntóng.", "t": "Hồi nhỏ Mozart là thần đồng."}, "th": {"w": "อัจฉริยะตัวน้อย", "r": "àt-chà-rí-yá tua nɔ́ɔy", "s": "โมสาร์ทเป็น<b>อัจฉริยะตัวน้อย<\/b>", "sr": "moo-sàat pen àt-chà-rí-yá tua nɔ́ɔy", "t": "Mozart là thần đồng nhí."}, "de": {"w": "das Wunderkind", "r": "", "s": "Mozart war ein <b>Wunderkind<\/b>.", "sr": "", "t": "Mozart là thần đồng."}, "enx": {"w": "infant prodigy", "r": "/ˌɪnfənt ˈprɒdədʒi/", "s": "As a child, Mozart was considered to be an <b>infant prodigy<\/b>.", "sr": "", "t": "Thuở nhỏ Mozart được coi là thần đồng."}}, {"en": "endowed with", "ipa": "/ɪnˈdaʊd wɪð/", "pos": "adj", "vi": "được phú cho (tài năng)", "zh": {"w": "天生具有", "r": "tiānshēng jùyǒu", "s": "他<b>天生具有<\/b>音樂才華。", "sr": "Tā tiānshēng jùyǒu yīnyuè cáihuá.", "t": "Anh ấy bẩm sinh có tài âm nhạc."}, "th": {"w": "มีพรสวรรค์", "r": "mii phɔɔn-sà-wǎn", "s": "เขา<b>มีพรสวรรค์<\/b>ด้านดนตรี", "sr": "khǎo mii phɔɔn-sà-wǎn dâan don-trii", "t": "Anh ấy có năng khiếu âm nhạc trời phú."}, "de": {"w": "begabt (begabt mit)", "r": "", "s": "Er war mit großem Talent <b>begabt<\/b>.", "sr": "", "t": "Anh ấy được phú tài năng lớn."}, "enx": {"w": "endowed with", "r": "/ɪnˈdaʊd wɪð/", "s": "He was <b>endowed with<\/b> an extraordinary musical ability.", "sr": "", "t": "Anh ấy được trời phú năng khiếu âm nhạc phi thường."}}, {"en": "budding", "ipa": "/ˈbʌdɪŋ/", "pos": "adj", "vi": "chớm nở, triển vọng", "zh": {"w": "嶄露頭角的 (未來的)", "r": "wèilái de", "s": "他們覺得兒子是<b>未來的<\/b>鋼琴家。", "sr": "Tāmen juéde érzi shì wèilái de gāngqínjiā.", "t": "Họ nghĩ con là nghệ sĩ piano tương lai."}, "th": {"w": "ดาวรุ่ง", "r": "daao rûng", "s": "พ่อแม่คิดว่าลูกเป็นนักเปียโน<b>ดาวรุ่ง<\/b>", "sr": "phɔ̂ɔ mɛ̂ɛ khít wâa lûuk pen nák pia-noo daao rûng", "t": "Bố mẹ nghĩ con là ngôi sao piano đang lên."}, "de": {"w": "angehend", "r": "", "s": "Sie halten ihn für einen <b>angehenden<\/b> Pianisten.", "sr": "", "t": "Họ nghĩ con là nghệ sĩ piano tương lai."}, "enx": {"w": "budding", "r": "/ˈbʌdɪŋ/", "s": "His parents like to think their eight-year-old is a <b>budding<\/b> concert pianist.", "sr": "", "t": "Bố mẹ thích nghĩ con trai tám tuổi là nghệ sĩ piano tương lai."}}, {"en": "early promise", "ipa": "/ˌɜːli ˈprɒmɪs/", "pos": "n", "vi": "tiềm năng thuở ban đầu", "zh": {"w": "早年的潛力 (潛力)", "r": "qiánlì", "s": "他<b>早年的潛力<\/b>沒有發揮出來。", "sr": "Tā zǎonián de qiánlì méiyǒu fāhuī chūlái.", "t": "Tiềm năng ban đầu của anh không được phát huy."}, "th": {"w": "แววตั้งแต่เด็ก", "r": "wɛɛw tâng-tɛ̀ɛ dèk", "s": "เขามี<b>แววตั้งแต่เด็ก<\/b>แต่ไม่ประสบความสำเร็จ", "sr": "khǎo mii wɛɛw tâng-tɛ̀ɛ dèk tɛ̀ɛ mâi prà-sòp khwaam sǎm-rèt", "t": "Có tiềm năng từ nhỏ nhưng không thành công."}, "de": {"w": "das frühe Talent (frühe)", "r": "", "s": "Sein <b>frühes<\/b> Talent hat sich nie entfaltet.", "sr": "", "t": "Tài năng sớm của anh ấy không phát triển."}, "enx": {"w": "early promise", "r": "/ˌɜːli ˈprɒmɪs/", "s": "He never fulfilled his <b>early promise<\/b> as a musician.", "sr": "", "t": "Anh ấy không bao giờ phát huy được tiềm năng thuở đầu."}}, {"en": "persevere", "ipa": "/ˌpɜːsɪˈvɪə/", "pos": "v", "vi": "kiên trì", "zh": {"w": "堅持下去", "r": "jiānchí xiàqù", "s": "只要<b>堅持下去<\/b>，他就能上台演出。", "sr": "Zhǐyào jiānchí xiàqù, tā jiù néng shàng tái yǎnchū.", "t": "Chỉ cần kiên trì, cậu ấy sẽ lên sân khấu được."}, "th": {"w": "มุ่งมั่น (ไม่ย่อท้อ)", "r": "mâi yɔ̂ɔ thɔ́ɔ", "s": "ถ้า<b>ไม่ย่อท้อ<\/b>จะเก่งได้", "sr": "thâa mâi yɔ̂ɔ thɔ́ɔ jà gèng dâi", "t": "Nếu không nản sẽ giỏi được."}, "de": {"w": "durchhält (durchhalten)", "r": "", "s": "Wenn er <b>durchhält<\/b>, kann er Konzertpianist werden.", "sr": "", "t": "Nếu kiên trì, cậu ấy có thể thành nghệ sĩ."}, "enx": {"w": "persevere", "r": "/ˌpɜːsɪˈvɪə/", "s": "If Harold <b>perseveres<\/b> with his piano, he could reach concert standard.", "sr": "", "t": "Nếu Harold kiên trì với piano, cậu có thể đạt trình độ biểu diễn."}}, {"en": "noted", "ipa": "/ˈnəʊtɪd/", "pos": "adj", "vi": "nổi tiếng, có tiếng", "zh": {"w": "著名", "r": "zhùmíng", "s": "他是<b>著名<\/b>的指揮家。", "sr": "Tā shì zhùmíng de zhǐhuījiā.", "t": "Ông là nhạc trưởng nổi tiếng."}, "th": {"w": "มีชื่อ", "r": "mii chʉ̂ʉ", "s": "เขาเป็นวาทยกรที่<b>มีชื่อ<\/b>", "sr": "khǎo pen waa-thá-yá-gɔɔn thîi mii chʉ̂ʉ", "t": "Ông là nhạc trưởng có tiếng."}, "de": {"w": "namhaft", "r": "", "s": "Toscanini war ein <b>namhafte<\/b>r Dirigent.", "sr": "", "t": "Toscanini là nhạc trưởng có tiếng."}, "enx": {"w": "noted", "r": "/ˈnəʊtɪd/", "s": "Toscanini was a <b>noted<\/b> conductor.", "sr": "", "t": "Toscanini là một nhạc trưởng có tiếng."}}, {"en": "faultless", "ipa": "/ˈfɔːltləs/", "pos": "adj", "vi": "hoàn hảo, không lỗi", "zh": {"w": "完美 (無瑕)", "r": "wánměi", "s": "他的演出很<b>完美<\/b>。", "sr": "Tā de yǎnchū hěn wánměi.", "t": "Màn diễn của anh ấy hoàn hảo."}, "th": {"w": "ไม่มีที่ติ", "r": "mâi mii thîi tì", "s": "การแสดง<b>ไม่มีที่ติ<\/b>", "sr": "gaan sà-dɛɛng mâi mii thîi tì", "t": "Màn diễn không chê vào đâu được."}, "de": {"w": "fehlerlos", "r": "", "s": "Sein Auftritt war <b>fehlerlos<\/b>.", "sr": "", "t": "Màn diễn của anh ấy hoàn hảo."}, "enx": {"w": "faultless", "r": "/ˈfɔːltləs/", "s": "His performance was <b>faultless<\/b>; the audience was delighted.", "sr": "", "t": "Màn trình diễn của anh ấy hoàn hảo; khán giả rất thích."}}, {"en": "stunning", "ipa": "/ˈstʌnɪŋ/", "pos": "adj", "vi": "tuyệt đẹp, choáng ngợp", "zh": {"w": "精彩絕倫", "r": "jīngcǎi juélún", "s": "樂團的演出<b>精彩絕倫<\/b>。", "sr": "Yuètuán de yǎnchū jīngcǎi juélún.", "t": "Dàn nhạc diễn xuất sắc tuyệt vời."}, "th": {"w": "ตระการตา (ยอดเยี่ยม)", "r": "trà-gaan taa", "s": "การแสดง<b>ตระการตา<\/b>", "sr": "gaan sà-dɛɛng trà-gaan taa", "t": "Màn diễn hoành tráng."}, "de": {"w": "atemberaubend", "r": "", "s": "Das Orchester spielte <b>atemberaubend<\/b>.", "sr": "", "t": "Dàn nhạc chơi ngoạn mục."}, "enx": {"w": "stunning", "r": "/ˈstʌnɪŋ/", "s": "The orchestra gave a <b>stunning<\/b> performance.", "sr": "", "t": "Dàn nhạc có màn trình diễn choáng ngợp."}}, {"en": "surpass", "ipa": "/səˈpɑːs/", "pos": "v", "vi": "vượt qua (mong đợi)", "zh": {"w": "超出 (超過)", "r": "chāochū", "s": "觀眾人數<b>超出<\/b>預期。", "sr": "Guānzhòng rénshù chāochū yùqī.", "t": "Số khán giả vượt dự kiến."}, "th": {"w": "เกินความคาดหมาย", "r": "gəən khwaam khâat-mǎai", "s": "ผู้ชม<b>เกินความคาดหมาย<\/b>", "sr": "phûu-chom gəən khwaam khâat-mǎai", "t": "Khán giả vượt dự kiến."}, "de": {"w": "übertreffen", "r": "", "s": "Die Besucherzahl übertraf alle Erwartungen (<b>übertreffen<\/b>).", "sr": "", "t": "Số khán giả vượt mọi kỳ vọng."}, "enx": {"w": "surpass", "r": "/səˈpɑːs/", "s": "The attendance at the music festival <b>surpass<\/b>ed all expectations.", "sr": "", "t": "Lượng khán giả liên hoan nhạc vượt mọi kỳ vọng."}}]}, {"title": "Ca hát và biểu diễn", "words": [{"en": "lead vocalist", "ipa": "/ˌliːd ˈvəʊkəlɪst/", "pos": "n", "vi": "ca sĩ hát chính", "zh": {"w": "主唱", "r": "zhǔchàng", "s": "他是樂團<b>主唱<\/b>。", "sr": "Tā shì yuètuán zhǔchàng.", "t": "Anh ấy là giọng ca chính của ban nhạc."}, "th": {"w": "นักร้องนำ", "r": "nák-rɔ́ɔng nam", "s": "เขาเป็น<b>นักร้องนำ<\/b>", "sr": "khǎo pen nák-rɔ́ɔng nam", "t": "Anh ấy là giọng ca chính."}, "de": {"w": "der Leadsänger", "r": "", "s": "Johnny ist der <b>Leadsänger<\/b>.", "sr": "", "t": "Johnny là ca sĩ hát chính."}, "enx": {"w": "lead vocalist", "r": "/ˌliːd ˈvəʊkəlɪst/", "s": "Johnny is the <b>lead vocalist<\/b>, and the bass guitarist sings backing vocals.", "sr": "", "t": "Johnny hát chính, còn tay bass hát bè."}}, {"en": "backing vocals", "ipa": "/ˌbækɪŋ ˈvəʊklz/", "pos": "n", "vi": "phần hát bè", "zh": {"w": "和聲", "r": "héshēng", "s": "貝斯手負責<b>和聲<\/b>。", "sr": "Bèisīshǒu fùzé héshēng.", "t": "Tay bass phụ trách hát bè."}, "th": {"w": "เสียงประสาน", "r": "sǐang prà-sǎan", "s": "มือเบสร้อง<b>เสียงประสาน<\/b>", "sr": "mʉʉ bèet rɔ́ɔng sǐang prà-sǎan", "t": "Tay bass hát bè."}, "de": {"w": "der Backgroundgesang", "r": "", "s": "Der Bassist singt den <b>Backgroundgesang<\/b>.", "sr": "", "t": "Tay bass hát bè."}, "enx": {"w": "backing vocals", "r": "/ˌbækɪŋ ˈvəʊklz/", "s": "The bass guitarist sings the <b>backing vocals<\/b>.", "sr": "", "t": "Tay guitar bass hát phần bè."}}, {"en": "carols", "ipa": "/ˈkærəlz/", "pos": "n", "vi": "thánh ca Giáng sinh", "zh": {"w": "聖誕頌歌", "r": "Shèngdàn sònggē", "s": "我喜歡唱<b>聖誕頌歌<\/b>。", "sr": "Wǒ xǐhuān chàng Shèngdàn sònggē.", "t": "Tôi thích hát thánh ca Giáng sinh."}, "th": {"w": "เพลงคริสต์มาส", "r": "phleeng khrít-mâat", "s": "ฉันชอบร้อง<b>เพลงคริสต์มาส<\/b>", "sr": "chǎn chɔ̂ɔp rɔ́ɔng phleeng khrít-mâat", "t": "Tôi thích hát nhạc Giáng sinh."}, "de": {"w": "das Weihnachtslied, -er", "r": "", "s": "Ich singe gern <b>Weihnachtsliede<\/b>r.", "sr": "", "t": "Tôi thích hát bài hát Giáng sinh."}, "enx": {"w": "carols", "r": "/ˈkærəlz/", "s": "I love singing Christmas <b>carols<\/b> – my favourite is \"Silent Night\".", "sr": "", "t": "Tôi thích hát thánh ca Giáng sinh – bài yêu thích là “Đêm thánh vô cùng”."}}, {"en": "opera house", "ipa": "/ˈɒprə haʊs/", "pos": "n", "vi": "nhà hát opera", "zh": {"w": "歌劇院", "r": "gējùyuàn", "s": "這座<b>歌劇院<\/b>很漂亮。", "sr": "Zhè zuò gējùyuàn hěn piàoliang.", "t": "Nhà hát opera này rất đẹp."}, "th": {"w": "โรงอุปรากร", "r": "roong ùp-pà-raa-gɔɔn", "s": "<b>โรงอุปรากร<\/b>นี้สวยมาก", "sr": "roong ùp-pà-raa-gɔɔn níi sǔay mâak", "t": "Nhà hát opera này rất đẹp."}, "de": {"w": "das Opernhaus", "r": "", "s": "Das <b>Opernhaus<\/b> ist wunderschön.", "sr": "", "t": "Nhà hát opera rất đẹp."}, "enx": {"w": "opera house", "r": "/ˈɒprə haʊs/", "s": "The <b>opera house<\/b> took two years to build.", "sr": "", "t": "Nhà hát opera xây mất hai năm."}}, {"en": "into", "ipa": "/ˈɪntə/", "pos": "prep", "vi": "(khẩu ngữ) mê, thích", "zh": {"w": "迷 (喜歡)", "r": "mí", "s": "我不太<b>迷<\/b>這種音樂。", "sr": "Wǒ bú tài mí zhè zhǒng yīnyuè.", "t": "Tôi không mê loại nhạc này lắm."}, "th": {"w": "อิน (ชอบ)", "r": "in", "s": "ฉันไม่ค่อย<b>อิน<\/b>กับเพลงแบบนี้", "sr": "chǎn mâi khɔ̂y in gàp phleeng bɛ̀ɛp níi", "t": "Tôi không “nhập” loại nhạc này lắm."}, "de": {"w": "stehe (stehen auf)", "r": "", "s": "Ich <b>stehe<\/b> nicht auf diese Musik.", "sr": "", "t": "Tôi không mê loại nhạc này."}, "enx": {"w": "into", "r": "/ˈɪntə/", "s": "I'm not really <b>into<\/b> this kind of music – I prefer music you can dance to.", "sr": "", "t": "Tôi không mê loại nhạc này lắm – thích nhạc nhảy được hơn."}}]}], "confuse": [{"t": "Strings, bow, wind instruments, quintet", "words": ["strings", "bow", "wind instruments", "quintet"], "x": "<b>strings<\/b>: dây đàn / bộ dây; <b>bow<\/b> /bəʊ/: cây vĩ (khác <i>bow<\/i> /baʊ/: cúi chào); <b>wind instruments<\/b>: nhạc cụ hơi (<i>woodwind, brass<\/i>); <i>percussion<\/i>: bộ gõ. <b>quintet<\/b>: ngũ tấu (duet, trio, quartet, quintet)."}, {"t": "Out of tune, keep time, play by ear, read music", "words": ["out of tune", "keep time", "play by ear", "read music"], "x": "<b>out of tune<\/b> ≠ <i>in tune<\/i>; <b>keep time<\/b>: giữ nhịp; <b>play by ear<\/b>: chơi theo tai (nghĩa bóng: tùy cơ ứng biến); <b>read music<\/b>: đọc nốt nhạc."}, {"t": "Infant prodigy, endowed with, budding, early promise", "words": ["infant prodigy", "endowed with", "budding", "early promise"], "x": "<b>infant / child prodigy<\/b>: thần đồng; <b>endowed with<\/b> talent: được phú tài; <b>a budding pianist<\/b>: nghệ sĩ tương lai; <b>fulfil one's early promise<\/b>: phát huy tiềm năng."}, {"t": "Faultless, stunning, noted, technique", "words": ["faultless", "stunning", "noted", "technique"], "x": "<b>faultless<\/b> = <i>flawless<\/i>: không lỗi; <b>stunning<\/b>: choáng ngợp; <b>noted<\/b> = <i>renowned<\/i>: có tiếng (khác <i>notorious<\/i>: khét tiếng); <b>technique<\/b>: kỹ thuật (khác <i>technology<\/i>)."}, {"t": "Lead vocalist, backing vocals, carols", "words": ["lead vocalist", "backing vocals", "carols", "opera house"], "x": "<b>lead vocalist<\/b> (hát chính) ≠ <b>backing vocals<\/b> (hát bè); <b>carols<\/b>: thánh ca Giáng sinh (khác <i>hymns<\/i>: thánh ca nói chung); <b>opera house<\/b>: nhà hát opera."}, {"t": "Persevere, surpass, be into", "words": ["persevere", "surpass", "into"], "x": "<b>persevere with/in<\/b>: kiên trì; <b>surpass expectations<\/b>: vượt kỳ vọng; <b>be into sth<\/b> (khẩu ngữ): mê thích."}], "grammar": {"en": {"t": "play the + nhạc cụ / play + môn thể thao / on the radio", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Trường hợp<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>Nhạc cụ: <b>play the<\/b> + N<\/td><td>She plays <b>the<\/b> piano / <b>the<\/b> violin.<\/td><\/tr>\n<tr><td>Môn thể thao: <b>không mạo từ<\/b><\/td><td>He plays tennis / football.<\/td><\/tr>\n<tr><td>Thể loại nhạc (nói chung): không mạo từ<\/td><td>I'm into jazz. / I love classical music.<\/td><\/tr>\n<tr><td>Phương tiện<\/td><td><b>on the<\/b> radio, <b>on<\/b> TV, <b>on<\/b> the internet<\/td><\/tr>\n<tr><td>Giọng/điệu<\/td><td><b>in<\/b> the key of C, <b>in<\/b> tune, <b>out of<\/b> tune<\/td><\/tr><\/table>\n<p>AmE đôi khi bỏ <i>the<\/i> trước nhạc cụ (<i>play piano<\/i>), nhất là trong nhạc pop/jazz.<\/p>"}, "zh": {"t": "Động từ chơi nhạc cụ: 彈 / 拉 / 吹 / 打", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Động từ<\/th><th>Nhạc cụ<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>彈<\/b> (tán) – gảy, bấm<\/td><td>鋼琴、吉他<\/td><td>她會<b>彈<\/b>鋼琴。<\/td><\/tr>\n<tr><td><b>拉<\/b> (lā) – kéo<\/td><td>小提琴、二胡<\/td><td>他<b>拉<\/b>小提琴。<\/td><\/tr>\n<tr><td><b>吹<\/b> (chuī) – thổi<\/td><td>長笛、薩克斯風<\/td><td>我<b>吹<\/b>長笛。<\/td><\/tr>\n<tr><td><b>打<\/b> (dǎ) – gõ<\/td><td>鼓<\/td><td>弟弟<b>打<\/b>鼓。<\/td><\/tr><\/table>"}, "th": {"t": "Động từ chơi nhạc cụ: เล่น / ดีด / สี / เป่า / ตี", "lvl": "A2 · Bước 89", "html": "\n<table class=\"g\"><tr><th>Động từ<\/th><th>Nhạc cụ<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>เล่น<\/b> (chung)<\/td><td>เปียโน<\/td><td><b>เล่น<\/b>เปียโน<\/td><\/tr>\n<tr><td><b>ดีด<\/b> (gảy)<\/td><td>กีตาร์<\/td><td><b>ดีด<\/b>กีตาร์<\/td><\/tr>\n<tr><td><b>สี<\/b> (kéo)<\/td><td>ไวโอลิน, ซอ<\/td><td><b>สี<\/b>ไวโอลิน<\/td><\/tr>\n<tr><td><b>เป่า<\/b> (thổi)<\/td><td>ขลุ่ย, แซกโซโฟน<\/td><td><b>เป่า<\/b>ขลุ่ย<\/td><\/tr>\n<tr><td><b>ตี<\/b> (gõ)<\/td><td>กลอง<\/td><td><b>ตี<\/b>กลอง<\/td><\/tr><\/table>"}, "de": {"t": "Instrument spielen (không mạo từ) / im Orchester / nach Noten", "lvl": "A2", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>Sie spielt <b>Klavier<\/b>.<\/td><td>Cô ấy chơi piano.<\/td><\/tr>\n<tr><td>Er spielt <b>Geige<\/b> im Orchester.<\/td><td>Anh ấy chơi vĩ cầm trong dàn nhạc.<\/td><\/tr>\n<tr><td>Ich spiele <b>nach Noten<\/b> / <b>nach Gehör<\/b>.<\/td><td>Tôi chơi theo bản nhạc / theo tai.<\/td><\/tr>\n<tr><td>Das Lied ist <b>in<\/b> C-Dur.<\/td><td>Bài hát ở giọng Đô trưởng.<\/td><\/tr><\/table>\n<p>Tiếng Đức <b>không dùng mạo từ<\/b> với nhạc cụ sau <i>spielen<\/i> (khác tiếng Anh).<\/p>"}}, "exercises": {"en": [["She plays the piano and the violin.", "Cô ấy chơi piano và vĩ cầm."], ["I heard the song on the radio.", "Tôi nghe bài đó trên radio."], ["The piece is in the key of C.", "Bản nhạc ở giọng Đô."], ["One of the strings broke.", "Một dây đàn bị đứt."], ["The piano is out of tune.", "Đàn piano bị lệch tông."], ["She can play by ear.", "Cô ấy chơi được theo tai nghe."], ["I still can't read music.", "Tôi vẫn chưa biết đọc nốt."], ["Mozart was an infant prodigy.", "Mozart là thần đồng."], ["He never fulfilled his early promise.", "Anh ấy không phát huy được tiềm năng."], ["The performance was faultless.", "Màn biểu diễn hoàn hảo."], ["Johnny is the lead vocalist.", "Johnny là ca sĩ hát chính."], ["I'm not really into jazz.", "Tôi không mê jazz lắm."]], "zh": [["她會彈鋼琴。|Tā huì tán gāngqín.", "Cô ấy biết chơi piano."], ["他拉小提琴。|Tā lā xiǎotíqín.", "Anh ấy kéo vĩ cầm."], ["我吹長笛。|Wǒ chuī chángdí.", "Tôi thổi sáo."], ["弟弟打鼓。|Dìdi dǎ gǔ.", "Em trai đánh trống."], ["他的小提琴斷了一根弦。|Tā de xiǎotíqín duàn le yì gēn xián.", "Vĩ cầm của anh ấy đứt một dây."], ["這架鋼琴走音了。|Zhè jià gāngqín zǒuyīn le.", "Đàn piano lệch âm rồi."], ["我不會看譜。|Wǒ bú huì kàn pǔ.", "Tôi không biết đọc nhạc."], ["莫札特小時候是神童。|Mòzhátè xiǎoshíhou shì shéntóng.", "Mozart hồi nhỏ là thần đồng."], ["他的演出很完美。|Tā de yǎnchū hěn wánměi.", "Màn diễn của anh ấy hoàn hảo."], ["他是樂團主唱。|Tā shì yuètuán zhǔchàng.", "Anh ấy là giọng ca chính."], ["我喜歡唱聖誕頌歌。|Wǒ xǐhuān chàng Shèngdàn sònggē.", "Tôi thích hát thánh ca Giáng sinh."], ["我不太迷這種音樂。|Wǒ bú tài mí zhè zhǒng yīnyuè.", "Tôi không mê loại nhạc này lắm."]], "th": [["เล่นเปียโน|lên pia-noo", "Chơi piano."], ["ดีดกีตาร์|dìit gii-tâa", "Gảy guitar."], ["สีไวโอลิน|sǐi wai-oo-lin", "Kéo vĩ cầm."], ["เป่าขลุ่ย|pào khlùi", "Thổi sáo."], ["ตีกลอง|tii glɔɔng", "Đánh trống."], ["สายไวโอลินขาด|sǎai wai-oo-lin khàat", "Dây vĩ cầm bị đứt."], ["เปียโนเสียงเพี้ยน|pia-noo sǐang phían", "Đàn piano lệch tông."], ["ฉันอ่านโน้ตไม่เป็น|chǎn àan nóot mâi pen", "Tôi không biết đọc nốt."], ["โมสาร์ทเป็นอัจฉริยะตัวน้อย|moo-sàat pen àt-chà-rí-yá tua nɔ́ɔy", "Mozart là thần đồng."], ["การแสดงไม่มีที่ติ|gaan sà-dɛɛng mâi mii thîi tì", "Màn diễn hoàn hảo."], ["เขาเป็นนักร้องนำ|khǎo pen nák-rɔ́ɔng nam", "Anh ấy là giọng ca chính."], ["ฉันไม่ค่อยอินกับเพลงแบบนี้|chǎn mâi khɔ̂y in gàp phleeng bɛ̀ɛp níi", "Tôi không “nhập” loại nhạc này."]], "de": [["Sie spielt Klavier.", "Cô ấy chơi piano."], ["Er spielt Geige im Orchester.", "Anh ấy chơi vĩ cầm trong dàn nhạc."], ["Ich spiele nach Gehör.", "Tôi chơi theo tai."], ["Das Lied ist in C-Dur.", "Bài hát ở giọng Đô trưởng."], ["Eine Saite ist gerissen.", "Một dây đàn bị đứt."], ["Das Klavier ist verstimmt.", "Đàn piano bị lệch tông."], ["Ich kann keine Noten lesen.", "Tôi không biết đọc nốt."], ["Mozart war ein Wunderkind.", "Mozart là thần đồng."], ["Sein Auftritt war fehlerlos.", "Màn diễn của anh ấy hoàn hảo."], ["Johnny ist der Leadsänger.", "Johnny là ca sĩ hát chính."], ["Ich singe gern Weihnachtslieder.", "Tôi thích hát bài Giáng sinh."], ["Ich stehe nicht auf diese Musik.", "Tôi không mê loại nhạc này."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
