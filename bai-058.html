@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 58 – Động vật (3/4): Thú cưng</title>
+<meta name="claude:search" content="Bài học từ vựng Động vật (3/4): Thú cưng với khoảng 21 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 58, "title": "Động vật (3/4): Thú cưng", "en_title": "Animals · 3/4 (Pets)", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 5–6 (Animals – Pets). Ví dụ, giải thích và bài tập được viết mới.", "review": [56, 57]}, "sections": [{"title": "Chó mèo trong nhà", "words": [{"en": "purr", "ipa": "/pɜː/", "pos": "v", "vi": "(mèo) kêu rừ rừ (khi hài lòng)", "zh": {"w": "呼嚕 (發出呼嚕聲)", "r": "hūlū", "s": "貓舒服得<b>發出呼嚕聲<\/b>。", "sr": "Māo shūfu de fāchū hūlū shēng.", "t": "Mèo dễ chịu đến kêu rừ rừ."}, "th": {"w": "ครางเบา ๆ (ครืด ๆ)", "r": "khraang bao bao", "s": "แมว<b>ครางเบา ๆ<\/b>", "sr": "mɛɛo khraang bao bao", "t": "Mèo kêu rừ rừ."}, "de": {"w": "schnurren", "r": "", "s": "Die Katze <b>schnurrte<\/b> zufrieden.", "sr": "", "t": "Con mèo kêu rừ rừ khoan khoái."}, "enx": {"w": "purr", "r": "/pɜː/", "s": "He stroked the cat's silky fur and it <b>purr<\/b>ed contentedly.", "sr": "", "t": "Anh ấy vuốt bộ lông mượt của con mèo và nó kêu rừ rừ khoan khoái."}}, {"en": "wag", "ipa": "/wæɡ/", "pos": "v", "vi": "vẫy (đuôi)", "zh": {"w": "搖尾巴", "r": "yáo wěiba", "s": "狗看到孩子就<b>搖尾巴<\/b>。", "sr": "Gǒu kàndào háizi jiù yáo wěiba.", "t": "Chó thấy trẻ con liền vẫy đuôi."}, "th": {"w": "กระดิกหาง", "r": "grà-dìk hǎang", "s": "หมา<b>กระดิกหาง<\/b>", "sr": "mǎa grà-dìk hǎang", "t": "Con chó vẫy đuôi."}, "de": {"w": "wedeln (mit dem Schwanz)", "r": "", "s": "Der Hund wedelte <b>mit dem Schwanz<\/b>.", "sr": "", "t": "Con chó vẫy đuôi."}, "enx": {"w": "wag", "r": "/wæɡ/", "s": "The dog <b>wag<\/b>ged its tail furiously when it saw the children.", "sr": "", "t": "Con chó vẫy đuôi rối rít khi thấy bọn trẻ."}}, {"en": "prick up its ears", "ipa": "/ˌprɪk ʌp ɪts ˈɪəz/", "pos": "phr", "vi": "vểnh tai lên (chú ý)", "zh": {"w": "豎起耳朵", "r": "shù qǐ ěrduo", "s": "狗聽到主人的聲音就<b>豎起耳朵<\/b>。", "sr": "Gǒu tīngdào zhǔrén de shēngyīn jiù shù qǐ ěrduo.", "t": "Nghe tiếng chủ, chó dựng tai lên."}, "th": {"w": "หูตั้ง (ตั้งหูฟัง)", "r": "tâng hǔu", "s": "หมา<b>ตั้งหูฟัง<\/b>เสียงเจ้าของ", "sr": "mǎa tâng hǔu fang sǐang jâo-khɔ̌ɔng", "t": "Chó vểnh tai nghe tiếng chủ."}, "de": {"w": "die Ohren spitzen", "r": "", "s": "Der Hund <b>spitzte<\/b> die Ohren.", "sr": "", "t": "Con chó vểnh tai."}, "enx": {"w": "prick up its ears", "r": "/ˌprɪk ʌp ɪts ˈɪəz/", "s": "A dog will <b>prick up its ears<\/b> at its master's voice.", "sr": "", "t": "Con chó vểnh tai khi nghe tiếng chủ."}}, {"en": "twitch", "ipa": "/twɪtʃ/", "pos": "v", "vi": "giật giật (râu, tai)", "zh": {"w": "抽動", "r": "chōudòng", "s": "貓做夢時鬍鬚<b>抽動<\/b>。", "sr": "Māo zuò mèng shí húxū chōudòng.", "t": "Mèo mơ thì râu giật giật."}, "th": {"w": "กระตุก", "r": "grà-tùk", "s": "หนวดแมว<b>กระตุก<\/b>", "sr": "nùat mɛɛo grà-tùk", "t": "Râu mèo giật giật."}, "de": {"w": "zucken", "r": "", "s": "Die Schnurrhaare <b>zuckten<\/b>.", "sr": "", "t": "Râu mèo giật giật."}, "enx": {"w": "twitch", "r": "/twɪtʃ/", "s": "As the cat lay dreaming, its whiskers <b>twitch<\/b>ed.", "sr": "", "t": "Mèo nằm mơ, râu giật giật."}}, {"en": "whiskers", "ipa": "/ˈwɪskəz/", "pos": "n", "vi": "râu (mèo, chuột)", "zh": {"w": "鬍鬚", "r": "húxū", "s": "貓用<b>鬍鬚<\/b>判斷空間。", "sr": "Māo yòng húxū pànduàn kōngjiān.", "t": "Mèo dùng râu để đoán khoảng trống."}, "th": {"w": "หนวด (หนวดแมว)", "r": "nùat mɛɛo", "s": "แมวใช้<b>หนวด<\/b>กะระยะ", "sr": "mɛɛo chái nùat gà rá-yá", "t": "Mèo dùng râu ước khoảng cách."}, "de": {"w": "die Schnurrhaare (Pl.)", "r": "", "s": "Katzen messen mit den <b>Schnurrhaaren<\/b>.", "sr": "", "t": "Mèo đo bằng râu."}, "enx": {"w": "whiskers", "r": "/ˈwɪskəz/", "s": "A cat uses its <b>whiskers<\/b> to judge narrow spaces.", "sr": "", "t": "Mèo dùng râu để ước lượng chỗ hẹp."}}, {"en": "yelp", "ipa": "/jelp/", "pos": "n/v", "vi": "(chó) kêu ăng ẳng (vì đau)", "zh": {"w": "哀叫", "r": "āijiào", "s": "狗被踩到尾巴，<b>哀叫<\/b>一聲。", "sr": "Gǒu bèi cǎi dào wěiba, āijiào yì shēng.", "t": "Chó bị giẫm đuôi, kêu ẳng lên."}, "th": {"w": "ร้องเอ๋ง", "r": "rɔ́ɔng ěng", "s": "หมา<b>ร้องเอ๋ง<\/b>", "sr": "mǎa rɔ́ɔng ěng", "t": "Chó kêu ẳng."}, "de": {"w": "jaulen", "r": "", "s": "Der Hund <b>jaulte<\/b> auf.", "sr": "", "t": "Con chó kêu ẳng lên."}, "enx": {"w": "yelp", "r": "/jelp/", "s": "The dog let out a <b>yelp<\/b> when someone trod on its tail.", "sr": "", "t": "Con chó kêu ẳng một tiếng khi bị giẫm vào đuôi."}}, {"en": "bury", "ipa": "/ˈberi/", "pos": "v", "vi": "chôn", "zh": {"w": "埋", "r": "mái", "s": "狗喜歡把骨頭<b>埋<\/b>在花園裡。", "sr": "Gǒu xǐhuan bǎ gǔtou mái zài huāyuán lǐ.", "t": "Chó thích chôn xương trong vườn."}, "th": {"w": "ฝัง", "r": "fǎng", "s": "หมาชอบ<b>ฝัง<\/b>กระดูก", "sr": "mǎa chɔ̂ɔp fǎng grà-dùuk", "t": "Chó thích chôn xương."}, "de": {"w": "vergraben", "r": "", "s": "Hunde <b>vergraben<\/b> gern Knochen.", "sr": "", "t": "Chó thích chôn xương."}, "enx": {"w": "bury", "r": "/ˈberi/", "s": "Dogs have a habit of <b>bury<\/b>ing bones in the garden.", "sr": "", "t": "Chó có thói chôn xương ngoài vườn."}}, {"en": "litter tray", "ipa": "/ˈlɪtə treɪ/", "pos": "n", "vi": "khay vệ sinh cho mèo", "zh": {"w": "貓砂盆", "r": "māoshā pén", "s": "貓在家裡要準備<b>貓砂盆<\/b>。", "sr": "Māo zài jiā lǐ yào zhǔnbèi māoshā pén.", "t": "Mèo ở trong nhà phải chuẩn bị khay cát."}, "th": {"w": "กระบะทราย", "r": "grà-bà saai", "s": "ต้องมี<b>กระบะทราย<\/b>ให้แมว", "sr": "tɔ̂ng mii grà-bà saai hâi mɛɛo", "t": "Phải có khay cát cho mèo."}, "de": {"w": "das Katzenklo", "r": "", "s": "Die Katze braucht ein <b>Katzenklo<\/b>.", "sr": "", "t": "Mèo cần có khay vệ sinh."}, "enx": {"w": "litter tray", "r": "/ˈlɪtə treɪ/", "s": "If your cat stays indoors, a <b>litter tray<\/b> must be provided.", "sr": "", "t": "Nếu mèo ở trong nhà thì phải có khay vệ sinh."}}]}, {"title": "Tính cách và trách nhiệm", "words": [{"en": "companion", "ipa": "/kəmˈpænjən/", "pos": "n", "vi": "bạn đồng hành", "zh": {"w": "伴 (同伴)", "r": "tóngbàn", "s": "狗是散步的好<b>同伴<\/b>。", "sr": "Gǒu shì sànbù de hǎo tóngbàn.", "t": "Chó là bạn đồng hành tốt khi đi dạo."}, "th": {"w": "เพื่อนคู่ใจ", "r": "phʉ̂an khûu jai", "s": "หมาเป็น<b>เพื่อนคู่ใจ<\/b>", "sr": "mǎa pen phʉ̂an khûu jai", "t": "Chó là người bạn thân."}, "de": {"w": "der Begleiter, -", "r": "", "s": "Ein Hund ist ein angenehmer <b>Begleiter<\/b>.", "sr": "", "t": "Chó là bạn đồng hành dễ chịu."}, "enx": {"w": "companion", "r": "/kəmˈpænjən/", "s": "A dog can be a very pleasant <b>companion<\/b> on long country walks.", "sr": "", "t": "Chó có thể là bạn đồng hành dễ chịu trong những chuyến đi bộ dài ở quê."}}, {"en": "faithful", "ipa": "/ˈfeɪθfl/", "pos": "adj", "vi": "trung thành", "zh": {"w": "忠實 (忠心)", "r": "zhōngxīn", "s": "我的狗很<b>忠心<\/b>。", "sr": "Wǒ de gǒu hěn zhōngxīn.", "t": "Con chó của tôi rất trung thành."}, "th": {"w": "ซื่อสัตย์", "r": "sʉ̂ʉ-sàt", "s": "หมา<b>ซื่อสัตย์<\/b>มาก", "sr": "mǎa sʉ̂ʉ-sàt mâak", "t": "Chó rất trung thành."}, "de": {"w": "treu", "r": "", "s": "Mein Hund ist sehr <b>treu<\/b>.", "sr": "", "t": "Con chó của tôi rất trung thành."}, "enx": {"w": "faithful", "r": "/ˈfeɪθfl/", "s": "My dog is so <b>faithful<\/b> that it will never leave me.", "sr": "", "t": "Con chó của tôi trung thành đến mức chẳng bao giờ rời tôi."}}, {"en": "obedient", "ipa": "/əˈbiːdiənt/", "pos": "adj", "vi": "vâng lời", "zh": {"w": "聽話", "r": "tīnghuà", "s": "他的狗非常<b>聽話<\/b>。", "sr": "Tā de gǒu fēicháng tīnghuà.", "t": "Con chó của anh ấy rất nghe lời."}, "th": {"w": "เชื่อฟัง", "r": "chʉ̂a fang", "s": "หมาตัวนี้<b>เชื่อฟัง<\/b>", "sr": "mǎa tua níi chʉ̂a fang", "t": "Con chó này rất vâng lời."}, "de": {"w": "gehorsam", "r": "", "s": "Sein Hund ist sehr <b>gehorsam<\/b>.", "sr": "", "t": "Con chó của anh ấy rất vâng lời."}, "enx": {"w": "obedient", "r": "/əˈbiːdiənt/", "s": "His dog did everything he said – it was a most <b>obedient<\/b> animal.", "sr": "", "t": "Con chó làm mọi điều anh ấy bảo – một con vật hết sức vâng lời."}}, {"en": "under control", "ipa": "/ˌʌndə kənˈtrəʊl/", "pos": "phr", "vi": "trong tầm kiểm soát", "zh": {"w": "管不住 (控制住)", "r": "kòngzhì zhù", "s": "<b>管不住<\/b>狗就別帶來公園。", "sr": "Guǎn bú zhù gǒu jiù bié dài lái gōngyuán.", "t": "Không giữ được chó thì đừng mang ra công viên."}, "th": {"w": "ควบคุม (ควบคุมได้)", "r": "khûap-khum dâi", "s": "ถ้า<b>ควบคุม<\/b>หมาไม่ได้อย่าพามา", "sr": "thâa khûap-khum mǎa mâi dâi yàa phaa maa", "t": "Không kiểm soát được chó thì đừng dắt đến."}, "de": {"w": "unter Kontrolle", "r": "", "s": "Halten Sie Ihren Hund <b>unter Kontrolle<\/b>!", "sr": "", "t": "Hãy giữ chó trong tầm kiểm soát!"}, "enx": {"w": "under control", "r": "/ˌʌndə kənˈtrəʊl/", "s": "If you can't keep your dog <b>under control<\/b>, don't bring it to the park.", "sr": "", "t": "Không kiểm soát được chó thì đừng mang nó ra công viên."}}, {"en": "let go of", "ipa": "/ˌlet ˈɡəʊ əv/", "pos": "v", "vi": "buông, thả tay", "zh": {"w": "鬆手 (放開)", "r": "fàngkāi", "s": "他一<b>放開<\/b>狗鍊，狗就跑了。", "sr": "Tā yí fàngkāi gǒuliàn, gǒu jiù pǎo le.", "t": "Anh ấy vừa buông dây, chó chạy mất."}, "th": {"w": "ปล่อยมือ", "r": "plɔ̀y mʉʉ", "s": "<b>ปล่อยมือ<\/b>จากสายจูง", "sr": "plɔ̀y mʉʉ jàak sǎai juung", "t": "Buông tay khỏi dây dắt."}, "de": {"w": "loslassen", "r": "", "s": "Man darf die Leine nicht <b>loslassen<\/b>.", "sr": "", "t": "Anh ấy buông dây dắt."}, "enx": {"w": "let go of", "r": "/ˌlet ˈɡəʊ əv/", "s": "He <b>let go of<\/b> the lead for a moment and the dog ran off.", "sr": "", "t": "Anh ấy buông dây một chút là con chó chạy mất."}}, {"en": "liable", "ipa": "/ˈlaɪəbl/", "pos": "adj", "vi": "chịu trách nhiệm pháp lý (liable for)", "zh": {"w": "負責賠償", "r": "fùzé péicháng", "s": "狗弄壞鄰居東西，你要<b>負責賠償<\/b>。", "sr": "Gǒu nòng huài línjū dōngxi, nǐ yào fùzé péicháng.", "t": "Chó làm hỏng đồ hàng xóm, bạn phải bồi thường."}, "th": {"w": "ต้องรับผิดชอบ", "r": "tɔ̂ng ráp-phìt-chɔ̂ɔp", "s": "เจ้าของ<b>ต้องรับผิดชอบ<\/b>", "sr": "jâo-khɔ̌ɔng tɔ̂ng ráp-phìt-chɔ̂ɔp", "t": "Chủ phải chịu trách nhiệm."}, "de": {"w": "haftbar", "r": "", "s": "Sie können <b>haftbar<\/b> gemacht werden.", "sr": "", "t": "Bạn có thể phải chịu trách nhiệm."}, "enx": {"w": "liable", "r": "/ˈlaɪəbl/", "s": "If your dog damages your neighbour's property, you could be <b>liable<\/b>.", "sr": "", "t": "Nếu chó làm hư tài sản hàng xóm, bạn có thể phải chịu trách nhiệm."}}, {"en": "guard dog", "ipa": "/ˈɡɑːd dɒɡ/", "pos": "n", "vi": "chó canh (on patrol: đang tuần tra)", "zh": {"w": "看門狗 (警犬)", "r": "kānmén gǒu", "s": "工地有<b>看門狗<\/b>巡邏。", "sr": "Gōngdì yǒu kānmén gǒu xúnluó.", "t": "Công trường có chó canh tuần tra."}, "th": {"w": "สุนัขเฝ้ายาม", "r": "sù-nák fâo yaam", "s": "มี<b>สุนัขเฝ้ายาม<\/b>ลาดตระเวน", "sr": "mii sù-nák fâo yaam lâat-trà-ween", "t": "Có chó canh tuần tra."}, "de": {"w": "der Wachhund, -e", "r": "", "s": "Achtung, <b>Wachhunde<\/b>!", "sr": "", "t": "Chú ý, có chó canh!"}, "enx": {"w": "guard dog", "r": "/ˈɡɑːd dɒɡ/", "s": "Take notice of signs that say <b>guard dogs<\/b> are on patrol.", "sr": "", "t": "Chú ý biển báo có chó canh tuần tra."}}]}, {"title": "Thiên nhiên", "words": [{"en": "colony", "ipa": "/ˈkɒləni/", "pos": "n", "vi": "quần thể, tập đoàn (kiến, ong, chim)", "zh": {"w": "群落 (群居)", "r": "qúnjū", "s": "很多昆蟲是<b>群居<\/b>的。", "sr": "Hěn duō kūnchóng shì qúnjū de.", "t": "Nhiều côn trùng sống thành bầy."}, "th": {"w": "อาณาจักร (กลุ่ม)", "r": "aa-naa-jàk", "s": "มดอยู่เป็น<b>อาณาจักร<\/b>", "sr": "mót yùu pen aa-naa-jàk", "t": "Kiến sống thành vương quốc."}, "de": {"w": "die Kolonie, -n", "r": "", "s": "Ameisen leben in <b>Kolonien<\/b>.", "sr": "", "t": "Kiến sống thành quần thể."}, "enx": {"w": "colony", "r": "/ˈkɒləni/", "s": "Several types of insects live in <b>colonies<\/b>.", "sr": "", "t": "Nhiều loài côn trùng sống thành quần thể."}}, {"en": "shoal", "ipa": "/ʃəʊl/", "pos": "n", "vi": "đàn cá", "zh": {"w": "魚群", "r": "yúqún", "s": "淺水裡有<b>魚群<\/b>。", "sr": "Qiǎnshuǐ lǐ yǒu yúqún.", "t": "Chỗ nước nông có đàn cá."}, "th": {"w": "ฝูงปลา", "r": "fǔung plaa", "s": "เห็น<b>ฝูงปลา<\/b>ในน้ำตื้น", "sr": "hěn fǔung plaa nai náam tʉ̂ʉn", "t": "Thấy đàn cá ở nước nông."}, "de": {"w": "der Fischschwarm", "r": "", "s": "Im flachen Wasser sieht man <b>Fischschwärme<\/b>.", "sr": "", "t": "Ở chỗ nước nông thấy đàn cá."}, "enx": {"w": "shoal", "r": "/ʃəʊl/", "s": "In the Caribbean, you can see <b>shoals<\/b> of fish in knee-deep water.", "sr": "", "t": "Ở Caribe có thể thấy những đàn cá ở chỗ nước sâu đến gối."}}, {"en": "lush", "ipa": "/lʌʃ/", "pos": "adj", "vi": "(cây cối) tươi tốt, um tùm", "zh": {"w": "茂密", "r": "màomì", "s": "<b>茂密<\/b>的叢林很難看到蛇。", "sr": "Màomì de cónglín hěn nán kàndào shé.", "t": "Rừng rậm rạp khó thấy rắn."}, "th": {"w": "เขียวชอุ่ม", "r": "khǐaw chá-ùm", "s": "ป่า<b>เขียวชอุ่ม<\/b>", "sr": "pàa khǐaw chá-ùm", "t": "Rừng xanh tốt."}, "de": {"w": "üppig", "r": "", "s": "Der <b>üppige<\/b> Dschungel versteckt die Schlangen.", "sr": "", "t": "Rừng rậm um tùm che giấu rắn."}, "enx": {"w": "lush", "r": "/lʌʃ/", "s": "The <b>lush<\/b> jungle made it difficult to spot snakes.", "sr": "", "t": "Rừng rậm um tùm khiến khó phát hiện rắn."}}, {"en": "twitter", "ipa": "/ˈtwɪtə/", "pos": "v", "vi": "(chim) hót líu lo", "zh": {"w": "吱吱喳喳叫 (啁啾)", "r": "zhōujiū", "s": "我喜歡聽窗外的鳥兒<b>啁啾<\/b>。", "sr": "Wǒ xǐhuan tīng chuāng wài de niǎo'ér zhōujiū.", "t": "Tôi thích nghe chim hót ngoài cửa sổ."}, "th": {"w": "ร้องจิ๊บ ๆ", "r": "rɔ́ɔng jíp jíp", "s": "นก<b>ร้องจิ๊บ ๆ<\/b>", "sr": "nók rɔ́ɔng jíp jíp", "t": "Chim kêu chíp chíp."}, "de": {"w": "zwitschern", "r": "", "s": "Die Vögel <b>zwitschern<\/b> vor dem Fenster.", "sr": "", "t": "Chim hót líu lo ngoài cửa sổ."}, "enx": {"w": "twitter", "r": "/ˈtwɪtə/", "s": "I like to listen to birds <b>twitter<\/b>ing outside my window.", "sr": "", "t": "Tôi thích nghe chim hót líu lo ngoài cửa sổ."}}, {"en": "itchy", "ipa": "/ˈɪtʃi/", "pos": "adj", "vi": "ngứa", "zh": {"w": "癢", "r": "yǎng", "s": "被蚊子咬了好<b>癢<\/b>。", "sr": "Bèi wénzi yǎo le hǎo yǎng.", "t": "Bị muỗi cắn ngứa quá."}, "th": {"w": "คัน", "r": "khan", "s": "ยุงกัดแขน<b>คัน<\/b>มาก", "sr": "yung gàt khɛ̌ɛn khan mâak", "t": "Muỗi cắn tay ngứa lắm."}, "de": {"w": "jucken (juckend)", "r": "", "s": "Der Mückenstich <b>juckt<\/b>.", "sr": "", "t": "Vết muỗi đốt ngứa."}, "enx": {"w": "itchy", "r": "/ˈɪtʃi/", "s": "A mosquito bit me last night and now my arm is really <b>itchy<\/b>.", "sr": "", "t": "Tối qua bị muỗi đốt, giờ tay ngứa lắm."}}, {"en": "make your skin crawl", "ipa": "/ˌmeɪk jə ˈskɪn krɔːl/", "pos": "idiom", "vi": "làm rợn người, nổi da gà", "zh": {"w": "全身發毛", "r": "quánshēn fāmáo", "s": "蟲子讓我<b>全身發毛<\/b>。", "sr": "Chóngzi ràng wǒ quánshēn fāmáo.", "t": "Sâu bọ làm tôi rợn cả người."}, "th": {"w": "ขยะแขยง (ขนลุกขนพอง)", "r": "khà-yà-khà-yɛ̌ɛng", "s": "เห็นแมลงแล้ว<b>ขยะแขยง<\/b>", "sr": "hěn má-lɛɛng lɛ́ɛo khà-yà-khà-yɛ̌ɛng", "t": "Thấy côn trùng là ghê người."}, "de": {"w": "eine Gänsehaut machen", "r": "", "s": "Insekten <b>machen<\/b> mir eine Gänsehaut.", "sr": "", "t": "Côn trùng làm tôi nổi da gà."}, "enx": {"w": "make your skin crawl", "r": "/ˌmeɪk jə ˈskɪn krɔːl/", "s": "Do spiders <b>make your skin crawl<\/b>?", "sr": "", "t": "Nhện có làm bạn rợn người không?"}}]}], "confuse": [{"t": "Purr, wag, yelp", "words": ["purr", "wag", "yelp"], "x": "Ngôn ngữ cơ thể: mèo vui → <b>purr<\/b> (rừ rừ); chó vui → <b>wag<\/b> its tail (vẫy đuôi); chó đau → <b>yelp<\/b> (ẳng); chó sủa <i>bark<\/i>; mèo kêu <i>miaow<\/i>; mèo giận → <i>hiss<\/i> (khè)."}, {"t": "Faithful, loyal, obedient", "words": ["faithful", "obedient", "companion"], "x": "<b>faithful<\/b> ≈ <i>loyal<\/i>: trung thành (chó, bạn bè; <i>faithful<\/i> cũng = chung thủy trong hôn nhân); <b>obedient<\/b>: vâng lời (≠ <i>disobedient<\/i>); <b>companion<\/b>: bạn đồng hành (<i>companionship<\/i>)."}, {"t": "Whiskers, twitch, prick up", "words": ["whiskers", "twitch", "prick up its ears"], "x": "<b>whiskers<\/b>: râu mèo (cũng: râu quai nón người); <b>twitch<\/b>: co giật nhẹ ngoài ý muốn (mắt, râu); <b>prick up one's ears<\/b>: vểnh tai – nghĩa bóng: chú ý lắng nghe."}, {"t": "Under control, let go of, liable", "words": ["under control", "let go of", "liable", "guard dog"], "x": "<b>under control<\/b> ≠ <i>out of control<\/i>; <b>let go of<\/b> sth: buông tay (nghĩa bóng: buông bỏ); <b>liable for<\/b>: chịu trách nhiệm pháp lý – còn nghĩa “dễ có khả năng”: <i>liable to bite<\/i>."}, {"t": "Colony, shoal, herd", "words": ["colony", "shoal"], "x": "<b>colony<\/b>: quần thể sống chung có tổ chức (kiến, ong, hải cẩu) – cũng là thuộc địa; <b>shoal<\/b> / <i>school<\/i>: đàn cá; <i>herd<\/i>: đàn gia súc (bài 56)."}, {"t": "Itchy, make your skin crawl, give sb the creeps", "words": ["itchy", "make your skin crawl", "lush", "twitter"], "x": "<b>itchy<\/b>: ngứa (thật sự trên da); <b>make your skin crawl<\/b>: rợn người (ghê sợ); <i>give sb the creeps<\/i> (bài 57): sởn gai ốc. <b>twitter<\/b>: chim kêu líu lo (tên cũ của mạng xã hội X). <b>lush<\/b>: cây cỏ tươi tốt."}], "grammar": {"en": {"t": "Đại từ phản thân và each other / one another", "lvl": "B1–B2", "html": "\n<table class=\"g\"><tr><th>Mẫu<\/th><th>Ví dụ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>V + <b>-self/-selves<\/b><\/td><td>The cat is washing <b>itself<\/b>.<\/td><td>tự làm cho mình<\/td><\/tr>\n<tr><td>V + <b>each other<\/b><\/td><td>The two cats are washing <b>each other<\/b>.<\/td><td>làm cho nhau<\/td><\/tr>\n<tr><td><b>by oneself<\/b><\/td><td>The puppy can't stay at home <b>by itself<\/b>.<\/td><td>một mình<\/td><\/tr>\n<tr><td>Nhấn mạnh<\/td><td>I trained the dog <b>myself<\/b>.<\/td><td>chính tôi<\/td><\/tr><\/table>\n<p>Động từ <b>không<\/b> dùng phản thân trong tiếng Anh (khác tiếng Đức): <i>wash, dress, shave, relax, feel<\/i> → <i>I relaxed<\/i>, không <s>I relaxed myself<\/s>.<\/p>"}, "zh": {"t": "自己 / 互相 / 彼此", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Từ<\/th><th>Ví dụ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>自己<\/b><\/td><td>貓在舔<b>自己<\/b>的毛。<\/td><td>Mèo đang liếm lông chính nó.<\/td><\/tr>\n<tr><td><b>互相<\/b> + V<\/td><td>兩隻貓<b>互相<\/b>舔毛。<\/td><td>Hai con mèo liếm lông cho nhau.<\/td><\/tr>\n<tr><td><b>彼此<\/b><\/td><td>牠們很照顧<b>彼此<\/b>。<\/td><td>Chúng chăm sóc lẫn nhau.<\/td><\/tr>\n<tr><td><b>自己<\/b> + V<\/td><td>小狗<b>自己<\/b>在家。<\/td><td>Chó con ở nhà một mình.<\/td><\/tr><\/table>\n<p>Văn viết Đài Loan dùng <b>牠<\/b> (tā) cho động vật thay vì 它/他.<\/p>"}, "th": {"t": "ตัวเอง / กันเอง / ซึ่งกันและกัน", "lvl": "A2 · Bước 58", "html": "\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>แมวเลียขน<b>ตัวเอง<\/b><\/td><td>Mèo liếm lông chính nó<\/td><\/tr>\n<tr><td>แมวสองตัวเลียขนให้<b>กัน<\/b><\/td><td>Hai con mèo liếm lông cho nhau<\/td><\/tr>\n<tr><td>ช่วยเหลือ<b>ซึ่งกันและกัน<\/b><\/td><td>Giúp đỡ lẫn nhau (trang trọng)<\/td><\/tr>\n<tr><td>อยู่บ้าน<b>คนเดียว<\/b> / <b>ตัวเดียว<\/b><\/td><td>Ở nhà một mình (người / con vật)<\/td><\/tr><\/table>"}, "de": {"t": "sich gegenseitig / einander", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>Die Katze putzt <b>sich<\/b>.<\/td><td>Con mèo tự liếm lông.<\/td><\/tr>\n<tr><td>Die Katzen putzen <b>sich gegenseitig<\/b>.<\/td><td>Những con mèo liếm lông cho nhau.<\/td><\/tr>\n<tr><td>Die Hunde mögen <b>einander<\/b>.<\/td><td>Những con chó thích nhau (trang trọng).<\/td><\/tr>\n<tr><td>Sie verstehen <b>sich<\/b> gut.<\/td><td>Chúng hợp nhau.<\/td><\/tr><\/table>\n<p>Với giới từ: <i>miteinander, nebeneinander<\/i> (bên cạnh nhau): <i>Die Katzen schlafen <b>nebeneinander<\/b>.<\/i><\/p>"}}, "exercises": {"en": [["The cat is washing itself.", "Con mèo đang tự liếm lông."], ["The two cats are washing each other.", "Hai con mèo đang liếm lông cho nhau."], ["The puppy can't stay at home by itself.", "Chó con không thể ở nhà một mình."], ["I trained the dog myself.", "Chính tôi huấn luyện con chó."], ["The cat purred contentedly.", "Con mèo kêu rừ rừ khoan khoái."], ["The dog wagged its tail when it saw the children.", "Con chó vẫy đuôi khi thấy bọn trẻ."], ["The dog pricked up its ears.", "Con chó vểnh tai lên."], ["Keep your dog under control in the park.", "Giữ chó trong tầm kiểm soát ở công viên."], ["He let go of the lead and the dog ran off.", "Anh ấy buông dây và con chó chạy mất."], ["You could be liable for any damage.", "Bạn có thể phải chịu trách nhiệm cho thiệt hại."], ["My arm is really itchy.", "Tay tôi ngứa lắm."], ["Insects make my skin crawl.", "Côn trùng làm tôi rợn người."]], "zh": [["貓在舔自己的毛。|Māo zài tiǎn zìjǐ de máo.", "Mèo đang liếm lông chính nó."], ["兩隻貓互相舔毛。|Liǎng zhī māo hùxiāng tiǎn máo.", "Hai con mèo liếm lông cho nhau."], ["牠們很照顧彼此。|Tāmen hěn zhàogù bǐcǐ.", "Chúng chăm sóc lẫn nhau."], ["小狗自己在家。|Xiǎo gǒu zìjǐ zài jiā.", "Chó con ở nhà một mình."], ["貓舒服得發出呼嚕聲。|Māo shūfu de fāchū hūlū shēng.", "Mèo dễ chịu đến kêu rừ rừ."], ["狗看到孩子就搖尾巴。|Gǒu kàndào háizi jiù yáo wěiba.", "Chó thấy trẻ con liền vẫy đuôi."], ["狗豎起耳朵。|Gǒu shù qǐ ěrduo.", "Chó dựng tai lên."], ["狗喜歡把骨頭埋起來。|Gǒu xǐhuan bǎ gǔtou mái qǐlái.", "Chó thích chôn xương."], ["我的狗很忠心。|Wǒ de gǒu hěn zhōngxīn.", "Con chó của tôi rất trung thành."], ["他的狗非常聽話。|Tā de gǒu fēicháng tīnghuà.", "Con chó của anh ấy rất nghe lời."], ["被蚊子咬了好癢。|Bèi wénzi yǎo le hǎo yǎng.", "Bị muỗi cắn ngứa quá."], ["我喜歡聽鳥兒啁啾。|Wǒ xǐhuan tīng niǎo'ér zhōujiū.", "Tôi thích nghe chim hót."]], "th": [["แมวเลียขนตัวเอง|mɛɛo lia khǒn tua-eeng", "Mèo liếm lông chính nó."], ["แมวสองตัวเลียขนให้กัน|mɛɛo sɔ̌ɔng tua lia khǒn hâi gan", "Hai con mèo liếm lông cho nhau."], ["ช่วยเหลือซึ่งกันและกัน|chûay-lʉ̌a sʉ̂ng gan lɛ́ gan", "Giúp đỡ lẫn nhau."], ["หมาอยู่บ้านตัวเดียว|mǎa yùu bâan tua diaw", "Con chó ở nhà một mình."], ["แมวครางเบา ๆ|mɛɛo khraang bao bao", "Mèo kêu rừ rừ."], ["หมากระดิกหาง|mǎa grà-dìk hǎang", "Con chó vẫy đuôi."], ["หมาชอบฝังกระดูก|mǎa chɔ̂ɔp fǎng grà-dùuk", "Chó thích chôn xương."], ["หมาซื่อสัตย์มาก|mǎa sʉ̂ʉ-sàt mâak", "Chó rất trung thành."], ["หมาตัวนี้เชื่อฟัง|mǎa tua níi chʉ̂a fang", "Con chó này rất vâng lời."], ["ป่าเขียวชอุ่ม|pàa khǐaw chá-ùm", "Rừng xanh tốt."], ["ยุงกัดแขนคันมาก|yung gàt khɛ̌ɛn khan mâak", "Muỗi cắn tay ngứa lắm."], ["นกร้องจิ๊บ ๆ|nók rɔ́ɔng jíp jíp", "Chim kêu chíp chíp."]], "de": [["Die Katze putzt sich.", "Con mèo tự liếm lông."], ["Die Katzen putzen sich gegenseitig.", "Những con mèo liếm lông cho nhau."], ["Die Katzen schlafen nebeneinander.", "Những con mèo ngủ cạnh nhau."], ["Die Hunde verstehen sich gut.", "Mấy con chó hợp nhau."], ["Die Katze schnurrte zufrieden.", "Con mèo kêu rừ rừ khoan khoái."], ["Der Hund wedelte mit dem Schwanz.", "Con chó vẫy đuôi."], ["Der Hund spitzte die Ohren.", "Con chó vểnh tai."], ["Hunde vergraben gern Knochen.", "Chó thích chôn xương."], ["Mein Hund ist sehr treu.", "Con chó của tôi rất trung thành."], ["Halten Sie Ihren Hund unter Kontrolle!", "Hãy giữ chó trong tầm kiểm soát!"], ["Der Mückenstich juckt.", "Vết muỗi đốt ngứa."], ["Die Vögel zwitschern vor dem Fenster.", "Chim hót ngoài cửa sổ."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
