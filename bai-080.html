@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 80 – Giáo dục (4/12): Sinh viên và việc học</title>
+<meta name="claude:search" content="Bài học từ vựng Giáo dục (4/12): Sinh viên và việc học với khoảng 20 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 80, "title": "Giáo dục (4/12): Sinh viên và việc học", "en_title": "Education · 4/12", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 28 (Pupils & Students). Ví dụ, giải thích và bài tập được viết mới.", "review": [78, 79]}, "sections": [{"title": "Học tập ở đại học", "words": [{"en": "undergraduate", "ipa": "/ˌʌndəˈɡrædʒuət/", "pos": "n", "vi": "sinh viên đại học (chưa tốt nghiệp)", "zh": {"w": "大學生 (本科生)", "r": "běnkēshēng", "s": "我哥是艾塞克斯大學的<b>大學生<\/b>。", "sr": "Wǒ gē shì Àisàikèsī Dàxué de dàxuéshēng.", "t": "Anh tôi là sinh viên ĐH Essex."}, "th": {"w": "นักศึกษาปริญญาตรี", "r": "nák-sʉ̀k-sǎa prin-yaa trii", "s": "พี่ชายเป็น<b>นักศึกษาปริญญาตรี<\/b>", "sr": "phîi-chaai pen nák-sʉ̀k-sǎa prin-yaa trii", "t": "Anh trai là sinh viên đại học."}, "de": {"w": "der Student im Bachelor (Bachelorstudent)", "r": "", "s": "Mein Bruder ist <b>Bachelorstudent<\/b> in Essex.", "sr": "", "t": "Anh tôi là sinh viên cử nhân ở Essex."}, "enx": {"w": "undergraduate", "r": "/ˌʌndəˈɡrædʒuət/", "s": "My elder brother is an <b>undergraduate<\/b> at the University of Essex.", "sr": "", "t": "Anh tôi là sinh viên đại học Essex."}}, {"en": "halls of residence", "ipa": "/ˌhɔːlz əv ˈrezɪdəns/", "pos": "n", "vi": "ký túc xá đại học", "zh": {"w": "宿舍", "r": "sùshè", "s": "大一我住<b>宿舍<\/b>。", "sr": "Dà yī wǒ zhù sùshè.", "t": "Năm nhất tôi ở ký túc xá."}, "th": {"w": "หอพักนักศึกษา", "r": "hɔ̌ɔ-phák nák-sʉ̀k-sǎa", "s": "ปีหนึ่งฉันอยู่<b>หอพักนักศึกษา<\/b>", "sr": "pii nʉ̀ng chǎn yùu hɔ̌ɔ-phák nák-sʉ̀k-sǎa", "t": "Năm nhất tôi ở ký túc xá."}, "de": {"w": "das Studentenwohnheim", "r": "", "s": "Im ersten Jahr wohnte ich im <b>Studentenwohnheim<\/b>.", "sr": "", "t": "Năm nhất tôi ở ký túc xá."}, "enx": {"w": "halls of residence", "r": "/ˌhɔːlz əv ˈrezɪdəns/", "s": "In my first year at university I lived in <b>halls of residence<\/b>.", "sr": "", "t": "Năm nhất tôi ở ký túc xá."}}, {"en": "correspondence course", "ipa": "/ˌkɒrəˈspɒndəns kɔːs/", "pos": "n", "vi": "khóa học hàm thụ", "zh": {"w": "函授課程", "r": "hánshòu kèchéng", "s": "我最近開始上<b>函授課程<\/b>。", "sr": "Wǒ zuìjìn kāishǐ shàng hánshòu kèchéng.", "t": "Gần đây tôi học khóa hàm thụ."}, "th": {"w": "หลักสูตรทางไปรษณีย์", "r": "làk-sùut thaang prai-sà-nii", "s": "เรียนประวัติศาสตร์<b>หลักสูตรทางไปรษณีย์<\/b>", "sr": "rian prà-wàt-tì-sàat làk-sùut thaang prai-sà-nii", "t": "Học sử qua khóa hàm thụ."}, "de": {"w": "der Fernkurs, -e", "r": "", "s": "Ich mache einen <b>Fernkurs<\/b> in Geschichte.", "sr": "", "t": "Tôi học khóa hàm thụ môn sử."}, "enx": {"w": "correspondence course", "r": "/ˌkɒrəˈspɒndəns kɔːs/", "s": "I recently started to study history by <b>correspondence course<\/b>.", "sr": "", "t": "Gần đây tôi bắt đầu học sử qua khóa hàm thụ."}}, {"en": "distance learning", "ipa": "/ˌdɪstəns ˈlɜːnɪŋ/", "pos": "n", "vi": "đào tạo từ xa", "zh": {"w": "遠距教學", "r": "yuǎnjù jiàoxué", "s": "她透過<b>遠距教學<\/b>拿到碩士。", "sr": "Tā tòuguò yuǎnjù jiàoxué ná dào shuòshì.", "t": "Cô ấy lấy thạc sĩ qua học từ xa."}, "th": {"w": "การเรียนทางไกล", "r": "gaan rian thaang glai", "s": "เธอจบโทจาก<b>การเรียนทางไกล<\/b>", "sr": "thəə jòp thoo jàak gaan rian thaang glai", "t": "Cô ấy học thạc sĩ từ xa."}, "de": {"w": "das Fernstudium", "r": "", "s": "Sie hat ihren Master im <b>Fernstudium<\/b> gemacht.", "sr": "", "t": "Cô ấy học thạc sĩ từ xa."}, "enx": {"w": "distance learning", "r": "/ˌdɪstəns ˈlɜːnɪŋ/", "s": "She didn't go to university – she got her MA through <b>distance learning<\/b>.", "sr": "", "t": "Cô ấy không lên giảng đường – lấy thạc sĩ qua đào tạo từ xa."}}, {"en": "formal education", "ipa": "/ˌfɔːml edʒuˈkeɪʃn/", "pos": "n", "vi": "giáo dục chính quy", "zh": {"w": "正規教育", "r": "zhèngguī jiàoyù", "s": "爺爺沒受過<b>正規教育<\/b>。", "sr": "Yéye méi shòu guò zhèngguī jiàoyù.", "t": "Ông nội không được học chính quy."}, "th": {"w": "การศึกษาในระบบ", "r": "gaan sʉ̀k-sǎa nai rá-bòp", "s": "คุณตาไม่ได้รับ<b>การศึกษาในระบบ<\/b>", "sr": "khun-taa mâi dâi ráp gaan sʉ̀k-sǎa nai rá-bòp", "t": "Ông không được học chính quy."}, "de": {"w": "die Schulbildung", "r": "", "s": "Mein Großvater hatte kaum <b>Schulbildung<\/b>.", "sr": "", "t": "Ông tôi hầu như không đi học."}, "enx": {"w": "formal education", "r": "/ˌfɔːml edʒuˈkeɪʃn/", "s": "My grandfather didn't have a <b>formal education<\/b>, but he was an avid reader.", "sr": "", "t": "Ông tôi không học chính quy nhưng rất mê đọc sách."}}, {"en": "school-leaver", "ipa": "/ˈskuːl ˌliːvə/", "pos": "n", "vi": "người vừa học xong phổ thông", "zh": {"w": "應屆畢業生", "r": "yīngjiè bìyèshēng", "s": "新計畫幫<b>應屆畢業生<\/b>找工作。", "sr": "Xīn jìhuà bāng yīngjiè bìyèshēng zhǎo gōngzuò.", "t": "Kế hoạch mới giúp học sinh mới tốt nghiệp tìm việc."}, "th": {"w": "ผู้จบการศึกษาใหม่", "r": "phûu jòp gaan sʉ̀k-sǎa mài", "s": "โครงการช่วย<b>ผู้จบการศึกษาใหม่<\/b>หางาน", "sr": "khroong-gaan chûay phûu jòp gaan sʉ̀k-sǎa mài hǎa ngaan", "t": "Dự án giúp người mới ra trường tìm việc."}, "de": {"w": "der Schulabgänger", "r": "", "s": "Das Programm hilft <b>Schulabgängern<\/b> bei der Jobsuche.", "sr": "", "t": "Chương trình giúp người mới ra trường tìm việc."}, "enx": {"w": "school-leaver", "r": "/ˈskuːl ˌliːvə/", "s": "The new scheme provides more opportunities for <b>school-leavers<\/b> to find work.", "sr": "", "t": "Chương trình mới tạo thêm cơ hội việc làm cho học sinh mới ra trường."}}, {"en": "prospects", "ipa": "/ˈprɒspekts/", "pos": "n", "vi": "triển vọng (nghề nghiệp)", "zh": {"w": "前途 (前景)", "r": "qiántú", "s": "上大學<b>前途<\/b>更好。", "sr": "Shàng dàxué qiántú gèng hǎo.", "t": "Học đại học thì tiền đồ tốt hơn."}, "th": {"w": "อนาคต (โอกาสก้าวหน้า)", "r": "oo-gàat gâaw-nâa", "s": "เรียนมหาลัยมี<b>โอกาสก้าวหน้า<\/b>มากกว่า", "sr": "rian má-hǎa-lai mii oo-gàat gâaw-nâa mâak gwàa", "t": "Học đại học có nhiều cơ hội thăng tiến hơn."}, "de": {"w": "die Aussichten (Pl.)", "r": "", "s": "Mit einem Studium hast du bessere <b>Aussichten<\/b>.", "sr": "", "t": "Có bằng đại học thì triển vọng tốt hơn."}, "enx": {"w": "prospects", "r": "/ˈprɒspekts/", "s": "Your career <b>prospects<\/b> will be much better if you go to university first.", "sr": "", "t": "Học đại học trước thì triển vọng nghề nghiệp tốt hơn nhiều."}}]}, {"title": "Thái độ học tập", "words": [{"en": "lay stress on", "ipa": "/ˌleɪ ˈstres ɒn/", "pos": "phr", "vi": "nhấn mạnh, chú trọng", "zh": {"w": "強調 (注重)", "r": "zhùzhòng", "s": "這門課<b>注重<\/b>理論。", "sr": "Zhè mén kè zhùzhòng lǐlùn.", "t": "Môn này chú trọng lý thuyết."}, "th": {"w": "เน้น", "r": "néen", "s": "หลักสูตรนี้<b>เน้น<\/b>ทฤษฎี", "sr": "làk-sùut níi néen thrít-sà-dii", "t": "Khóa này chú trọng lý thuyết."}, "de": {"w": "Wert legen auf (Wert)", "r": "", "s": "Der Kurs legt großen <b>Wert<\/b> auf Theorie.", "sr": "", "t": "Khóa học chú trọng lý thuyết."}, "enx": {"w": "lay stress on", "r": "/ˌleɪ ˈstres ɒn/", "s": "The course seems to <b>lay stress on<\/b> the theory behind the practice.", "sr": "", "t": "Khóa học có vẻ chú trọng lý thuyết đằng sau thực hành."}}, {"en": "gist", "ipa": "/dʒɪst/", "pos": "n", "vi": "ý chính, đại ý", "zh": {"w": "大意 (要點)", "r": "dàyì", "s": "他先快速看懂<b>大意<\/b>。", "sr": "Tā xiān kuàisù kàn dǒng dàyì.", "t": "Anh ấy đọc nhanh để nắm đại ý."}, "th": {"w": "ใจความสำคัญ", "r": "jai-khwaam sǎm-khan", "s": "อ่านเร็ว ๆ เพื่อจับ<b>ใจความสำคัญ<\/b>", "sr": "àan reo reo phʉ̂a jàp jai-khwaam sǎm-khan", "t": "Đọc nhanh để nắm ý chính."}, "de": {"w": "das Wesentliche (Kern)", "r": "", "s": "Er las schnell, um das <b>Wesentliche<\/b> zu verstehen.", "sr": "", "t": "Anh ấy đọc nhanh để nắm ý chính."}, "enx": {"w": "gist", "r": "/dʒɪst/", "s": "He read it through quickly to get the <b>gist<\/b> of it.", "sr": "", "t": "Anh ấy đọc lướt để nắm ý chính."}}, {"en": "keep up with", "ipa": "/ˌkiːp ˈʌp wɪð/", "pos": "v", "vi": "theo kịp", "zh": {"w": "跟上", "r": "gēn shàng", "s": "她得努力才能<b>跟上<\/b>大家。", "sr": "Tā děi nǔlì cái néng gēn shàng dàjiā.", "t": "Cô ấy phải cố mới theo kịp mọi người."}, "th": {"w": "ตามให้ทัน", "r": "taam hâi than", "s": "ต้องขยันถึงจะ<b>ตามให้ทัน<\/b>เพื่อน", "sr": "tɔ̂ng khà-yǎn thʉ̌ng jà taam hâi than phʉ̂an", "t": "Phải chăm mới theo kịp bạn."}, "de": {"w": "mithalten", "r": "", "s": "Sie muss hart arbeiten, um mitzuhalten (<b>mithalten<\/b>).", "sr": "", "t": "Cô ấy phải cố mới theo kịp."}, "enx": {"w": "keep up with", "r": "/ˌkiːp ˈʌp wɪð/", "s": "Fiona has to work hard to <b>keep up with<\/b> the rest of the class.", "sr": "", "t": "Fiona phải học chăm mới theo kịp cả lớp."}}, {"en": "adequate", "ipa": "/ˈædɪkwət/", "pos": "adj", "vi": "đạt yêu cầu, đủ", "zh": {"w": "及格 (還可以)", "r": "hái kěyǐ", "s": "他的作業不算出色，但<b>還可以<\/b>。", "sr": "Tā de zuòyè bú suàn chūsè, dàn hái kěyǐ.", "t": "Bài cậu ấy không xuất sắc nhưng tạm được."}, "th": {"w": "พอใช้", "r": "phɔɔ chái", "s": "งานของเขา<b>พอใช้<\/b>ได้", "sr": "ngaan khɔ̌ɔng khǎo phɔɔ chái dâi", "t": "Bài của cậu ấy tạm được."}, "de": {"w": "ausreichend", "r": "", "s": "Seine Arbeit ist <b>ausreichend<\/b>.", "sr": "", "t": "Bài của cậu ấy đạt yêu cầu."}, "enx": {"w": "adequate", "r": "/ˈædɪkwət/", "s": "Although his work isn't outstanding, it is <b>adequate<\/b>.", "sr": "", "t": "Bài của cậu ấy không xuất sắc nhưng đạt yêu cầu."}}, {"en": "neglect", "ipa": "/nɪˈɡlekt/", "pos": "v", "vi": "sao nhãng, bỏ bê", "zh": {"w": "荒廢 (忽略)", "r": "huāngfèi", "s": "他<b>荒廢<\/b>了學業。", "sr": "Tā huāngfèi le xuéyè.", "t": "Cậu ấy bỏ bê việc học."}, "th": {"w": "ละเลย", "r": "lá-ləəi", "s": "เขา<b>ละเลย<\/b>การเรียน", "sr": "khǎo lá-ləəi gaan rian", "t": "Cậu ấy sao nhãng việc học."}, "de": {"w": "vernachlässigen", "r": "", "s": "Er hat sein Studium vernachlässigt (<b>vernachlässigen<\/b>).", "sr": "", "t": "Cậu ấy bỏ bê việc học."}, "enx": {"w": "neglect", "r": "/nɪˈɡlekt/", "s": "He has <b>neglect<\/b>ed his studies and I doubt he'll pass.", "sr": "", "t": "Cậu ấy bỏ bê học hành, tôi e là khó đỗ."}}, {"en": "intensely", "ipa": "/ɪnˈtensli/", "pos": "adv", "vi": "dồn sức, mãnh liệt", "zh": {"w": "拼命 (密集地)", "r": "pīnmìng", "s": "最後兩個月他<b>拼命<\/b>讀書。", "sr": "Zuìhòu liǎng ge yuè tā pīnmìng dúshū.", "t": "Hai tháng cuối anh ấy học bán mạng."}, "th": {"w": "อย่างหนัก", "r": "yàang nàk", "s": "สองเดือนสุดท้ายต้องเรียน<b>อย่างหนัก<\/b>", "sr": "sɔ̌ɔng dʉan sùt-tháai tɔ̂ng rian yàang nàk", "t": "Hai tháng cuối phải học rất dữ."}, "de": {"w": "intensiv", "r": "", "s": "Er musste <b>intensiv<\/b> lernen.", "sr": "", "t": "Cậu ấy phải học dồn."}, "enx": {"w": "intensely", "r": "/ɪnˈtensli/", "s": "In the last couple of months he has had to work <b>intensely<\/b> to catch up.", "sr": "", "t": "Hai tháng cuối cậu ấy phải học dồn để đuổi kịp."}}, {"en": "teacher's pet", "ipa": "/ˌtiːtʃəz ˈpet/", "pos": "n", "vi": "học trò cưng", "zh": {"w": "老師的寵兒 (寵兒)", "r": "chǒng'ér", "s": "他是<b>老師的寵兒<\/b>。", "sr": "Tā shì lǎoshī de chǒng'ér.", "t": "Cậu ấy là trò cưng của cô."}, "th": {"w": "ลูกรักครู (เด็กเส้น)", "r": "lûuk rák khruu", "s": "เขาเป็น<b>ลูกรักครู<\/b>", "sr": "khǎo pen lûuk rák khruu", "t": "Cậu ấy là trò cưng."}, "de": {"w": "der Liebling des Lehrers (Liebling)", "r": "", "s": "Jan ist der <b>Liebling<\/b> der Lehrerin.", "sr": "", "t": "Jan là trò cưng của cô."}, "enx": {"w": "teacher's pet", "r": "/ˌtiːtʃəz ˈpet/", "s": "Jan is the <b>teacher's pet<\/b> – she never punishes him.", "sr": "", "t": "Jan là học trò cưng – cô chẳng bao giờ phạt nó."}}, {"en": "retort", "ipa": "/rɪˈtɔːt/", "pos": "n/v", "vi": "lời đáp trả gay gắt", "zh": {"w": "反駁 (回嘴)", "r": "fǎnbó", "s": "老師嚴厲地<b>反駁<\/b>了他。", "sr": "Lǎoshī yánlì de fǎnbó le tā.", "t": "Thầy đáp trả cậu ấy gay gắt."}, "th": {"w": "ตอกกลับ", "r": "tɔ̀ɔk glàp", "s": "ครู<b>ตอกกลับ<\/b>อย่างแรง", "sr": "khruu tɔ̀ɔk glàp yàang rɛɛng", "t": "Thầy đáp trả gay gắt."}, "de": {"w": "die scharfe Erwiderung (Erwiderung)", "r": "", "s": "Der Lehrer gab eine <b>scharfe Erwiderung<\/b>.", "sr": "", "t": "Thầy đáp trả gay gắt."}, "enx": {"w": "retort", "r": "/rɪˈtɔːt/", "s": "The student's rude interruption brought a sharp <b>retort<\/b> from his teacher.", "sr": "", "t": "Học trò ngắt lời hỗn, thầy đáp trả gay gắt."}}]}, {"title": "Nội quy và cố vấn", "words": [{"en": "abide by", "ipa": "/əˈbaɪd baɪ/", "pos": "v", "vi": "tuân thủ", "zh": {"w": "遵守", "r": "zūnshǒu", "s": "學生必須<b>遵守<\/b>校規。", "sr": "Xuésheng bìxū zūnshǒu xiàoguī.", "t": "Học sinh phải tuân thủ nội quy."}, "th": {"w": "ปฏิบัติตาม", "r": "pà-tì-bàt taam", "s": "นักศึกษาต้อง<b>ปฏิบัติตาม<\/b>กฎ", "sr": "nák-sʉ̀k-sǎa tɔ̂ng pà-tì-bàt taam gòt", "t": "Sinh viên phải tuân theo nội quy."}, "de": {"w": "sich halten an", "r": "", "s": "Alle müssen sich an die Regeln halten (<b>sich halten an<\/b>).", "sr": "", "t": "Mọi người phải tuân thủ nội quy."}, "enx": {"w": "abide by", "r": "/əˈbaɪd baɪ/", "s": "All students must <b>abide by<\/b> the rules of the college.", "sr": "", "t": "Mọi sinh viên phải tuân thủ nội quy."}}, {"en": "under the circumstances", "ipa": "/ˌʌndə ðə ˈsɜːkəmstænsɪz/", "pos": "phr", "vi": "trong hoàn cảnh này", "zh": {"w": "在這種情況下", "r": "zài zhè zhǒng qíngkuàng xià", "s": "<b>在這種情況下<\/b>，我下週一收。", "sr": "Zài zhè zhǒng qíngkuàng xià, wǒ xià zhōuyī shōu.", "t": "Trong tình hình này, thứ Hai tôi nhận."}, "th": {"w": "ในสถานการณ์นี้", "r": "nai sà-thǎa-ná-gaan níi", "s": "<b>ในสถานการณ์นี้<\/b>ส่งวันจันทร์ก็ได้", "sr": "nai sà-thǎa-ná-gaan níi sòng wan jan gɔ̂ɔ dâi", "t": "Trong hoàn cảnh này nộp thứ Hai cũng được."}, "de": {"w": "unter diesen Umständen", "r": "", "s": "<b>Unter diesen Umständen<\/b> akzeptiere ich den Aufsatz am Montag.", "sr": "", "t": "Trong hoàn cảnh này tôi nhận bài vào thứ Hai."}, "enx": {"w": "under the circumstances", "r": "/ˌʌndə ðə ˈsɜːkəmstænsɪz/", "s": "The deadline is Friday, but <b>under the circumstances<\/b> I'll accept your essay on Monday.", "sr": "", "t": "Hạn là thứ Sáu, nhưng trong hoàn cảnh này thầy nhận bài vào thứ Hai."}}, {"en": "consult", "ipa": "/kənˈsʌlt/", "pos": "v", "vi": "tham khảo ý kiến, hỏi ý (chuyên gia)", "zh": {"w": "諮詢", "r": "zīxún", "s": "她去<b>諮詢<\/b>輔導老師。", "sr": "Tā qù zīxún fǔdǎo lǎoshī.", "t": "Cô ấy đi hỏi ý kiến thầy cố vấn."}, "th": {"w": "ปรึกษา", "r": "prʉ̀k-sǎa", "s": "เธอไป<b>ปรึกษา<\/b>อาจารย์แนะแนว", "sr": "thəə pai prʉ̀k-sǎa aa-jaan nɛ́-nɛɛw", "t": "Cô ấy đi hỏi ý thầy hướng nghiệp."}, "de": {"w": "um Rat fragen (Rat)", "r": "", "s": "Sie <b>fragte<\/b> ihre Beraterin um Rat.", "sr": "", "t": "Cô ấy hỏi ý kiến cố vấn."}, "enx": {"w": "consult", "r": "/kənˈsʌlt/", "s": "Petra decided to <b>consult<\/b> her school advisor about her future.", "sr": "", "t": "Petra quyết định hỏi ý kiến cố vấn về tương lai."}}, {"en": "cultivate", "ipa": "/ˈkʌltɪveɪt/", "pos": "v", "vi": "vun đắp, rèn giũa", "zh": {"w": "培養", "r": "péiyǎng", "s": "學校<b>培養<\/b>學生的自律。", "sr": "Xuéxiào péiyǎng xuésheng de zìlǜ.", "t": "Trường rèn luyện tính tự giác cho học sinh."}, "th": {"w": "ปลูกฝัง", "r": "plùuk-fǎng", "s": "โรงเรียน<b>ปลูกฝัง<\/b>วินัย", "sr": "roong-rian plùuk-fǎng wí-nai", "t": "Trường vun đắp tính kỷ luật."}, "de": {"w": "fördern", "r": "", "s": "Die Schule <b>förderte<\/b> Disziplin.", "sr": "", "t": "Trường vun đắp tính kỷ luật."}, "enx": {"w": "cultivate", "r": "/ˈkʌltɪveɪt/", "s": "He went to a school which <b>cultivate<\/b>d good manners and self-discipline.", "sr": "", "t": "Anh ấy học ở trường rèn giũa phép lịch sự và tính kỷ luật."}}, {"en": "badge", "ipa": "/bædʒ/", "pos": "n", "vi": "huy hiệu", "zh": {"w": "校徽", "r": "xiàohuī", "s": "男生帽子上有<b>校徽<\/b>。", "sr": "Nánshēng màozi shàng yǒu xiàohuī.", "t": "Mũ học sinh nam có huy hiệu trường."}, "th": {"w": "ตราโรงเรียน", "r": "traa roong-rian", "s": "หมวกมี<b>ตราโรงเรียน<\/b>", "sr": "mùak mii traa roong-rian", "t": "Mũ có huy hiệu trường."}, "de": {"w": "das Abzeichen", "r": "", "s": "Das Schul<b>abzeichen<\/b> ist auf der Mütze (das Abzeichen).", "sr": "", "t": "Huy hiệu trường ở trên mũ."}, "enx": {"w": "badge", "r": "/bædʒ/", "s": "The school <b>badge<\/b> is worn on the boys' caps.", "sr": "", "t": "Huy hiệu trường được đeo trên mũ học sinh nam."}}]}], "confuse": [{"t": "Correspondence course vs distance learning", "words": ["correspondence course", "distance learning", "formal education"], "x": "<b>correspondence course<\/b>: hàm thụ (gửi bài qua bưu điện – kiểu cũ); <b>distance learning<\/b>: đào tạo từ xa nói chung (nay chủ yếu trực tuyến). <b>formal education<\/b>: học chính quy ở trường."}, {"t": "Undergraduate, school-leaver, halls of residence", "words": ["undergraduate", "school-leaver", "halls of residence"], "x": "<b>undergraduate<\/b>: sinh viên chưa tốt nghiệp (≠ <i>postgraduate<\/i>: học sau đại học); <b>school-leaver<\/b>: người vừa học xong phổ thông; <b>halls of residence<\/b> (BrE) = <i>dorms<\/i> (AmE)."}, {"t": "Keep up with, neglect, intensely", "words": ["keep up with", "neglect", "intensely"], "x": "<b>keep up with<\/b>: theo kịp (không tụt); <b>neglect<\/b> one's studies: bỏ bê; <b>work intensely<\/b>: học dồn, cật lực."}, {"t": "Gist, adequate, lay stress on", "words": ["gist", "adequate", "lay stress on"], "x": "<b>get the gist<\/b>: nắm ý chính; <b>adequate<\/b>: đủ, tạm đạt (không phải khen); <b>lay / put stress on<\/b> = <i>emphasise<\/i>."}, {"t": "Abide by vs comply with", "words": ["abide by", "under the circumstances", "consult"], "x": "<b>abide by<\/b> the rules = <i>comply with / obey<\/i>. <b>under the circumstances<\/b>: trong hoàn cảnh này (BrE cũng nói <i>in the circumstances<\/i>). <b>consult<\/b> sb: hỏi ý chuyên gia (không cần <i>with<\/i> ở BrE)."}, {"t": "Teacher's pet, retort, prospects, cultivate, badge", "words": ["teacher's pet", "retort", "prospects", "cultivate", "badge"], "x": "<b>teacher's pet<\/b>: trò cưng; <b>retort<\/b>: đáp trả sắc bén; <b>career prospects<\/b>: triển vọng nghề (khác <i>perspective<\/i>: góc nhìn); <b>cultivate<\/b> good habits: vun đắp; <b>badge<\/b>: huy hiệu."}], "grammar": {"en": {"t": "remember / forget / regret / stop / try + to V hay V-ing?", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Động từ<\/th><th>+ to V<\/th><th>+ V-ing<\/th><\/tr>\n<tr><td><b>remember<\/b><\/td><td>nhớ (phải) làm: <i>Remember to hand in your essay.<\/i><\/td><td>nhớ đã làm: <i>I remember living in halls.<\/i><\/td><\/tr>\n<tr><td><b>forget<\/b><\/td><td>quên (phải) làm<\/td><td>quên đã làm (thường <i>never forget<\/i>)<\/td><\/tr>\n<tr><td><b>regret<\/b><\/td><td>lấy làm tiếc phải báo: <i>We regret to inform you…<\/i><\/td><td>hối hận đã làm: <i>I regret leaving early.<\/i><\/td><\/tr>\n<tr><td><b>stop<\/b><\/td><td>dừng lại để làm<\/td><td>thôi không làm nữa<\/td><\/tr>\n<tr><td><b>try<\/b><\/td><td>cố gắng làm<\/td><td>thử làm xem sao<\/td><\/tr><\/table>"}, "zh": {"t": "一邊…一邊… (vừa… vừa…)", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>他<b>一邊<\/b>打工<b>一邊<\/b>讀書。<\/td><td>Anh ấy vừa làm thêm vừa đi học.<\/td><\/tr>\n<tr><td>她<b>一邊<\/b>聽課<b>一邊<\/b>做筆記。<\/td><td>Cô ấy vừa nghe giảng vừa ghi chép.<\/td><\/tr>\n<tr><td><b>邊<\/b>吃<b>邊<\/b>聊。<\/td><td>Vừa ăn vừa nói chuyện (dạng ngắn).<\/td><\/tr><\/table>\n<p>Hai hành động cùng lúc, cùng chủ ngữ.<\/p>"}, "th": {"t": "…ไปด้วย …ไปด้วย / พลาง (vừa… vừa…)", "lvl": "A2 · Bước 80", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>ทำงาน<b>ไปด้วย<\/b> เรียน<b>ไปด้วย<\/b><\/td><td>Vừa làm vừa học.<\/td><\/tr>\n<tr><td>ฟังบรรยาย<b>ไป<\/b> จดโน้ต<b>ไป<\/b><\/td><td>Vừa nghe giảng vừa ghi chép.<\/td><\/tr>\n<tr><td>เขาเดิน<b>พลาง<\/b>คิด<b>พลาง<\/b><\/td><td>Anh ấy vừa đi vừa nghĩ (văn viết).<\/td><\/tr><\/table>"}, "de": {"t": "vergessen / versuchen / bereuen + zu-Infinitiv", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>Vergiss nicht, den Aufsatz <b>abzugeben<\/b>!<\/td><td>Đừng quên nộp bài luận!<\/td><\/tr>\n<tr><td>Ich <b>versuche<\/b>, mitzuhalten.<\/td><td>Tôi cố theo kịp.<\/td><\/tr>\n<tr><td>Ich <b>bereue<\/b> es, das Studium abgebrochen <b>zu haben<\/b>.<\/td><td>Tôi hối hận đã bỏ học.<\/td><\/tr>\n<tr><td>Ich <b>erinnere mich<\/b> daran, im Wohnheim gewohnt <b>zu haben<\/b>.<\/td><td>Tôi nhớ đã từng ở ký túc xá.<\/td><\/tr><\/table>\n<p>Động từ tách: <i>zu<\/i> chen giữa: <b>abzugeben, mitzuhalten<\/b>. Quá khứ: <b>Partizip II + zu haben/sein<\/b>.<\/p>"}}, "exercises": {"en": [["Remember to hand in your essay.", "Nhớ nộp bài luận nhé."], ["I remember living in halls of residence.", "Tôi nhớ hồi ở ký túc xá."], ["I regret leaving university so early.", "Tôi hối hận đã rời đại học sớm thế."], ["We regret to inform you that the course is full.", "Chúng tôi rất tiếc báo rằng khóa học đã đủ người."], ["Try reading it quickly to get the gist.", "Thử đọc nhanh để nắm ý chính."], ["She works hard to keep up with the class.", "Cô ấy học chăm để theo kịp lớp."], ["He has neglected his studies.", "Cậu ấy bỏ bê việc học."], ["Your work is adequate.", "Bài của em đạt yêu cầu."], ["She got her MA through distance learning.", "Cô ấy lấy thạc sĩ qua học từ xa."], ["Students must abide by the rules.", "Sinh viên phải tuân thủ nội quy."], ["He's the teacher's pet.", "Cậu ấy là trò cưng."], ["Your career prospects will improve.", "Triển vọng nghề nghiệp của bạn sẽ tốt hơn."]], "zh": [["他一邊打工一邊讀書。|Tā yìbiān dǎgōng yìbiān dúshū.", "Anh ấy vừa làm thêm vừa đi học."], ["她一邊聽課一邊做筆記。|Tā yìbiān tīngkè yìbiān zuò bǐjì.", "Cô ấy vừa nghe giảng vừa ghi chép."], ["我們邊吃邊聊。|Wǒmen biān chī biān liáo.", "Chúng ta vừa ăn vừa nói chuyện."], ["大一我住宿舍。|Dà yī wǒ zhù sùshè.", "Năm nhất tôi ở ký túc xá."], ["她透過遠距教學拿到碩士。|Tā tòuguò yuǎnjù jiàoxué ná dào shuòshì.", "Cô ấy lấy thạc sĩ qua học từ xa."], ["爺爺沒受過正規教育。|Yéye méi shòu guò zhèngguī jiàoyù.", "Ông nội không được học chính quy."], ["他先看懂大意。|Tā xiān kàn dǒng dàyì.", "Anh ấy đọc hiểu đại ý trước."], ["她得努力才能跟上大家。|Tā děi nǔlì cái néng gēn shàng dàjiā.", "Cô ấy phải cố mới theo kịp."], ["他荒廢了學業。|Tā huāngfèi le xuéyè.", "Cậu ấy bỏ bê việc học."], ["學生必須遵守校規。|Xuésheng bìxū zūnshǒu xiàoguī.", "Học sinh phải tuân thủ nội quy."], ["他是老師的寵兒。|Tā shì lǎoshī de chǒng'ér.", "Cậu ấy là trò cưng."], ["學校培養學生的自律。|Xuéxiào péiyǎng xuésheng de zìlǜ.", "Trường rèn tính tự giác."]], "th": [["ทำงานไปด้วย เรียนไปด้วย|tham-ngaan pai dûay rian pai dûay", "Vừa làm vừa học."], ["ฟังบรรยายไป จดโน้ตไป|fang ban-yaai pai jòt nóot pai", "Vừa nghe giảng vừa ghi chép."], ["เขาเดินพลางคิดพลาง|khǎo dəən phlaang khít phlaang", "Anh ấy vừa đi vừa nghĩ."], ["ปีหนึ่งฉันอยู่หอพักนักศึกษา|pii nʉ̀ng chǎn yùu hɔ̌ɔ-phák nák-sʉ̀k-sǎa", "Năm nhất tôi ở ký túc xá."], ["เธอเรียนทางไกล|thəə rian thaang glai", "Cô ấy học từ xa."], ["อ่านเพื่อจับใจความสำคัญ|àan phʉ̂a jàp jai-khwaam sǎm-khan", "Đọc để nắm ý chính."], ["หลักสูตรนี้เน้นทฤษฎี|làk-sùut níi néen thrít-sà-dii", "Khóa này chú trọng lý thuyết."], ["งานของเขาพอใช้ได้|ngaan khɔ̌ɔng khǎo phɔɔ chái dâi", "Bài của cậu ấy tạm được."], ["เขาละเลยการเรียน|khǎo lá-ləəi gaan rian", "Cậu ấy sao nhãng việc học."], ["นักศึกษาต้องปฏิบัติตามกฎ|nák-sʉ̀k-sǎa tɔ̂ng pà-tì-bàt taam gòt", "Sinh viên phải tuân theo nội quy."], ["เธอไปปรึกษาอาจารย์แนะแนว|thəə pai prʉ̀k-sǎa aa-jaan nɛ́-nɛɛw", "Cô ấy đi hỏi ý thầy hướng nghiệp."], ["หมวกมีตราโรงเรียน|mùak mii traa roong-rian", "Mũ có huy hiệu trường."]], "de": [["Vergiss nicht, den Aufsatz abzugeben!", "Đừng quên nộp bài luận!"], ["Ich versuche, mitzuhalten.", "Tôi cố theo kịp."], ["Ich bereue es, das Studium abgebrochen zu haben.", "Tôi hối hận đã bỏ học."], ["Im ersten Jahr wohnte ich im Studentenwohnheim.", "Năm nhất tôi ở ký túc xá."], ["Sie hat ihren Master im Fernstudium gemacht.", "Cô ấy học thạc sĩ từ xa."], ["Er las schnell, um das Wesentliche zu verstehen.", "Anh ấy đọc nhanh để nắm ý chính."], ["Seine Arbeit ist ausreichend.", "Bài của cậu ấy đạt yêu cầu."], ["Er hat sein Studium vernachlässigt.", "Cậu ấy bỏ bê việc học."], ["Alle müssen sich an die Regeln halten.", "Mọi người phải tuân thủ nội quy."], ["Unter diesen Umständen akzeptiere ich das.", "Trong hoàn cảnh này tôi chấp nhận."], ["Mit einem Studium hast du bessere Aussichten.", "Có bằng đại học triển vọng tốt hơn."], ["Die Schule förderte Disziplin.", "Trường vun đắp kỷ luật."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
