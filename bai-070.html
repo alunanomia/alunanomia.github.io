@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 70 – Sức khỏe (5/12): Khám bệnh và chăm sóc</title>
+<meta name="claude:search" content="Bài học từ vựng Sức khỏe (5/12): Khám bệnh và chăm sóc với khoảng 18 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 70, "title": "Sức khỏe (5/12): Khám bệnh và chăm sóc", "en_title": "Health & Medicine · 5/12", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 53 (Health). Ví dụ, giải thích và bài tập được viết mới.", "review": [68, 69]}, "sections": [{"title": "Ở phòng khám", "words": [{"en": "surgery", "ipa": "/ˈsɜːdʒəri/", "pos": "n", "vi": "(BrE) phòng khám (của bác sĩ đa khoa); ca phẫu thuật", "zh": {"w": "診所", "r": "zhěnsuǒ", "s": "<b>診所<\/b>裡有三十個病人在等。", "sr": "Zhěnsuǒ lǐ yǒu sānshí ge bìngrén zài děng.", "t": "Phòng khám có ba mươi bệnh nhân đang chờ."}, "th": {"w": "คลินิก", "r": "khli-ník", "s": "มีคนไข้รออยู่ที่<b>คลินิก<\/b>สามสิบคน", "sr": "mii khon-khâi rɔɔ yùu thîi khli-ník sǎam-sìp khon", "t": "Có ba mươi bệnh nhân chờ ở phòng khám."}, "de": {"w": "die Praxis, Praxen", "r": "", "s": "In der <b>Praxis<\/b> warteten dreißig Patienten.", "sr": "", "t": "Ba mươi bệnh nhân chờ ở phòng khám."}, "enx": {"w": "surgery", "r": "/ˈsɜːdʒəri/", "s": "There were thirty patients waiting in the doctor's <b>surgery<\/b>.", "sr": "", "t": "Có ba mươi bệnh nhân chờ ở phòng khám."}}, {"en": "general practitioner", "ipa": "/ˌdʒenrəl prækˈtɪʃənə/", "pos": "n", "vi": "bác sĩ đa khoa (GP)", "zh": {"w": "家庭醫生", "r": "jiātíng yīshēng", "s": "<b>家庭醫生<\/b>很少出診了。", "sr": "Jiātíng yīshēng hěn shǎo chūzhěn le.", "t": "Bác sĩ gia đình giờ ít khám tại nhà."}, "th": {"w": "แพทย์ทั่วไป", "r": "phɛ̂ɛt thûa pai", "s": "<b>แพทย์ทั่วไป<\/b>ไม่ค่อยไปตรวจที่บ้าน", "sr": "phɛ̂ɛt thûa pai mâi khɔ̂y pai trùat thîi bâan", "t": "Bác sĩ đa khoa ít khám tại nhà."}, "de": {"w": "der Hausarzt, -ärzte", "r": "", "s": "Der <b>Hausarzt<\/b> macht kaum noch Hausbesuche.", "sr": "", "t": "Bác sĩ gia đình hầu như không khám tại nhà nữa."}, "enx": {"w": "general practitioner", "r": "/ˌdʒenrəl prækˈtɪʃənə/", "s": "<b>General practitioners<\/b> rarely make home visits any more.", "sr": "", "t": "Bác sĩ đa khoa giờ hiếm khi khám tại nhà."}}, {"en": "browse through", "ipa": "/ˈbraʊz θruː/", "pos": "v", "vi": "lướt qua, giở xem", "zh": {"w": "翻閱 (翻一翻)", "r": "fānyuè", "s": "候診室有雜誌可以<b>翻閱<\/b>。", "sr": "Hòuzhěnshì yǒu zázhì kěyǐ fānyuè.", "t": "Phòng chờ có tạp chí để lật xem."}, "th": {"w": "เปิดดู (เปิดดูผ่าน ๆ)", "r": "pə̀ət duu phàan phàan", "s": "<b>เปิดดู<\/b>นิตยสารผ่าน ๆ", "sr": "pə̀ət duu nít-tà-yá-sǎan phàan phàan", "t": "Giở lướt tạp chí."}, "de": {"w": "durchblättern", "r": "", "s": "Im Wartezimmer kann man Zeitschriften <b>durchblättern<\/b>.", "sr": "", "t": "Ở phòng chờ có thể giở tạp chí."}, "enx": {"w": "browse through", "r": "/ˈbraʊz θruː/", "s": "You'll find plenty of magazines to <b>browse through<\/b> in the waiting room.", "sr": "", "t": "Phòng chờ có nhiều tạp chí để bạn giở xem."}}, {"en": "the matter with", "ipa": "/ðə ˈmætə wɪð/", "pos": "phr", "vi": "(có) chuyện gì với (sức khỏe)", "zh": {"w": "怎麼了", "r": "zěnme le", "s": "我不舒服，不知道自己<b>怎麼了<\/b>。", "sr": "Wǒ bù shūfu, bù zhīdào zìjǐ zěnme le.", "t": "Tôi không khỏe, chẳng biết mình bị sao."}, "th": {"w": "เป็นอะไร", "r": "pen a-rai", "s": "ไม่รู้ว่า<b>เป็นอะไร<\/b>", "sr": "mâi rúu wâa pen a-rai", "t": "Không biết bị làm sao."}, "de": {"w": "fehlen", "r": "", "s": "Ich weiß nicht, was mir fehlt (<b>fehlen<\/b>).", "sr": "", "t": "Tôi không biết mình bị làm sao."}, "enx": {"w": "the matter with", "r": "/ðə ˈmætə wɪð/", "s": "I don't feel well, but I don't know what's <b>the matter with<\/b> me.", "sr": "", "t": "Tôi thấy không khỏe mà chẳng biết mình bị làm sao."}}, {"en": "pulse", "ipa": "/pʌls/", "pos": "n", "vi": "mạch (đập)", "zh": {"w": "脈搏 (把脈)", "r": "bǎmài", "s": "醫生幫他量體溫、<b>把脈<\/b>。", "sr": "Yīshēng bāng tā liáng tǐwēn, bǎmài.", "t": "Bác sĩ đo nhiệt độ và bắt mạch."}, "th": {"w": "ชีพจร", "r": "chîip-phá-jɔɔn", "s": "หมอจับ<b>ชีพจร<\/b>", "sr": "mɔ̌ɔ jàp chîip-phá-jɔɔn", "t": "Bác sĩ bắt mạch."}, "de": {"w": "der Puls", "r": "", "s": "Der Arzt fühlte seinen <b>Puls<\/b>.", "sr": "", "t": "Bác sĩ bắt mạch cho anh ấy."}, "enx": {"w": "pulse", "r": "/pʌls/", "s": "The doctor took his temperature and felt his <b>pulse<\/b>.", "sr": "", "t": "Bác sĩ đo nhiệt độ và bắt mạch cho anh ấy."}}, {"en": "short-sighted", "ipa": "/ˌʃɔːt ˈsaɪtɪd/", "pos": "adj", "vi": "cận thị (≠ long-sighted: viễn thị)", "zh": {"w": "近視", "r": "jìnshì", "s": "<b>近視<\/b>可以戴眼鏡矯正。", "sr": "Jìnshì kěyǐ dài yǎnjìng jiǎozhèng.", "t": "Cận thị có thể đeo kính để chỉnh."}, "th": {"w": "สายตาสั้น", "r": "sǎai-taa sân", "s": "<b>สายตาสั้น<\/b>แก้ได้ด้วยแว่น", "sr": "sǎai-taa sân gɛ̂ɛ dâi dûay wɛ̂n", "t": "Cận thị chỉnh được bằng kính."}, "de": {"w": "kurzsichtig", "r": "", "s": "Ich bin <b>kurzsichtig<\/b> und brauche eine Brille.", "sr": "", "t": "Tôi bị cận, cần đeo kính."}, "enx": {"w": "short-sighted", "r": "/ˌʃɔːt ˈsaɪtɪd/", "s": "Being <b>short-sighted<\/b> can be corrected with suitable glasses.", "sr": "", "t": "Cận thị có thể chỉnh bằng kính phù hợp."}}, {"en": "do you good", "ipa": "/ˌduː juː ˈɡʊd/", "pos": "phr", "vi": "tốt cho bạn", "zh": {"w": "對你有好處", "r": "duì nǐ yǒu hǎochù", "s": "散散步<b>對你有好處<\/b>。", "sr": "Sànsàn bù duì nǐ yǒu hǎochù.", "t": "Đi dạo sẽ tốt cho bạn."}, "th": {"w": "ดีต่อสุขภาพ", "r": "dii tɔ̀ɔ sùk-khà-phâap", "s": "เดินเล่น<b>ดีต่อสุขภาพ<\/b>", "sr": "dəən lên dii tɔ̀ɔ sùk-khà-phâap", "t": "Đi dạo tốt cho sức khỏe."}, "de": {"w": "guttun", "r": "", "s": "Ein Spaziergang wird dir <b>guttun<\/b>.", "sr": "", "t": "Đi dạo sẽ tốt cho bạn."}, "enx": {"w": "do you good", "r": "/ˌduː juː ˈɡʊd/", "s": "A walk in the fresh air will <b>do you good<\/b>.", "sr": "", "t": "Đi dạo trong không khí trong lành sẽ tốt cho bạn."}}]}, {"title": "Sơ cứu và nằm viện", "words": [{"en": "sling", "ipa": "/slɪŋ/", "pos": "n", "vi": "băng đeo tay (treo cánh tay)", "zh": {"w": "吊帶 (三角巾)", "r": "diàodài", "s": "他的手臂得用<b>吊帶<\/b>吊著。", "sr": "Tā de shǒubì děi yòng diàodài diào zhe.", "t": "Tay anh ấy phải treo bằng băng đeo."}, "th": {"w": "ผ้าคล้องแขน", "r": "phâa khlɔ́ɔng khɛ̌ɛn", "s": "ต้องใส่<b>ผ้าคล้องแขน<\/b>หลายอาทิตย์", "sr": "tɔ̂ng sài phâa khlɔ́ɔng khɛ̌ɛn lǎai aa-thít", "t": "Phải đeo băng treo tay mấy tuần."}, "de": {"w": "die Armschlinge", "r": "", "s": "Er musste den Arm in einer <b>Armschlinge<\/b> tragen.", "sr": "", "t": "Anh ấy phải treo tay trong băng đeo."}, "enx": {"w": "sling", "r": "/slɪŋ/", "s": "He had to keep his injured arm in a <b>sling<\/b> for several weeks.", "sr": "", "t": "Anh ấy phải treo tay trong băng đeo mấy tuần."}}, {"en": "apply pressure", "ipa": "/əˌplaɪ ˈpreʃə/", "pos": "phr", "vi": "ấn, ép (lên vết thương)", "zh": {"w": "壓住 (加壓止血)", "r": "yāzhù", "s": "直接<b>壓住<\/b>傷口止血。", "sr": "Zhíjiē yāzhù shāngkǒu zhǐxiě.", "t": "Ấn trực tiếp lên vết thương cầm máu."}, "th": {"w": "กดแผล", "r": "gòt phlɛ̌ɛ", "s": "<b>กดแผล<\/b>เพื่อห้ามเลือด", "sr": "gòt phlɛ̌ɛ phʉ̂a hâam lʉ̂at", "t": "Ấn vết thương để cầm máu."}, "de": {"w": "Druck ausüben", "r": "", "s": "Üben Sie Druck auf die Wunde aus (<b>Druck ausüben<\/b>).", "sr": "", "t": "Hãy ấn lên vết thương."}, "enx": {"w": "apply pressure", "r": "/əˌplaɪ ˈpreʃə/", "s": "To stop severe bleeding, <b>apply pressure<\/b> directly to the wound.", "sr": "", "t": "Ấn trực tiếp lên vết thương để cầm máu."}}, {"en": "bring round", "ipa": "/ˌbrɪŋ ˈraʊnd/", "pos": "v", "vi": "làm (ai) tỉnh lại", "zh": {"w": "弄醒 (使…甦醒)", "r": "nòng xǐng", "s": "冷水可以把他<b>弄醒<\/b>。", "sr": "Lěngshuǐ kěyǐ bǎ tā nòng xǐng.", "t": "Nước lạnh có thể làm anh ấy tỉnh."}, "th": {"w": "ทำให้ฟื้น", "r": "tham-hâi fʉ́ʉn", "s": "น้ำเย็นอาจ<b>ทำให้ฟื้น<\/b>", "sr": "náam yen àat tham-hâi fʉ́ʉn", "t": "Nước lạnh có thể làm tỉnh lại."}, "de": {"w": "wieder zu sich bringen (zu sich)", "r": "", "s": "Kaltes Wasser kann ihn <b>wieder zu sich bringen<\/b>.", "sr": "", "t": "Nước lạnh có thể làm anh ấy tỉnh lại."}, "enx": {"w": "bring round", "r": "/ˌbrɪŋ ˈraʊnd/", "s": "If he faints, cold water may help to <b>bring round<\/b> the patient.", "sr": "", "t": "Nếu anh ấy ngất, vẩy chút nước lạnh có thể làm anh ấy tỉnh."}}, {"en": "out of danger", "ipa": "/ˌaʊt əv ˈdeɪndʒə/", "pos": "phr", "vi": "qua cơn nguy kịch", "zh": {"w": "脫離險境 (脫離危險)", "r": "tuōlí wēixiǎn", "s": "她已經<b>脫離危險<\/b>了。", "sr": "Tā yǐjīng tuōlí wēixiǎn le.", "t": "Cô ấy đã qua cơn nguy hiểm."}, "th": {"w": "พ้นขีดอันตราย", "r": "phón khìit an-tà-raai", "s": "เธอ<b>พ้นขีดอันตราย<\/b>แล้ว", "sr": "thəə phón khìit an-tà-raai lɛ́ɛw", "t": "Cô ấy đã qua cơn nguy kịch."}, "de": {"w": "außer Lebensgefahr", "r": "", "s": "Sie ist <b>außer Lebensgefahr<\/b>.", "sr": "", "t": "Cô ấy đã qua cơn nguy kịch."}, "enx": {"w": "out of danger", "r": "/ˌaʊt əv ˈdeɪndʒə/", "s": "Although her condition is serious, she seems to be <b>out of danger<\/b>.", "sr": "", "t": "Dù tình trạng nghiêm trọng, cô ấy có vẻ đã qua cơn nguy kịch."}}, {"en": "sit up", "ipa": "/ˌsɪt ˈʌp/", "pos": "v", "vi": "ngồi dậy (từ tư thế nằm)", "zh": {"w": "坐起來", "r": "zuò qǐlái", "s": "手術後幾小時他就能<b>坐起來<\/b>了。", "sr": "Shǒushù hòu jǐ xiǎoshí tā jiù néng zuò qǐlái le.", "t": "Vài giờ sau mổ anh ấy đã ngồi dậy được."}, "th": {"w": "ลุกขึ้นนั่ง", "r": "lúk khʉ̂n nâng", "s": "คนไข้<b>ลุกขึ้นนั่ง<\/b>ได้แล้ว", "sr": "khon-khâi lúk khʉ̂n nâng dâi lɛ́ɛw", "t": "Bệnh nhân đã ngồi dậy được."}, "de": {"w": "sich aufsetzen", "r": "", "s": "Der Patient konnte sich schon <b>aufsetzen<\/b>.", "sr": "", "t": "Bệnh nhân đã ngồi dậy được."}, "enx": {"w": "sit up", "r": "/ˌsɪt ˈʌp/", "s": "A few hours after the operation, the patient was able to <b>sit up<\/b> and eat.", "sr": "", "t": "Vài giờ sau ca mổ bệnh nhân đã ngồi dậy ăn được."}}, {"en": "bed rest", "ipa": "/ˈbed rest/", "pos": "n", "vi": "nằm nghỉ tại giường", "zh": {"w": "臥床休息", "r": "wòchuáng xiūxi", "s": "醫生建議她<b>臥床休息<\/b>。", "sr": "Yīshēng jiànyì tā wòchuáng xiūxi.", "t": "Bác sĩ khuyên cô ấy nằm nghỉ."}, "th": {"w": "นอนพัก", "r": "nɔɔn phák", "s": "หมอให้<b>นอนพัก<\/b>มาก ๆ", "sr": "mɔ̌ɔ hâi nɔɔn phák mâak mâak", "t": "Bác sĩ bảo nằm nghỉ nhiều."}, "de": {"w": "die Bettruhe", "r": "", "s": "Der Arzt verordnete <b>Bettruhe<\/b>.", "sr": "", "t": "Bác sĩ chỉ định nằm nghỉ."}, "enx": {"w": "bed rest", "r": "/ˈbed rest/", "s": "After her collapse, the doctor recommended plenty of <b>bed rest<\/b>.", "sr": "", "t": "Sau khi cô ấy ngã quỵ, bác sĩ khuyên nằm nghỉ nhiều."}}, {"en": "intake", "ipa": "/ˈɪnteɪk/", "pos": "n", "vi": "lượng (ăn, uống) nạp vào", "zh": {"w": "攝取量", "r": "shèqǔliàng", "s": "醫生要我增加維生素D的<b>攝取量<\/b>。", "sr": "Yīshēng yào wǒ zēngjiā wéishēngsù D de shèqǔliàng.", "t": "Bác sĩ bảo tôi tăng lượng vitamin D."}, "th": {"w": "ปริมาณที่ได้รับ", "r": "pà-rí-maan thîi dâi ráp", "s": "เพิ่ม<b>ปริมาณที่ได้รับ<\/b>วิตามินดี", "sr": "phə̂əm pà-rí-maan thîi dâi ráp wí-taa-min dii", "t": "Tăng lượng vitamin D nạp vào."}, "de": {"w": "die Zufuhr", "r": "", "s": "Erhöhen Sie die <b>Zufuhr<\/b> von Vitamin D.", "sr": "", "t": "Hãy tăng lượng vitamin D."}, "enx": {"w": "intake", "r": "/ˈɪnteɪk/", "s": "The doctor told me to increase my <b>intake<\/b> of vitamin D.", "sr": "", "t": "Bác sĩ bảo tôi tăng lượng vitamin D."}}]}, {"title": "Người chăm sóc", "words": [{"en": "attentive to", "ipa": "/əˈtentɪv tə/", "pos": "adj", "vi": "chu đáo, quan tâm tới", "zh": {"w": "體貼 (細心照顧)", "r": "tǐtiē", "s": "她對病人很<b>體貼<\/b>。", "sr": "Tā duì bìngrén hěn tǐtiē.", "t": "Cô ấy rất chu đáo với bệnh nhân."}, "th": {"w": "เอาใจใส่", "r": "ao-jai-sài", "s": "พยาบาล<b>เอาใจใส่<\/b>คนไข้", "sr": "phá-yaa-baan ao-jai-sài khon-khâi", "t": "Y tá chu đáo với bệnh nhân."}, "de": {"w": "aufmerksam", "r": "", "s": "Die Schwester war immer sehr <b>aufmerksam<\/b>.", "sr": "", "t": "Cô y tá lúc nào cũng rất chu đáo."}, "enx": {"w": "attentive to", "r": "/əˈtentɪv tə/", "s": "She was a devoted nurse, always <b>attentive to<\/b> the needs of her patients.", "sr": "", "t": "Cô ấy là y tá tận tụy, luôn quan tâm nhu cầu của bệnh nhân."}}, {"en": "blood donor", "ipa": "/ˈblʌd ˌdəʊnə/", "pos": "n", "vi": "người hiến máu", "zh": {"w": "捐血者 (捐血)", "r": "juānxiě", "s": "血庫不足，急需<b>捐血者<\/b>。", "sr": "Xuèkù bùzú, jíxū juānxiězhě.", "t": "Kho máu thiếu, cần gấp người hiến máu."}, "th": {"w": "ผู้บริจาคโลหิต", "r": "phûu bɔɔ-rí-jàak loo-hìt", "s": "ต้องการ<b>ผู้บริจาคโลหิต<\/b>ด่วน", "sr": "tɔ̂ng-gaan phûu bɔɔ-rí-jàak loo-hìt dùan", "t": "Cần gấp người hiến máu."}, "de": {"w": "der Blutspender, -", "r": "", "s": "<b>Blutspender<\/b> werden dringend gesucht.", "sr": "", "t": "Đang cần gấp người hiến máu."}, "enx": {"w": "blood donor", "r": "/ˈblʌd ˌdəʊnə/", "s": "<b>Blood donors<\/b> are needed urgently, as reserves are getting low.", "sr": "", "t": "Đang rất cần người hiến máu vì kho dự trữ cạn dần."}}, {"en": "circumstances", "ipa": "/ˈsɜːkəmstænsɪz/", "pos": "n", "vi": "hoàn cảnh, tình huống", "zh": {"w": "情況", "r": "qíngkuàng", "s": "他死亡的<b>情況<\/b>很可疑。", "sr": "Tā sǐwáng de qíngkuàng hěn kěyí.", "t": "Tình huống cái chết của ông ấy rất đáng ngờ."}, "th": {"w": "สถานการณ์", "r": "sà-thǎa-ná-gaan", "s": "<b>สถานการณ์<\/b>การตายน่าสงสัย", "sr": "sà-thǎa-ná-gaan gaan taai nâa sǒng-sǎi", "t": "Hoàn cảnh cái chết đáng ngờ."}, "de": {"w": "die Umstände (Pl.)", "r": "", "s": "Die <b>Umstände<\/b> seines Todes waren verdächtig.", "sr": "", "t": "Hoàn cảnh cái chết của ông ấy đáng ngờ."}, "enx": {"w": "circumstances", "r": "/ˈsɜːkəmstænsɪz/", "s": "The <b>circumstances<\/b> of his death were highly suspicious.", "sr": "", "t": "Hoàn cảnh cái chết của ông ấy rất đáng ngờ."}}, {"en": "well equipped", "ipa": "/ˌwel ɪˈkwɪpt/", "pos": "adj", "vi": "được trang bị tốt", "zh": {"w": "設備齊全", "r": "shèbèi qíquán", "s": "這家醫院<b>設備齊全<\/b>。", "sr": "Zhè jiā yīyuàn shèbèi qíquán.", "t": "Bệnh viện này trang thiết bị đầy đủ."}, "th": {"w": "มีอุปกรณ์พร้อม", "r": "mii ùp-pà-gɔɔn phrɔ́ɔm", "s": "โรงพยาบาล<b>มีอุปกรณ์พร้อม<\/b>", "sr": "roong-phá-yaa-baan mii ùp-pà-gɔɔn phrɔ́ɔm", "t": "Bệnh viện đầy đủ thiết bị."}, "de": {"w": "gut ausgestattet", "r": "", "s": "Das Krankenhaus ist <b>gut ausgestattet<\/b>.", "sr": "", "t": "Bệnh viện được trang bị tốt."}, "enx": {"w": "well equipped", "r": "/ˌwel ɪˈkwɪpt/", "s": "The hospital staff were <b>well equipped<\/b> to deal with the epidemic.", "sr": "", "t": "Nhân viên bệnh viện được trang bị tốt để đối phó dịch."}}]}], "confuse": [{"t": "Surgery, general practitioner", "words": ["surgery", "general practitioner"], "x": "Tiếng Anh–Anh: <b>surgery<\/b> = phòng khám của bác sĩ đa khoa (Mỹ: <i>doctor's office<\/i>); cũng nghĩa là <i>phẫu thuật<\/i> (<i>undergo surgery<\/i>). <b>general practitioner (GP)<\/b>: bác sĩ đa khoa; <i>surgeon<\/i>: bác sĩ phẫu thuật."}, {"t": "What's the matter with…? / do you good", "words": ["the matter with", "do you good"], "x": "<b>What's the matter with you?<\/b> = <i>What's wrong with you?<\/i> (bị làm sao). <b>do sb good<\/b>: tốt cho ai (không nói <s>make you good<\/s>); ngược lại <i>do sb harm<\/i>."}, {"t": "Bring round vs come round", "words": ["bring round", "out of danger", "sit up"], "x": "<b>bring sb round<\/b>: làm ai tỉnh lại (ngoại động); <i>come round<\/i>: tự tỉnh lại. <b>out of danger<\/b>: qua cơn nguy hiểm. <b>sit up<\/b>: ngồi dậy (khác <i>stay up<\/i>: thức khuya)."}, {"t": "Sling, apply pressure, bed rest", "words": ["sling", "apply pressure", "bed rest"], "x": "<b>arm in a sling<\/b>: tay treo băng đeo; <i>bandage<\/i>: băng quấn; <i>plaster cast<\/i>: bó bột. <b>apply pressure<\/b> to a wound: ấn cầm máu. <b>bed rest<\/b>: nằm nghỉ (không nói <s>bed sleep<\/s>)."}, {"t": "Attentive, well equipped, circumstances", "words": ["attentive to", "well equipped", "circumstances"], "x": "<b>attentive to<\/b> sb's needs: chu đáo (≠ <i>observant<\/i>: tinh ý quan sát). <b>well equipped to<\/b> + V: đủ khả năng/trang bị. <b>circumstances<\/b>: hoàn cảnh – <i>under no circumstances<\/i>: dù thế nào cũng không."}, {"t": "Intake, pulse, short-sighted", "words": ["intake", "pulse", "short-sighted", "blood donor"], "x": "<b>intake<\/b> of vitamins/calories: lượng nạp vào. <b>take / feel sb's pulse<\/b>: bắt mạch. <b>short-sighted<\/b>: cận (nghĩa bóng: thiển cận). <b>blood donor<\/b>: người hiến máu – <i>donate blood<\/i>."}], "grammar": {"en": {"t": "Mạo từ với tên bệnh: a cold / flu / the measles / toothache", "lvl": "B1–B2", "html": "\n<table class=\"g\"><tr><th>Loại<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>a / an<\/b> + bệnh nhẹ, đếm được<\/td><td>a cold, a cough, a headache, a sore throat, a fever<\/td><\/tr>\n<tr><td><b>không mạo từ<\/b> + tên bệnh<\/td><td>flu, cancer, asthma, diabetes, malaria<\/td><\/tr>\n<tr><td><b>(the)<\/b> + một số bệnh<\/td><td>(the) measles, (the) mumps, (the) flu<\/td><\/tr>\n<tr><td>-ache: <b>a<\/b> hoặc <b>không<\/b><\/td><td>I've got (a) toothache / (a) backache — nhưng luôn <b>a headache<\/b><\/td><\/tr><\/table>\n<p>Hỏi han: <i>What's the matter with you?<\/i> → <i>I've got <b>a<\/b> temperature / <b>a<\/b> rash.<\/i><\/p>"}, "zh": {"t": "幫 / 給 / 替 + người + V (làm cho ai)", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>護士<b>幫<\/b>他量體溫。<\/td><td>Y tá đo nhiệt độ cho anh ấy.<\/td><\/tr>\n<tr><td>醫生<b>給<\/b>我開了藥。<\/td><td>Bác sĩ kê thuốc cho tôi.<\/td><\/tr>\n<tr><td>我<b>替<\/b>你去拿藥。<\/td><td>Tôi đi lấy thuốc thay bạn.<\/td><\/tr>\n<tr><td>你能<b>幫<\/b>我預約嗎？<\/td><td>Bạn đặt lịch giúp tôi được không?<\/td><\/tr><\/table>\n<p><b>幫<\/b>: giúp; <b>給<\/b>: cho (người nhận); <b>替<\/b>: thay (làm thay ai).<\/p>"}, "th": {"t": "Nhờ vả lịch sự: ช่วย…หน่อย / …ให้หน่อย / ขอ…", "lvl": "A2 · Bước 70", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>ช่วย<\/b>วัดไข้<b>หน่อย<\/b>ได้ไหมคะ<\/td><td>Đo nhiệt độ giúp tôi được không?<\/td><\/tr>\n<tr><td>นัดหมอ<b>ให้หน่อย<\/b>ครับ<\/td><td>Đặt lịch bác sĩ giúp tôi nhé.<\/td><\/tr>\n<tr><td><b>ขอ<\/b>ยาแก้ปวดหน่อย<\/td><td>Cho tôi xin thuốc giảm đau.<\/td><\/tr>\n<tr><td><b>รบกวน<\/b>ช่วยเรียกพยาบาลหน่อย<\/td><td>Phiền gọi giúp y tá.<\/td><\/tr><\/table>\n<p><b>หน่อย<\/b> cuối câu làm lời nhờ nhẹ nhàng hơn; <b>รบกวน<\/b> = “làm phiền”, rất lịch sự.<\/p>"}, "de": {"t": "Bộ phận cơ thể với Dativ: Mir tut … weh / Ich habe mir … gebrochen", "lvl": "A2", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>Mir<\/b> tut der Kopf weh.<\/td><td>Tôi đau đầu.<\/td><\/tr>\n<tr><td><b>Ihm<\/b> tun die Füße weh.<\/td><td>Anh ấy đau chân.<\/td><\/tr>\n<tr><td>Ich habe <b>mir<\/b> den Arm gebrochen.<\/td><td>Tôi bị gãy tay.<\/td><\/tr>\n<tr><td>Was fehlt <b>Ihnen<\/b>?<\/td><td>Ông/bà bị làm sao?<\/td><\/tr><\/table>\n<p>Tiếng Đức dùng <b>Dativ + mạo từ xác định<\/b> cho bộ phận cơ thể, không dùng sở hữu: <s>Mein Kopf tut mir weh<\/s> (ít tự nhiên).<\/p>"}}, "exercises": {"en": [["I've got a cold and a sore throat.", "Tôi bị cảm và đau họng."], ["She has flu.", "Cô ấy bị cúm."], ["He's got the measles.", "Bé bị sởi."], ["What's the matter with you?", "Bạn bị làm sao thế?"], ["There were thirty patients in the surgery.", "Phòng khám có ba mươi bệnh nhân."], ["The doctor felt his pulse.", "Bác sĩ bắt mạch cho anh ấy."], ["A walk will do you good.", "Đi dạo sẽ tốt cho bạn."], ["He keeps his arm in a sling.", "Anh ấy treo tay trong băng đeo."], ["Cold water may bring him round.", "Nước lạnh có thể làm anh ấy tỉnh."], ["She seems to be out of danger.", "Cô ấy có vẻ đã qua cơn nguy kịch."], ["The doctor recommended bed rest.", "Bác sĩ khuyên nằm nghỉ."], ["Blood donors are needed urgently.", "Đang cần gấp người hiến máu."]], "zh": [["護士幫他量體溫。|Hùshì bāng tā liáng tǐwēn.", "Y tá đo nhiệt độ cho anh ấy."], ["醫生給我開了藥。|Yīshēng gěi wǒ kāi le yào.", "Bác sĩ kê thuốc cho tôi."], ["我替你去拿藥。|Wǒ tì nǐ qù ná yào.", "Tôi đi lấy thuốc thay bạn."], ["你能幫我預約嗎？|Nǐ néng bāng wǒ yùyuē ma?", "Bạn đặt lịch giúp tôi được không?"], ["診所裡有很多病人。|Zhěnsuǒ lǐ yǒu hěn duō bìngrén.", "Phòng khám có nhiều bệnh nhân."], ["我不知道自己怎麼了。|Wǒ bù zhīdào zìjǐ zěnme le.", "Tôi không biết mình bị sao."], ["散散步對你有好處。|Sànsàn bù duì nǐ yǒu hǎochù.", "Đi dạo tốt cho bạn."], ["近視可以戴眼鏡矯正。|Jìnshì kěyǐ dài yǎnjìng jiǎozhèng.", "Cận thị đeo kính để chỉnh."], ["她已經脫離危險了。|Tā yǐjīng tuōlí wēixiǎn le.", "Cô ấy đã qua cơn nguy hiểm."], ["醫生建議她臥床休息。|Yīshēng jiànyì tā wòchuáng xiūxi.", "Bác sĩ khuyên cô ấy nằm nghỉ."], ["她對病人很體貼。|Tā duì bìngrén hěn tǐtiē.", "Cô ấy rất chu đáo với bệnh nhân."], ["這家醫院設備齊全。|Zhè jiā yīyuàn shèbèi qíquán.", "Bệnh viện này đầy đủ thiết bị."]], "th": [["ช่วยวัดไข้หน่อยได้ไหมคะ|chûay wát khâi nɔ̀y dâi mǎi khá", "Đo nhiệt độ giúp tôi được không?"], ["นัดหมอให้หน่อยครับ|nát mɔ̌ɔ hâi nɔ̀y khráp", "Đặt lịch bác sĩ giúp tôi nhé."], ["ขอยาแก้ปวดหน่อย|khɔ̌ɔ yaa gɛ̂ɛ pùat nɔ̀y", "Cho tôi xin thuốc giảm đau."], ["รบกวนช่วยเรียกพยาบาลหน่อย|róp-guan chûay rîak phá-yaa-baan nɔ̀y", "Phiền gọi giúp y tá."], ["ไม่รู้ว่าเป็นอะไร|mâi rúu wâa pen a-rai", "Không biết bị làm sao."], ["หมอจับชีพจร|mɔ̌ɔ jàp chîip-phá-jɔɔn", "Bác sĩ bắt mạch."], ["ฉันสายตาสั้น|chǎn sǎai-taa sân", "Tôi bị cận thị."], ["เดินเล่นดีต่อสุขภาพ|dəən lên dii tɔ̀ɔ sùk-khà-phâap", "Đi dạo tốt cho sức khỏe."], ["กดแผลเพื่อห้ามเลือด|gòt phlɛ̌ɛ phʉ̂a hâam lʉ̂at", "Ấn vết thương để cầm máu."], ["เธอพ้นขีดอันตรายแล้ว|thəə phón khìit an-tà-raai lɛ́ɛw", "Cô ấy đã qua cơn nguy kịch."], ["คนไข้ลุกขึ้นนั่งได้แล้ว|khon-khâi lúk khʉ̂n nâng dâi lɛ́ɛw", "Bệnh nhân ngồi dậy được rồi."], ["ต้องการผู้บริจาคโลหิตด่วน|tɔ̂ng-gaan phûu bɔɔ-rí-jàak loo-hìt dùan", "Cần gấp người hiến máu."]], "de": [["Mir tut der Kopf weh.", "Tôi đau đầu."], ["Ihm tun die Füße weh.", "Anh ấy đau chân."], ["Ich habe mir den Arm gebrochen.", "Tôi bị gãy tay."], ["Was fehlt Ihnen?", "Ông/bà bị làm sao?"], ["In der Praxis warteten viele Patienten.", "Nhiều bệnh nhân chờ ở phòng khám."], ["Der Arzt fühlte seinen Puls.", "Bác sĩ bắt mạch."], ["Ich bin kurzsichtig.", "Tôi bị cận."], ["Ein Spaziergang wird dir guttun.", "Đi dạo sẽ tốt cho bạn."], ["Sie ist außer Lebensgefahr.", "Cô ấy đã qua cơn nguy kịch."], ["Der Arzt verordnete Bettruhe.", "Bác sĩ chỉ định nằm nghỉ."], ["Das Krankenhaus ist gut ausgestattet.", "Bệnh viện được trang bị tốt."], ["Blutspender werden dringend gesucht.", "Đang cần gấp người hiến máu."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
