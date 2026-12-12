@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 76 – Sức khỏe (11/12): Triệu chứng</title>
+<meta name="claude:search" content="Bài học từ vựng Sức khỏe (11/12): Triệu chứng với khoảng 14 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 76, "title": "Sức khỏe (11/12): Triệu chứng", "en_title": "Health & Medicine · 11/12", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 59 (Symptoms). Ví dụ, giải thích và bài tập được viết mới.", "review": [74, 75]}, "sections": [{"title": "Các kiểu đau", "words": [{"en": "splitting headache", "ipa": "/ˌsplɪtɪŋ ˈhedeɪk/", "pos": "n", "vi": "đau đầu như búa bổ", "zh": {"w": "頭痛欲裂", "r": "tóutòng yù liè", "s": "我<b>頭痛欲裂<\/b>，把音樂關小聲。", "sr": "Wǒ tóutòng yù liè, bǎ yīnyuè guān xiǎoshēng.", "t": "Tôi đau đầu như búa bổ, vặn nhỏ nhạc đi."}, "th": {"w": "ปวดหัวจะระเบิด", "r": "pùat hǔa jà rá-bə̀ət", "s": "<b>ปวดหัวจะระเบิด<\/b>แล้ว", "sr": "pùat hǔa jà rá-bə̀ət lɛ́ɛw", "t": "Đau đầu muốn nổ tung."}, "de": {"w": "rasende Kopfschmerzen", "r": "", "s": "Ich habe <b>rasende Kopfschmerzen<\/b>.", "sr": "", "t": "Tôi đau đầu như búa bổ."}, "enx": {"w": "splitting headache", "r": "/ˌsplɪtɪŋ ˈhedeɪk/", "s": "I've got a <b>splitting headache<\/b> – can you turn the music down?", "sr": "", "t": "Tôi đau đầu như búa bổ – vặn nhỏ nhạc được không?"}}, {"en": "throbbing", "ipa": "/ˈθrɒbɪŋ/", "pos": "adj", "vi": "(đau) giật giật, nhức theo nhịp", "zh": {"w": "一抽一抽地痛 (抽痛)", "r": "chōutòng", "s": "我頭<b>一抽一抽地痛<\/b>。", "sr": "Wǒ tóu yì chōu yì chōu de tòng.", "t": "Đầu tôi đau giật từng cơn."}, "th": {"w": "ตุบ ๆ (ปวดตุบ ๆ)", "r": "pùat tùp tùp", "s": "ปวดหัว<b>ตุบ ๆ<\/b>", "sr": "pùat hǔa tùp tùp", "t": "Đau đầu giật giật."}, "de": {"w": "pochend", "r": "", "s": "Ich habe <b>pochende<\/b> Kopfschmerzen.", "sr": "", "t": "Tôi bị đau đầu giật giật."}, "enx": {"w": "throbbing", "r": "/ˈθrɒbɪŋ/", "s": "I've got such a <b>throbbing<\/b> headache that I can't concentrate.", "sr": "", "t": "Đầu tôi nhức giật từng cơn, không tập trung nổi."}}, {"en": "dull ache", "ipa": "/ˌdʌl ˈeɪk/", "pos": "n", "vi": "cơn đau âm ỉ", "zh": {"w": "隱隱作痛 (悶痛)", "r": "yǐnyǐn zuòtòng", "s": "搬家具後我的背<b>隱隱作痛<\/b>。", "sr": "Bān jiājù hòu wǒ de bèi yǐnyǐn zuòtòng.", "t": "Khuân đồ xong lưng tôi đau âm ỉ."}, "th": {"w": "ตื้อ ๆ (ปวดตื้อ ๆ)", "r": "pùat tʉ̂ʉ tʉ̂ʉ", "s": "ปวดหลัง<b>ตื้อ ๆ<\/b>", "sr": "pùat lǎng tʉ̂ʉ tʉ̂ʉ", "t": "Đau lưng âm ỉ."}, "de": {"w": "dumpfer Schmerz (dumpf)", "r": "", "s": "Ich habe einen <b>dumpfen<\/b> Schmerz im Rücken.", "sr": "", "t": "Tôi đau âm ỉ ở lưng."}, "enx": {"w": "dull ache", "r": "/ˌdʌl ˈeɪk/", "s": "Since moving that furniture I've had a <b>dull ache<\/b> in my back.", "sr": "", "t": "Từ khi khuân đồ đạc tôi bị đau âm ỉ ở lưng."}}, {"en": "acute", "ipa": "/əˈkjuːt/", "pos": "adj", "vi": "(đau) dữ dội; (bệnh) cấp tính", "zh": {"w": "劇痛 (急性)", "r": "jùtòng", "s": "他摔倒後手臂<b>劇痛<\/b>。", "sr": "Tā shuāidǎo hòu shǒubì jùtòng.", "t": "Ngã xong tay anh ấy đau dữ dội."}, "th": {"w": "เฉียบพลัน (ปวดเฉียบพลัน)", "r": "pùat chìap-phlan", "s": "ล้มแล้วปวดแขน<b>เฉียบพลัน<\/b>", "sr": "lóm lɛ́ɛw pùat khɛ̌ɛn chìap-phlan", "t": "Ngã xong tay đau dữ dội."}, "de": {"w": "akut (heftig)", "r": "", "s": "Er spürte einen <b>heftigen<\/b> Schmerz im Arm.", "sr": "", "t": "Anh ấy thấy đau dữ dội ở tay."}, "enx": {"w": "acute", "r": "/əˈkjuːt/", "s": "He fell heavily and was immediately conscious of <b>acute<\/b> pain in his arm.", "sr": "", "t": "Anh ấy ngã mạnh và lập tức thấy đau dữ dội ở tay."}}]}, {"title": "Triệu chứng", "words": [{"en": "stuffed up", "ipa": "/ˌstʌft ˈʌp/", "pos": "adj", "vi": "(mũi) nghẹt", "zh": {"w": "鼻塞", "r": "bísè", "s": "他感冒<b>鼻塞<\/b>。", "sr": "Tā gǎnmào bísè.", "t": "Anh ấy cảm, nghẹt mũi."}, "th": {"w": "คัดจมูก", "r": "khát jà-mùuk", "s": "เป็นหวัด<b>คัดจมูก<\/b>", "sr": "pen wàt khát jà-mùuk", "t": "Bị cảm nghẹt mũi."}, "de": {"w": "verstopft", "r": "", "s": "Meine Nase ist <b>verstopft<\/b>.", "sr": "", "t": "Mũi tôi bị nghẹt."}, "enx": {"w": "stuffed up", "r": "/ˌstʌft ˈʌp/", "s": "He had a terrible cold and his nose was all <b>stuffed up<\/b>.", "sr": "", "t": "Anh ấy cảm nặng, mũi nghẹt cứng."}}, {"en": "disagree with", "ipa": "/ˌdɪsəˈɡriː wɪð/", "pos": "v", "vi": "(thức ăn) không hợp, làm khó chịu", "zh": {"w": "吃壞肚子 (不合)", "r": "chī huài dùzi", "s": "他大概<b>吃壞肚子<\/b>了。", "sr": "Tā dàgài chī huài dùzi le.", "t": "Chắc anh ấy ăn phải thứ gì đau bụng."}, "th": {"w": "กินของแสลง (ไม่ถูกกับ)", "r": "mâi thùuk gàp", "s": "เขาคงกินอะไรที่<b>ไม่ถูกกับ<\/b>ท้อง", "sr": "khǎo khong gin a-rai thîi mâi thùuk gàp thɔ́ɔng", "t": "Chắc anh ấy ăn gì không hợp bụng."}, "de": {"w": "nicht vertragen", "r": "", "s": "Er hat etwas gegessen, das er <b>nicht vertragen<\/b> hat (nicht vertragen).", "sr": "", "t": "Anh ấy ăn phải thứ không hợp."}, "enx": {"w": "disagree with", "r": "/ˌdɪsəˈɡriː wɪð/", "s": "Very spicy food can <b>disagree with<\/b> people who aren't used to it.", "sr": "", "t": "Đồ ăn quá cay có thể không hợp bụng người chưa quen."}}, {"en": "infected", "ipa": "/ɪnˈfektɪd/", "pos": "adj", "vi": "bị nhiễm trùng", "zh": {"w": "感染 (發炎)", "r": "gǎnrǎn", "s": "你的手好像<b>感染<\/b>了。", "sr": "Nǐ de shǒu hǎoxiàng gǎnrǎn le.", "t": "Tay bạn có vẻ nhiễm trùng."}, "th": {"w": "ติดเชื้อ (แผลติดเชื้อ)", "r": "phlɛ̌ɛ tìt chʉ́a", "s": "มือดูเหมือน<b>แผลติดเชื้อ<\/b>", "sr": "mʉʉ duu mʉ̌an phlɛ̌ɛ tìt chʉ́a", "t": "Tay có vẻ nhiễm trùng."}, "de": {"w": "entzündet (infiziert)", "r": "", "s": "Die Wunde sieht <b>infiziert<\/b> aus.", "sr": "", "t": "Vết thương trông như nhiễm trùng."}, "enx": {"w": "infected", "r": "/ɪnˈfektɪd/", "s": "Go to the hospital and have your hand seen to – it looks <b>infected<\/b>.", "sr": "", "t": "Đến viện khám tay đi – trông như bị nhiễm trùng."}}, {"en": "complications", "ipa": "/ˌkɒmplɪˈkeɪʃnz/", "pos": "n", "vi": "biến chứng", "zh": {"w": "併發症", "r": "bìngfāzhèng", "s": "因為<b>併發症<\/b>他要多住幾天。", "sr": "Yīnwèi bìngfāzhèng tā yào duō zhù jǐ tiān.", "t": "Vì biến chứng ông ấy phải ở thêm mấy ngày."}, "th": {"w": "ภาวะแทรกซ้อน", "r": "phaa-wá sɛ̂ɛk-sɔ́ɔn", "s": "มี<b>ภาวะแทรกซ้อน<\/b>", "sr": "mii phaa-wá sɛ̂ɛk-sɔ́ɔn", "t": "Có biến chứng."}, "de": {"w": "die Komplikation, -en", "r": "", "s": "Wegen <b>Komplikationen<\/b> blieb er länger.", "sr": "", "t": "Vì biến chứng ông ấy ở lại lâu hơn."}, "enx": {"w": "complications", "r": "/ˌkɒmplɪˈkeɪʃnz/", "s": "He had to stay in hospital longer because of unexpected <b>complications<\/b>.", "sr": "", "t": "Ông ấy phải nằm viện lâu hơn vì biến chứng bất ngờ."}}, {"en": "pimple", "ipa": "/ˈpɪmpl/", "pos": "n", "vi": "mụn nhọt", "zh": {"w": "痘痘 (青春痘)", "r": "dòudou", "s": "別擠<b>痘痘<\/b>。", "sr": "Bié jǐ dòudou.", "t": "Đừng nặn mụn."}, "th": {"w": "สิว", "r": "sǐw", "s": "อย่าบีบ<b>สิว<\/b>", "sr": "yàa bìip sǐw", "t": "Đừng nặn mụn."}, "de": {"w": "der Pickel, -", "r": "", "s": "Drück den <b>Pickel<\/b> nicht aus!", "sr": "", "t": "Đừng nặn mụn!"}, "enx": {"w": "pimple", "r": "/ˈpɪmpl/", "s": "If you stop squeezing that <b>pimple<\/b>, it will heal faster.", "sr": "", "t": "Thôi nặn cái mụn đó thì nó sẽ mau lành hơn."}}, {"en": "teething", "ipa": "/ˈtiːðɪŋ/", "pos": "n", "vi": "(em bé) mọc răng", "zh": {"w": "長牙", "r": "zhǎng yá", "s": "寶寶在<b>長牙<\/b>，很愛哭。", "sr": "Bǎobao zài zhǎng yá, hěn ài kū.", "t": "Bé đang mọc răng nên hay khóc."}, "th": {"w": "ฟันขึ้น", "r": "fan khʉ̂n", "s": "ลูกงอแงเพราะ<b>ฟันขึ้น<\/b>", "sr": "lûuk ngɔɔ-ngɛɛ phrɔ́ fan khʉ̂n", "t": "Bé quấy vì mọc răng."}, "de": {"w": "zahnen", "r": "", "s": "Das Baby <b>zahnt<\/b> gerade.", "sr": "", "t": "Em bé đang mọc răng."}, "enx": {"w": "teething", "r": "/ˈtiːðɪŋ/", "s": "The baby is very fretful – he must be <b>teething<\/b>.", "sr": "", "t": "Em bé quấy lắm – chắc đang mọc răng."}}]}, {"title": "Giác quan và lời nói", "words": [{"en": "hard of hearing", "ipa": "/ˌhɑːd əv ˈhɪərɪŋ/", "pos": "adj", "vi": "lãng tai, nghe kém", "zh": {"w": "重聽 (耳背)", "r": "ěrbèi", "s": "我有點<b>耳背<\/b>，請大聲一點。", "sr": "Wǒ yǒudiǎn ěrbèi, qǐng dàshēng yìdiǎn.", "t": "Tôi hơi lãng tai, xin nói to hơn."}, "th": {"w": "หูตึง", "r": "hǔu tʉng", "s": "ฉัน<b>หูตึง<\/b> พูดดัง ๆ หน่อย", "sr": "chǎn hǔu tʉng phûut dang dang nɔ̀y", "t": "Tôi lãng tai, nói to chút."}, "de": {"w": "schwerhörig", "r": "", "s": "Ich bin etwas <b>schwerhörig<\/b>.", "sr": "", "t": "Tôi hơi lãng tai."}, "enx": {"w": "hard of hearing", "r": "/ˌhɑːd əv ˈhɪərɪŋ/", "s": "I'm afraid I'm rather <b>hard of hearing<\/b> – could you speak up?", "sr": "", "t": "Tôi hơi lãng tai – bạn nói to hơn được không?"}}, {"en": "speech impediment", "ipa": "/ˈspiːtʃ ɪmˌpedɪmənt/", "pos": "n", "vi": "tật nói (nói ngọng, nói lắp)", "zh": {"w": "口齒不清 (語言障礙)", "r": "yǔyán zhàng'ài", "s": "他有輕微的<b>語言障礙<\/b>。", "sr": "Tā yǒu qīngwēi de yǔyán zhàng'ài.", "t": "Cậu ấy có tật nói nhẹ."}, "th": {"w": "พูดไม่ชัด", "r": "phûut mâi chát", "s": "เขา<b>พูดไม่ชัด<\/b>นิดหน่อย", "sr": "khǎo phûut mâi chát nít-nɔ̀y", "t": "Cậu ấy nói hơi ngọng."}, "de": {"w": "der Sprachfehler", "r": "", "s": "Er hat einen leichten <b>Sprachfehler<\/b>.", "sr": "", "t": "Cậu ấy hơi có tật nói."}, "enx": {"w": "speech impediment", "r": "/ˈspiːtʃ ɪmˌpedɪmənt/", "s": "John has a slight <b>speech impediment<\/b> and can't pronounce \"s\" clearly.", "sr": "", "t": "John hơi ngọng, không phát âm rõ chữ “s”."}}, {"en": "colour-blind", "ipa": "/ˈkʌlə blaɪnd/", "pos": "adj", "vi": "mù màu", "zh": {"w": "色盲", "r": "sèmáng", "s": "<b>色盲<\/b>分不清紅綠。", "sr": "Sèmáng fēn bù qīng hóng lǜ.", "t": "Người mù màu không phân biệt được đỏ và xanh."}, "th": {"w": "ตาบอดสี", "r": "taa bɔ̀ɔt sǐi", "s": "คน<b>ตาบอดสี<\/b>แยกสีแดงกับเขียวไม่ออก", "sr": "khon taa bɔ̀ɔt sǐi yɛ̂ɛk sǐi dɛɛng gàp khǐaw mâi ɔ̀ɔk", "t": "Người mù màu không phân biệt đỏ với xanh."}, "de": {"w": "farbenblind", "r": "", "s": "Er ist <b>farbenblind<\/b>.", "sr": "", "t": "Anh ấy bị mù màu."}, "enx": {"w": "colour-blind", "r": "/ˈkʌlə blaɪnd/", "s": "<b>Colour-blind<\/b> people often find it hard to distinguish red from green.", "sr": "", "t": "Người mù màu thường khó phân biệt đỏ và xanh lá."}}, {"en": "brain damage", "ipa": "/ˈbreɪn ˌdæmɪdʒ/", "pos": "n", "vi": "tổn thương não", "zh": {"w": "腦損傷", "r": "nǎo sǔnshāng", "s": "車禍造成<b>腦損傷<\/b>。", "sr": "Chēhuò zàochéng nǎo sǔnshāng.", "t": "Tai nạn gây tổn thương não."}, "th": {"w": "สมองได้รับความเสียหาย", "r": "sà-mɔ̌ɔng dâi ráp khwaam sǐa-hǎai", "s": "อุบัติเหตุทำให้<b>สมองได้รับความเสียหาย<\/b>", "sr": "ù-bàt-tì-hèet tham-hâi sà-mɔ̌ɔng dâi ráp khwaam sǐa-hǎai", "t": "Tai nạn làm tổn thương não."}, "de": {"w": "der Hirnschaden", "r": "", "s": "Sie erlitt einen <b>Hirnschaden<\/b>.", "sr": "", "t": "Cô ấy bị tổn thương não."}, "enx": {"w": "brain damage", "r": "/ˈbreɪn ˌdæmɪdʒ/", "s": "After the accident she suffered <b>brain damage<\/b> and couldn't speak.", "sr": "", "t": "Sau tai nạn cô ấy bị tổn thương não và không nói được."}}]}], "confuse": [{"t": "Splitting, throbbing, dull, acute", "words": ["splitting headache", "throbbing", "dull ache", "acute"], "x": "Tả cơn đau: <b>splitting headache<\/b>: đau như búa bổ; <b>throbbing<\/b>: giật theo nhịp; <b>dull ache<\/b>: âm ỉ (≠ <i>sharp pain<\/i>: nhói); <b>acute pain<\/b>: đau dữ dội (≠ <i>chronic<\/i>: kéo dài)."}, {"t": "Stuffed up, infected, complications", "words": ["stuffed up", "infected", "complications"], "x": "<b>stuffed up / blocked<\/b> nose: nghẹt mũi (≠ <i>runny nose<\/i>); <b>infected<\/b> wound: vết thương nhiễm trùng (≠ <i>infectious<\/i>: dễ lây); <b>complications<\/b>: biến chứng (thường số nhiều)."}, {"t": "Disagree with (food)", "words": ["disagree with", "teething", "pimple"], "x": "<b>sth disagrees with me<\/b>: (đồ ăn) không hợp bụng tôi – chủ ngữ là món ăn. <b>teething<\/b>: em bé mọc răng (<i>teething troubles<\/i>: trục trặc ban đầu – nghĩa bóng). <b>pimple<\/b> = <i>spot<\/i> (BrE)."}, {"t": "Hard of hearing, colour-blind, speech impediment", "words": ["hard of hearing", "colour-blind", "speech impediment", "brain damage"], "x": "<b>hard of hearing<\/b>: nghe kém (lịch sự hơn <i>deaf<\/i>); <b>colour-blind<\/b>: mù màu; <b>speech impediment / defect<\/b>: tật nói (<i>lisp<\/i>: nói ngọng s, <i>stammer<\/i>: nói lắp); <b>brain damage<\/b>: tổn thương não."}], "grammar": {"en": {"t": "Kể triệu chứng: I've had… for/since · I've been feeling… · My… hurts", "lvl": "B1–B2", "html": "\n<table class=\"g\"><tr><th>Mẫu câu<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>I've had<\/b> + triệu chứng + for/since<\/td><td>I<b>'ve had<\/b> a dull ache in my back <b>for<\/b> a week.<\/td><\/tr>\n<tr><td><b>I've been<\/b> + V-ing (kéo dài, chưa dứt)<\/td><td>I<b>'ve been feeling<\/b> dizzy <b>since<\/b> Monday.<\/td><\/tr>\n<tr><td>My + bộ phận + <b>hurts / aches<\/b><\/td><td>My ear <b>hurts<\/b>. / My legs <b>ache<\/b>.<\/td><\/tr>\n<tr><td>I've got <b>a pain in<\/b> my + bộ phận<\/td><td>I've got <b>a pain in<\/b> my chest.<\/td><\/tr>\n<tr><td>It <b>hurts when<\/b> I…<\/td><td>It <b>hurts when<\/b> I swallow.<\/td><\/tr><\/table>"}, "zh": {"t": "Thời lượng: V/adj + 了 + thời gian + 了 (đã… được bao lâu)", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>我頭痛<b>了三天了<\/b>。<\/td><td>Tôi đau đầu ba ngày rồi (vẫn còn).<\/td><\/tr>\n<tr><td>他咳嗽咳<b>了一個星期了<\/b>。<\/td><td>Anh ấy ho cả tuần rồi.<\/td><\/tr>\n<tr><td>我鼻塞<b>好幾天了<\/b>。<\/td><td>Tôi nghẹt mũi mấy hôm rồi.<\/td><\/tr>\n<tr><td>我頭痛了三天。<\/td><td>Tôi đã đau đầu ba ngày (đã hết).<\/td><\/tr><\/table>\n<p>Hai chữ <b>了<\/b> = việc vẫn tiếp diễn đến giờ; một chữ 了 = đã xong.<\/p>"}, "th": {"t": "ปวด / เจ็บ / คัน / แสบ / เวียน (các kiểu khó chịu)", "lvl": "A2 · Bước 76", "html": "\n<table class=\"g\"><tr><th>Từ<\/th><th>Nghĩa<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>ปวด<\/b><\/td><td>đau nhức (bên trong)<\/td><td>ปวดหัว, ปวดท้อง, ปวดหลัง<\/td><\/tr>\n<tr><td><b>เจ็บ<\/b><\/td><td>đau (bề mặt, vết thương)<\/td><td>เจ็บคอ, เจ็บแผล<\/td><\/tr>\n<tr><td><b>คัน<\/b><\/td><td>ngứa<\/td><td>คันตา, คันผิว<\/td><\/tr>\n<tr><td><b>แสบ<\/b><\/td><td>rát, xót<\/td><td>แสบตา, แสบแผล<\/td><\/tr>\n<tr><td><b>เวียนหัว<\/b><\/td><td>chóng mặt<\/td><td>รู้สึกเวียนหัว<\/td><\/tr><\/table>"}, "de": {"t": "Danh từ ghép với -schmerzen / -weh", "lvl": "A2", "html": "\n<table class=\"g\"><tr><th>Ghép<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>der Kopf + die Schmerzen → <b>die Kopfschmerzen<\/b><\/td><td>đau đầu<\/td><\/tr>\n<tr><td>der Hals + die Schmerzen → <b>die Halsschmerzen<\/b><\/td><td>đau họng<\/td><\/tr>\n<tr><td>der Bauch + das Weh → <b>das Bauchweh<\/b><\/td><td>đau bụng (khẩu ngữ)<\/td><\/tr>\n<tr><td>der Zahn + die Schmerzen → <b>die Zahnschmerzen<\/b><\/td><td>đau răng<\/td><\/tr><\/table>\n<p>Giống của từ ghép = giống của từ <b>cuối<\/b>. <i>Schmerzen<\/i> thường dùng số nhiều: <i>Ich habe Kopfschmerzen.<\/i><\/p>"}}, "exercises": {"en": [["I've had a dull ache in my back for a week.", "Tôi đau âm ỉ ở lưng cả tuần nay."], ["I've been feeling dizzy since Monday.", "Từ thứ Hai tôi cứ thấy chóng mặt."], ["It hurts when I swallow.", "Tôi nuốt thì đau."], ["I've got a splitting headache.", "Tôi đau đầu như búa bổ."], ["My nose is all stuffed up.", "Mũi tôi nghẹt cứng."], ["Something I ate disagreed with me.", "Tôi ăn phải thứ gì không hợp bụng."], ["The wound looks infected.", "Vết thương trông như nhiễm trùng."], ["There were unexpected complications.", "Đã có biến chứng bất ngờ."], ["The baby must be teething.", "Chắc em bé đang mọc răng."], ["I'm rather hard of hearing.", "Tôi hơi lãng tai."], ["He has a slight speech impediment.", "Cậu ấy hơi có tật nói."], ["She suffered brain damage.", "Cô ấy bị tổn thương não."]], "zh": [["我頭痛了三天了。|Wǒ tóutòng le sān tiān le.", "Tôi đau đầu ba ngày rồi."], ["他咳嗽咳了一個星期了。|Tā késòu ké le yí ge xīngqí le.", "Anh ấy ho cả tuần rồi."], ["我鼻塞好幾天了。|Wǒ bísè hǎo jǐ tiān le.", "Tôi nghẹt mũi mấy hôm rồi."], ["我頭痛欲裂。|Wǒ tóutòng yù liè.", "Tôi đau đầu như búa bổ."], ["我的背隱隱作痛。|Wǒ de bèi yǐnyǐn zuòtòng.", "Lưng tôi đau âm ỉ."], ["他大概吃壞肚子了。|Tā dàgài chī huài dùzi le.", "Chắc anh ấy ăn phải gì đau bụng."], ["你的手好像感染了。|Nǐ de shǒu hǎoxiàng gǎnrǎn le.", "Tay bạn có vẻ nhiễm trùng."], ["因為併發症他要多住幾天。|Yīnwèi bìngfāzhèng tā yào duō zhù jǐ tiān.", "Vì biến chứng ông ấy phải ở thêm."], ["別擠痘痘。|Bié jǐ dòudou.", "Đừng nặn mụn."], ["寶寶在長牙。|Bǎobao zài zhǎng yá.", "Bé đang mọc răng."], ["我有點耳背。|Wǒ yǒudiǎn ěrbèi.", "Tôi hơi lãng tai."], ["色盲分不清紅綠。|Sèmáng fēn bù qīng hóng lǜ.", "Người mù màu không phân biệt đỏ và xanh."]], "th": [["ปวดหัวจะระเบิด|pùat hǔa jà rá-bə̀ət", "Đau đầu muốn nổ tung."], ["เจ็บคอเวลากลืน|jèp khɔɔ wee-laa glʉʉn", "Đau họng khi nuốt."], ["คันตามาก|khan taa mâak", "Ngứa mắt lắm."], ["แสบแผล|sɛ̀ɛp phlɛ̌ɛ", "Rát vết thương."], ["รู้สึกเวียนหัว|rúu-sʉ̀k wian hǔa", "Thấy chóng mặt."], ["ปวดหัวตุบ ๆ|pùat hǔa tùp tùp", "Đau đầu giật giật."], ["ปวดหลังตื้อ ๆ|pùat lǎng tʉ̂ʉ tʉ̂ʉ", "Đau lưng âm ỉ."], ["เป็นหวัดคัดจมูก|pen wàt khát jà-mùuk", "Bị cảm nghẹt mũi."], ["มีภาวะแทรกซ้อน|mii phaa-wá sɛ̂ɛk-sɔ́ɔn", "Có biến chứng."], ["อย่าบีบสิว|yàa bìip sǐw", "Đừng nặn mụn."], ["ลูกงอแงเพราะฟันขึ้น|lûuk ngɔɔ-ngɛɛ phrɔ́ fan khʉ̂n", "Bé quấy vì mọc răng."], ["ฉันหูตึง|chǎn hǔu tʉng", "Tôi lãng tai."]], "de": [["Ich habe Kopfschmerzen.", "Tôi đau đầu."], ["Er hat Halsschmerzen.", "Anh ấy đau họng."], ["Das Kind hat Bauchweh.", "Đứa trẻ đau bụng."], ["Ich habe rasende Kopfschmerzen.", "Tôi đau đầu như búa bổ."], ["Ich habe einen dumpfen Schmerz im Rücken.", "Tôi đau âm ỉ ở lưng."], ["Meine Nase ist verstopft.", "Mũi tôi bị nghẹt."], ["Die Wunde sieht infiziert aus.", "Vết thương trông như nhiễm trùng."], ["Wegen Komplikationen blieb er länger.", "Vì biến chứng ông ấy ở lâu hơn."], ["Das Baby zahnt gerade.", "Em bé đang mọc răng."], ["Ich bin etwas schwerhörig.", "Tôi hơi lãng tai."], ["Er hat einen leichten Sprachfehler.", "Cậu ấy hơi có tật nói."], ["Er ist farbenblind.", "Anh ấy bị mù màu."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
