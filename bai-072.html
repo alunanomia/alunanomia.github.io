@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 72 – Sức khỏe (7/12): Vết thương và chấn thương</title>
+<meta name="claude:search" content="Bài học từ vựng Sức khỏe (7/12): Vết thương và chấn thương với khoảng 21 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 72, "title": "Sức khỏe (7/12): Vết thương và chấn thương", "en_title": "Health & Medicine · 7/12", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 55 (Injuries). Ví dụ, giải thích và bài tập được viết mới.", "review": [70, 71]}, "sections": [{"title": "Vết thương", "words": [{"en": "stitches", "ipa": "/ˈstɪtʃɪz/", "pos": "n", "vi": "mũi khâu (vết thương)", "zh": {"w": "縫 (縫針)", "r": "féng zhēn", "s": "他臉上的傷口<b>縫<\/b>了十二針。", "sr": "Tā liǎn shàng de shāngkǒu féng le shí'èr zhēn.", "t": "Vết thương trên mặt anh ấy khâu mười hai mũi."}, "th": {"w": "เย็บแผล (เข็ม)", "r": "yép phlɛ̌ɛ", "s": "แผลที่หน้าต้องเย็บสิบสอง<b>เข็ม<\/b>", "sr": "phlɛ̌ɛ thîi nâa tɔ̂ng yép sìp-sɔ̌ɔng khěm", "t": "Vết thương ở mặt phải khâu mười hai mũi."}, "de": {"w": "der Stich, -e (genäht)", "r": "", "s": "Die Wunde wurde mit zwölf <b>Stichen<\/b> genäht.", "sr": "", "t": "Vết thương được khâu mười hai mũi."}, "enx": {"w": "stitches", "r": "/ˈstɪtʃɪz/", "s": "The cut on his face needed twelve <b>stitches<\/b>.", "sr": "", "t": "Vết cắt trên mặt anh ấy phải khâu mười hai mũi."}}, {"en": "scar", "ipa": "/skɑː/", "pos": "n", "vi": "sẹo", "zh": {"w": "疤 (傷疤)", "r": "shāngbā", "s": "我膝蓋上還有<b>傷疤<\/b>。", "sr": "Wǒ xīgài shàng hái yǒu shāngbā.", "t": "Đầu gối tôi vẫn còn sẹo."}, "th": {"w": "แผลเป็น", "r": "phlɛ̌ɛ pen", "s": "ยังมี<b>แผลเป็น<\/b>ที่เข่า", "sr": "yang mii phlɛ̌ɛ pen thîi khào", "t": "Vẫn còn sẹo ở đầu gối."}, "de": {"w": "die Narbe, -n", "r": "", "s": "Ich habe noch eine <b>Narbe<\/b> am Knie.", "sr": "", "t": "Tôi vẫn còn sẹo ở đầu gối."}, "enx": {"w": "scar", "r": "/skɑː/", "s": "I fell off my bike when I was five and I still have a <b>scar<\/b> on my knee.", "sr": "", "t": "Năm tuổi tôi ngã xe đạp, giờ vẫn còn sẹo ở đầu gối."}}, {"en": "bump", "ipa": "/bʌmp/", "pos": "n", "vi": "cục u (do va đập)", "zh": {"w": "包 (起包)", "r": "qǐ bāo", "s": "他撞到門頭上起了個<b>包<\/b>。", "sr": "Tā zhuàng dào mén tóu shàng qǐ le ge bāo.", "t": "Anh ấy đụng cửa, đầu nổi cục u."}, "th": {"w": "หัวโน", "r": "hǔa noo", "s": "เดินชนประตูจน<b>หัวโน<\/b>", "sr": "dəən chon prà-tuu jon hǔa noo", "t": "Đụng cửa đến u đầu."}, "de": {"w": "die Beule, -n", "r": "", "s": "Er hat eine <b>Beule<\/b> am Kopf.", "sr": "", "t": "Anh ấy bị u đầu."}, "enx": {"w": "bump", "r": "/bʌmp/", "s": "He got a terrible <b>bump<\/b> on the head going through the low doorway.", "sr": "", "t": "Anh ấy bị u đầu khi đi qua cửa thấp."}}, {"en": "swollen", "ipa": "/ˈswəʊlən/", "pos": "adj", "vi": "sưng", "zh": {"w": "腫 (腫起來)", "r": "zhǒng", "s": "他牙齒發炎，臉都<b>腫<\/b>了。", "sr": "Tā yáchǐ fāyán, liǎn dōu zhǒng le.", "t": "Răng viêm, mặt anh ấy sưng lên."}, "th": {"w": "บวม", "r": "buam", "s": "หน้า<b>บวม<\/b>เพราะฟันอักเสบ", "sr": "nâa buam phrɔ́ fan àk-sèep", "t": "Mặt sưng vì răng viêm."}, "de": {"w": "geschwollen", "r": "", "s": "Sein Gesicht war <b>geschwollen<\/b>.", "sr": "", "t": "Mặt anh ấy sưng."}, "enx": {"w": "swollen", "r": "/ˈswəʊlən/", "s": "The man's face was <b>swollen<\/b> from his infected tooth.", "sr": "", "t": "Mặt người đàn ông sưng vì răng nhiễm trùng."}}, {"en": "rub", "ipa": "/rʌb/", "pos": "v", "vi": "cọ xát, cọ (gây phồng da)", "zh": {"w": "磨腳 (磨)", "r": "mó jiǎo", "s": "新鞋<b>磨腳<\/b>，起了水泡。", "sr": "Xīn xié mó jiǎo, qǐ le shuǐpào.", "t": "Giày mới cọ chân, phồng rộp."}, "th": {"w": "กัด (รองเท้ากัด)", "r": "rɔɔng-tháao gàt", "s": "รองเท้าใหม่<b>กัด<\/b>ส้นเท้า", "sr": "rɔɔng-tháao mài gàt sôn-tháao", "t": "Giày mới cọ gót chân."}, "de": {"w": "scheuern", "r": "", "s": "Die neuen Schuhe <b>scheuern<\/b> an der Ferse.", "sr": "", "t": "Giày mới cọ vào gót."}, "enx": {"w": "rub", "r": "/rʌb/", "s": "His new shoes <b>rub<\/b> his heel and give him blisters.", "sr": "", "t": "Giày mới cọ vào gót làm anh ấy phồng rộp."}}, {"en": "pierce", "ipa": "/pɪəs/", "pos": "v", "vi": "đâm xuyên", "zh": {"w": "刺穿", "r": "cìchuān", "s": "刀<b>刺穿<\/b>了皮膚。", "sr": "Dāo cìchuān le pífū.", "t": "Dao đâm xuyên da."}, "th": {"w": "แทงทะลุ", "r": "thɛɛng thá-lú", "s": "มีด<b>แทงทะลุ<\/b>ผิวหนัง", "sr": "mîit thɛɛng thá-lú phǐw-nǎng", "t": "Dao đâm thủng da."}, "de": {"w": "durchbohren", "r": "", "s": "Das Messer hat die Haut durchbohrt (<b>durchbohren<\/b>).", "sr": "", "t": "Dao đâm xuyên da."}, "enx": {"w": "pierce", "r": "/pɪəs/", "s": "A sword will only draw blood if it actually <b>pierces<\/b> the skin.", "sr": "", "t": "Kiếm chỉ làm chảy máu khi thực sự đâm xuyên da."}}, {"en": "flesh wound", "ipa": "/ˈfleʃ wuːnd/", "pos": "n", "vi": "vết thương ngoài da (không sâu)", "zh": {"w": "皮肉傷", "r": "píròu shāng", "s": "別擔心，只是<b>皮肉傷<\/b>。", "sr": "Bié dānxīn, zhǐshì píròu shāng.", "t": "Đừng lo, chỉ là vết thương ngoài da."}, "th": {"w": "แผลถลอก (แผลตื้น)", "r": "phlɛ̌ɛ tʉ̂ʉn", "s": "แค่<b>แผลตื้น<\/b> ๆ", "sr": "khɛ̂ɛ phlɛ̌ɛ tʉ̂ʉn tʉ̂ʉn", "t": "Chỉ là vết thương nông."}, "de": {"w": "die Fleischwunde", "r": "", "s": "Es ist nur eine <b>Fleischwunde<\/b>.", "sr": "", "t": "Chỉ là vết thương ngoài da."}, "enx": {"w": "flesh wound", "r": "/ˈfleʃ wuːnd/", "s": "Don't be so worried – it's only a <b>flesh wound<\/b>.", "sr": "", "t": "Đừng lo quá – chỉ là vết thương ngoài da thôi."}}, {"en": "check", "ipa": "/tʃek/", "pos": "v", "vi": "ngăn chặn, cầm (máu)", "zh": {"w": "止住 (止血)", "r": "zhǐxiě", "s": "他用繃帶<b>止住<\/b>了血。", "sr": "Tā yòng bēngdài zhǐ zhù le xiě.", "t": "Anh ấy dùng băng cầm máu."}, "th": {"w": "ห้ามเลือด", "r": "hâam lʉ̂at", "s": "เขาพันแผลเพื่อ<b>ห้ามเลือด<\/b>", "sr": "khǎo phan phlɛ̌ɛ phʉ̂a hâam lʉ̂at", "t": "Anh ấy băng vết thương để cầm máu."}, "de": {"w": "stillen (Blut stillen)", "r": "", "s": "Er konnte das <b>Blut stillen<\/b>.", "sr": "", "t": "Anh ấy cầm được máu."}, "enx": {"w": "check", "r": "/tʃek/", "s": "He managed to <b>check<\/b> the flow of blood by bandaging the wound tightly.", "sr": "", "t": "Anh ấy cầm được máu bằng cách băng chặt vết thương."}}]}, {"title": "Chấn thương", "words": [{"en": "sustain", "ipa": "/səˈsteɪn/", "pos": "v", "vi": "bị, chịu (chấn thương) (trang trọng)", "zh": {"w": "受 (受傷)", "r": "shòushāng", "s": "他在車禍中肩膀<b>受<\/b>了重傷。", "sr": "Tā zài chēhuò zhōng jiānbǎng shòu le zhòngshāng.", "t": "Anh ấy bị thương nặng ở vai trong tai nạn."}, "th": {"w": "ได้รับบาดเจ็บ", "r": "dâi ráp bàat-jèp", "s": "เขา<b>ได้รับบาดเจ็บ<\/b>ที่ไหล่", "sr": "khǎo dâi ráp bàat-jèp thîi lài", "t": "Anh ấy bị thương ở vai."}, "de": {"w": "erleiden", "r": "", "s": "Er erlitt eine schwere Schulterverletzung (<b>erleiden<\/b>).", "sr": "", "t": "Anh ấy bị chấn thương vai nặng."}, "enx": {"w": "sustain", "r": "/səˈsteɪn/", "s": "Joe <b>sustain<\/b>ed a serious shoulder injury in the car crash.", "sr": "", "t": "Joe bị chấn thương vai nặng trong vụ tai nạn xe."}}, {"en": "multiple injuries", "ipa": "/ˌmʌltɪpl ˈɪndʒəriz/", "pos": "n", "vi": "đa chấn thương", "zh": {"w": "多處受傷", "r": "duō chù shòushāng", "s": "兩名司機<b>多處受傷<\/b>。", "sr": "Liǎng míng sījī duō chù shòushāng.", "t": "Hai tài xế bị thương nhiều chỗ."}, "th": {"w": "บาดเจ็บหลายแห่ง", "r": "bàat-jèp lǎai hɛ̀ng", "s": "คนขับ<b>บาดเจ็บหลายแห่ง<\/b>", "sr": "khon khàp bàat-jèp lǎai hɛ̀ng", "t": "Tài xế bị thương nhiều chỗ."}, "de": {"w": "mehrere Verletzungen", "r": "", "s": "Zwei Fahrer hatten <b>mehrere Verletzungen<\/b>.", "sr": "", "t": "Hai tài xế bị nhiều chấn thương."}, "enx": {"w": "multiple injuries", "r": "/ˌmʌltɪpl ˈɪndʒəriz/", "s": "Two of the drivers in the crash suffered <b>multiple injuries<\/b>.", "sr": "", "t": "Hai tài xế trong vụ tai nạn bị đa chấn thương."}}, {"en": "concussion", "ipa": "/kənˈkʌʃn/", "pos": "n", "vi": "chấn động não", "zh": {"w": "腦震盪", "r": "nǎozhèndàng", "s": "頭被撞可能<b>腦震盪<\/b>。", "sr": "Tóu bèi zhuàng kěnéng nǎozhèndàng.", "t": "Bị đập đầu có thể chấn động não."}, "th": {"w": "สมองกระทบกระเทือน", "r": "sà-mɔ̌ɔng grà-thóp grà-thʉan", "s": "อาจมี<b>สมองกระทบกระเทือน<\/b>", "sr": "àat mii sà-mɔ̌ɔng grà-thóp grà-thʉan", "t": "Có thể bị chấn động não."}, "de": {"w": "die Gehirnerschütterung", "r": "", "s": "Er hat vielleicht eine <b>Gehirnerschütterung<\/b>.", "sr": "", "t": "Anh ấy có thể bị chấn động não."}, "enx": {"w": "concussion", "r": "/kənˈkʌʃn/", "s": "See a doctor – after such a blow to the head you may have <b>concussion<\/b>.", "sr": "", "t": "Đi khám đi – bị đập đầu thế có thể bị chấn động não."}}, {"en": "pull a muscle", "ipa": "/ˌpʊl ə ˈmʌsl/", "pos": "phr", "vi": "bị căng cơ", "zh": {"w": "拉傷肌肉 (拉傷)", "r": "lāshāng", "s": "不熱身容易<b>拉傷肌肉<\/b>。", "sr": "Bú rèshēn róngyì lāshāng jīròu.", "t": "Không khởi động dễ bị căng cơ."}, "th": {"w": "กล้ามเนื้อฉีก (กล้ามเนื้ออักเสบ)", "r": "glâam-nʉ́a chìik", "s": "ระวัง<b>กล้ามเนื้อฉีก<\/b>", "sr": "rá-wang glâam-nʉ́a chìik", "t": "Cẩn thận rách cơ."}, "de": {"w": "sich eine Zerrung zuziehen (Zerrung)", "r": "", "s": "Er hat sich eine <b>Zerrung<\/b> zugezogen.", "sr": "", "t": "Anh ấy bị căng cơ."}, "enx": {"w": "pull a muscle", "r": "/ˌpʊl ə ˈmʌsl/", "s": "Warm up properly, or you might <b>pull a muscle<\/b>.", "sr": "", "t": "Khởi động kỹ kẻo bị căng cơ."}}, {"en": "dislocate", "ipa": "/ˈdɪsləkeɪt/", "pos": "v", "vi": "làm trật khớp", "zh": {"w": "脫臼", "r": "tuōjiù", "s": "她跌倒，手肘<b>脫臼<\/b>了。", "sr": "Tā diédǎo, shǒuzhǒu tuōjiù le.", "t": "Cô ấy ngã, trật khớp khuỷu tay."}, "th": {"w": "เคลื่อน (ข้อเคลื่อน)", "r": "khɔ̂ɔ khlʉ̂an", "s": "หกล้มจนข้อศอก<b>เคลื่อน<\/b>", "sr": "hòk lóm jon khɔ̂ɔ-sɔ̀ɔk khlʉ̂an", "t": "Ngã đến trật khớp khuỷu tay."}, "de": {"w": "ausrenken (sich … ausrenken)", "r": "", "s": "Sie hat sich den Ellbogen ausgerenkt (<b>ausrenken<\/b>).", "sr": "", "t": "Cô ấy bị trật khớp khuỷu tay."}, "enx": {"w": "dislocate", "r": "/ˈdɪsləkeɪt/", "s": "She tripped on the uneven pavement and <b>dislocate<\/b>d her elbow.", "sr": "", "t": "Cô ấy vấp vỉa hè gồ ghề và trật khớp khuỷu tay."}}, {"en": "slipped disc", "ipa": "/ˌslɪpt ˈdɪsk/", "pos": "n", "vi": "thoát vị đĩa đệm", "zh": {"w": "椎間盤突出", "r": "zhuījiānpán tūchū", "s": "她<b>椎間盤突出<\/b>住院。", "sr": "Tā zhuījiānpán tūchū zhùyuàn.", "t": "Cô ấy nhập viện vì thoát vị đĩa đệm."}, "th": {"w": "หมอนรองกระดูกเคลื่อน", "r": "mɔ̌ɔn rɔɔng grà-dùuk khlʉ̂an", "s": "เธอเป็น<b>หมอนรองกระดูกเคลื่อน<\/b>", "sr": "thəə pen mɔ̌ɔn rɔɔng grà-dùuk khlʉ̂an", "t": "Cô ấy bị thoát vị đĩa đệm."}, "de": {"w": "der Bandscheibenvorfall", "r": "", "s": "Sie hat einen <b>Bandscheibenvorfall<\/b>.", "sr": "", "t": "Cô ấy bị thoát vị đĩa đệm."}, "enx": {"w": "slipped disc", "r": "/ˌslɪpt ˈdɪsk/", "s": "She was taken to hospital suffering from a <b>slipped disc<\/b>.", "sr": "", "t": "Cô ấy nhập viện vì thoát vị đĩa đệm."}}, {"en": "recurring", "ipa": "/rɪˈkɜːrɪŋ/", "pos": "adj", "vi": "tái đi tái lại", "zh": {"w": "反覆 (舊傷復發)", "r": "fǎnfù", "s": "他的腿傷<b>反覆<\/b>發作。", "sr": "Tā de tuǐ shāng fǎnfù fāzuò.", "t": "Vết thương chân anh ấy cứ tái phát."}, "th": {"w": "เป็น ๆ หาย ๆ", "r": "pen pen hǎai hǎai", "s": "อาการบาดเจ็บ<b>เป็น ๆ หาย ๆ<\/b>", "sr": "aa-gaan bàat-jèp pen pen hǎai hǎai", "t": "Chấn thương cứ tái đi tái lại."}, "de": {"w": "wiederkehrend", "r": "", "s": "Er hat eine <b>wiederkehrende<\/b> Verletzung.", "sr": "", "t": "Anh ấy bị chấn thương tái đi tái lại."}, "enx": {"w": "recurring", "r": "/rɪˈkɜːrɪŋ/", "s": "The footballer has a <b>recurring<\/b> injury to his hamstring.", "sr": "", "t": "Cầu thủ bị chấn thương gân kheo tái đi tái lại."}}, {"en": "cramp", "ipa": "/kræmp/", "pos": "n", "vi": "chuột rút", "zh": {"w": "抽筋", "r": "chōujīn", "s": "游泳後我常腿<b>抽筋<\/b>。", "sr": "Yóuyǒng hòu wǒ cháng tuǐ chōujīn.", "t": "Bơi xong tôi hay bị chuột rút chân."}, "th": {"w": "ตะคริว", "r": "tà-khriw", "s": "ว่ายน้ำแล้วเป็น<b>ตะคริว<\/b>", "sr": "wâai-náam lɛ́ɛw pen tà-khriw", "t": "Bơi xong bị chuột rút."}, "de": {"w": "der Krampf, Krämpfe", "r": "", "s": "Nach dem Schwimmen bekomme ich oft einen <b>Krampf<\/b>.", "sr": "", "t": "Bơi xong tôi hay bị chuột rút."}, "enx": {"w": "cramp", "r": "/kræmp/", "s": "After swimming a lot, I often get <b>cramp<\/b> in one leg.", "sr": "", "t": "Bơi nhiều xong tôi hay bị chuột rút ở chân."}}, {"en": "sharp pain", "ipa": "/ˌʃɑːp ˈpeɪn/", "pos": "n", "vi": "cơn đau nhói", "zh": {"w": "刺痛", "r": "cìtòng", "s": "他背部一陣<b>刺痛<\/b>。", "sr": "Tā bèibù yí zhèn cìtòng.", "t": "Lưng anh ấy nhói một cơn."}, "th": {"w": "ปวดแปลบ", "r": "pùat plɛ̀ɛp", "s": "รู้สึก<b>ปวดแปลบ<\/b>ที่หลัง", "sr": "rúu-sʉ̀k pùat plɛ̀ɛp thîi lǎng", "t": "Thấy đau nhói ở lưng."}, "de": {"w": "stechender Schmerz (stechend)", "r": "", "s": "Er spürte einen <b>stechenden<\/b> Schmerz im Rücken.", "sr": "", "t": "Anh ấy thấy đau nhói ở lưng."}, "enx": {"w": "sharp pain", "r": "/ˌʃɑːp ˈpeɪn/", "s": "John felt a <b>sharp pain<\/b> in his back.", "sr": "", "t": "John thấy nhói đau ở lưng."}}, {"en": "agony", "ipa": "/ˈæɡəni/", "pos": "n", "vi": "đau đớn tột cùng", "zh": {"w": "痛苦萬分", "r": "tòngkǔ wànfēn", "s": "他扭傷膝蓋，<b>痛苦萬分<\/b>。", "sr": "Tā niǔshāng xīgài, tòngkǔ wànfēn.", "t": "Anh ấy trẹo gối, đau đớn vô cùng."}, "th": {"w": "ทรมาน", "r": "thɔɔ-rá-maan", "s": "เขาล้มลงอย่าง<b>ทรมาน<\/b>", "sr": "khǎo lóm long yàang thɔɔ-rá-maan", "t": "Anh ấy gục xuống đau đớn."}, "de": {"w": "die Qual, -en (vor Schmerzen)", "r": "", "s": "Er brach <b>vor Schmerzen<\/b> zusammen (vor Schmerzen).", "sr": "", "t": "Anh ấy gục xuống vì đau."}, "enx": {"w": "agony", "r": "/ˈæɡəni/", "s": "The centre forward twisted his knee and collapsed in <b>agony<\/b>.", "sr": "", "t": "Tiền đạo trẹo gối và gục xuống đau đớn."}}]}, {"title": "Hậu quả lâu dài", "words": [{"en": "lame", "ipa": "/leɪm/", "pos": "adj", "vi": "què, khập khiễng", "zh": {"w": "跛 (瘸)", "r": "qué", "s": "他車禍後一條腿<b>瘸<\/b>了。", "sr": "Tā chēhuò hòu yì tiáo tuǐ qué le.", "t": "Sau tai nạn anh ấy què một chân."}, "th": {"w": "ขาเป๋", "r": "khǎa pěe", "s": "หลังอุบัติเหตุ<b>ขาเป๋<\/b>", "sr": "lǎng ù-bàt-tì-hèet khǎa pěe", "t": "Sau tai nạn bị què chân."}, "de": {"w": "lahm", "r": "", "s": "Seit dem Unfall ist er auf einem Bein <b>lahm<\/b>.", "sr": "", "t": "Từ tai nạn anh ấy què một chân."}, "enx": {"w": "lame", "r": "/leɪm/", "s": "He has been <b>lame<\/b> in one leg since the accident.", "sr": "", "t": "Từ sau tai nạn anh ấy què một chân."}}, {"en": "incapacitated", "ipa": "/ˌɪnkəˈpæsɪteɪtɪd/", "pos": "adj", "vi": "mất khả năng hoạt động (tạm thời)", "zh": {"w": "無法行動", "r": "wúfǎ xíngdòng", "s": "她車禍後<b>無法行動<\/b>。", "sr": "Tā chēhuò hòu wúfǎ xíngdòng.", "t": "Sau tai nạn cô ấy không đi lại được."}, "th": {"w": "ช่วยเหลือตัวเองไม่ได้", "r": "chûay-lʉ̌a tua-eeng mâi dâi", "s": "หลังอุบัติเหตุเธอ<b>ช่วยเหลือตัวเองไม่ได้<\/b>", "sr": "lǎng ù-bàt-tì-hèet thəə chûay-lʉ̌a tua-eeng mâi dâi", "t": "Sau tai nạn cô ấy không tự lo được."}, "de": {"w": "außer Gefecht (arbeitsunfähig)", "r": "", "s": "Nach dem Unfall war sie <b>außer Gefecht<\/b>.", "sr": "", "t": "Sau tai nạn cô ấy không hoạt động được."}, "enx": {"w": "incapacitated", "r": "/ˌɪnkəˈpæsɪteɪtɪd/", "s": "Tania was <b>incapacitated<\/b> after the accident and had to stay in bed for weeks.", "sr": "", "t": "Tania không hoạt động được sau tai nạn, phải nằm giường mấy tuần."}}, {"en": "my back went", "ipa": "/maɪ ˈbæk went/", "pos": "phr", "vi": "(lưng) bị sái, bị “khóa”", "zh": {"w": "閃到腰", "r": "shǎn dào yāo", "s": "我在除草時<b>閃到腰<\/b>。", "sr": "Wǒ zài chúcǎo shí shǎn dào yāo.", "t": "Đang nhổ cỏ tôi bị trẹo lưng."}, "th": {"w": "หลังเคล็ด", "r": "lǎng khlét", "s": "ถอนหญ้าจน<b>หลังเคล็ด<\/b>", "sr": "thɔ̌ɔn yâa jon lǎng khlét", "t": "Nhổ cỏ đến sái lưng."}, "de": {"w": "der Hexenschuss", "r": "", "s": "Beim Unkrautjäten bekam ich einen <b>Hexenschuss<\/b>.", "sr": "", "t": "Đang nhổ cỏ tôi bị sái lưng."}, "enx": {"w": "my back went", "r": "/maɪ ˈbæk went/", "s": "I was weeding the garden when suddenly <b>my back went<\/b>.", "sr": "", "t": "Đang nhổ cỏ vườn thì tự dưng lưng tôi bị sái."}}]}], "confuse": [{"t": "Scar, bump, flesh wound", "words": ["scar", "bump", "flesh wound", "stitches"], "x": "<b>scar<\/b>: sẹo (còn lại sau khi lành); <b>bump<\/b>: cục u do va đập; <i>bruise<\/i>: vết bầm; <b>flesh wound<\/b>: vết thương ngoài da; <b>stitches<\/b>: mũi khâu – <i>have stitches / have the stitches out<\/i>."}, {"t": "Swollen, rub, pierce", "words": ["swollen", "rub", "pierce"], "x": "<b>swollen<\/b>: sưng (phân từ của <i>swell<\/i>); <b>rub<\/b>: cọ xát (giày cọ → phồng rộp); <b>pierce<\/b>: đâm xuyên (<i>pierced ears<\/i>: tai xỏ lỗ)."}, {"t": "Sustain, multiple injuries, incapacitated", "words": ["sustain", "multiple injuries", "incapacitated"], "x": "<b>sustain / suffer an injury<\/b> (văn báo chí) = <i>get injured<\/i>. <b>multiple injuries<\/b>: đa chấn thương. <b>incapacitated<\/b>: mất khả năng hoạt động (tạm thời)."}, {"t": "Pull a muscle, dislocate, slipped disc, my back went", "words": ["pull a muscle", "dislocate", "slipped disc", "my back went"], "x": "<b>pull a muscle<\/b>: căng cơ; <b>dislocate<\/b>: trật khớp; <i>sprain<\/i>: bong gân; <i>fracture<\/i>: rạn/gãy xương. <b>slipped disc<\/b>: thoát vị đĩa đệm; <b>my back went<\/b> (khẩu ngữ): lưng đột nhiên sái."}, {"t": "Sharp pain, agony, cramp", "words": ["sharp pain", "agony", "cramp"], "x": "<b>sharp pain<\/b>: đau nhói (≠ <i>dull pain / ache<\/i>: đau âm ỉ); <b>in agony<\/b>: đau đớn tột độ; <b>cramp<\/b>: chuột rút (BrE không mạo từ: <i>get cramp<\/i>; AmE <i>a cramp<\/i>)."}, {"t": "Check, recurring, lame", "words": ["check", "recurring", "lame"], "x": "<b>check the flow of blood<\/b>: chặn dòng máu (nghĩa “kìm hãm” của <i>check<\/i>). <b>recurring<\/b>: tái đi tái lại. <b>lame<\/b>: què (với người hơi cũ; nghĩa bóng: <i>a lame excuse<\/i> – lời bào chữa yếu ớt)."}], "grammar": {"en": {"t": "Kể chuyện tai nạn: was V-ing when… / had V3 / while / as", "lvl": "B1–B2", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>Past continuous + <b>when<\/b> + past simple<\/td><td>I <b>was weeding<\/b> the garden <b>when<\/b> my back <b>went<\/b>.<\/td><\/tr>\n<tr><td><b>While / As<\/b> + past continuous<\/td><td><b>As<\/b> he <b>was turning<\/b>, he twisted his knee.<\/td><\/tr>\n<tr><td>Past perfect (đã xảy ra trước)<\/td><td>He realised he <b>had broken<\/b> his wrist.<\/td><\/tr>\n<tr><td>Past perfect continuous<\/td><td>She <b>had been running<\/b> for an hour when she got cramp.<\/td><\/tr><\/table>\n<p><i>when<\/i> + hành động ngắn xen vào; <i>while/as<\/i> + hành động đang diễn ra.<\/p>"}, "zh": {"t": "正在…的時候 / …時，突然…", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>我<b>正在<\/b>除草<b>的時候<\/b>，<b>突然<\/b>閃到腰。<\/td><td>Tôi đang nhổ cỏ thì bỗng sái lưng.<\/td><\/tr>\n<tr><td>他跑步<b>時<\/b>腿<b>突然<\/b>抽筋了。<\/td><td>Anh ấy đang chạy thì bỗng chuột rút.<\/td><\/tr>\n<tr><td>下樓<b>的時候<\/b>不小心摔倒了。<\/td><td>Lúc xuống cầu thang vô ý bị ngã.<\/td><\/tr><\/table>\n<p><b>…的時候<\/b> (khẩu ngữ) = <b>…時<\/b> (viết, gọn). <b>突然<\/b> đứng trước động từ.<\/p>"}, "th": {"t": "ตอนที่…จู่ ๆ ก็… (đang lúc… thì bỗng…)", "lvl": "A2 · Bước 72", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>ตอนที่<\/b>ถอนหญ้า <b>จู่ ๆ<\/b> หลัง<b>ก็<\/b>เคล็ด<\/td><td>Lúc nhổ cỏ, bỗng dưng lưng bị sái.<\/td><\/tr>\n<tr><td><b>ขณะที่<\/b>ว่ายน้ำ ขา<b>ก็<\/b>เป็นตะคริว<\/td><td>Trong khi bơi, chân bị chuột rút.<\/td><\/tr>\n<tr><td>เดินอยู่ดี ๆ <b>ก็<\/b>ล้ม<\/td><td>Đang đi bình thường thì ngã.<\/td><\/tr><\/table>\n<p><b>ตอนที่<\/b> (khẩu ngữ) / <b>ขณะที่<\/b> (trang trọng): trong lúc. <b>…อยู่ดี ๆ ก็…<\/b>: đang yên đang lành thì…<\/p>"}, "de": {"t": "als vs. wenn (quá khứ)", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Liên từ<\/th><th>Dùng khi<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>als<\/b><\/td><td>một lần trong quá khứ<\/td><td><b>Als<\/b> ich fünf war, fiel ich vom Fahrrad.<\/td><\/tr>\n<tr><td><b>wenn<\/b><\/td><td>nhiều lần (mỗi khi) / hiện tại, tương lai<\/td><td><b>Wenn<\/b> ich schwimme, bekomme ich oft einen Krampf.<\/td><\/tr>\n<tr><td><b>während<\/b><\/td><td>trong khi<\/td><td><b>Während<\/b> er lief, verletzte er sich.<\/td><\/tr><\/table>\n<p>Cả ba đẩy động từ chia về <b>cuối<\/b> mệnh đề phụ.<\/p>"}}, "exercises": {"en": [["I was weeding the garden when my back went.", "Tôi đang nhổ cỏ thì lưng bị sái."], ["As he was turning, he twisted his knee.", "Lúc xoay người anh ấy trẹo gối."], ["She had been running for an hour when she got cramp.", "Cô ấy đã chạy một tiếng thì bị chuột rút."], ["The cut needed twelve stitches.", "Vết cắt phải khâu mười hai mũi."], ["I still have a scar on my knee.", "Tôi vẫn còn sẹo ở đầu gối."], ["He got a bump on the head.", "Anh ấy bị u đầu."], ["His face was swollen.", "Mặt anh ấy sưng."], ["It's only a flesh wound.", "Chỉ là vết thương ngoài da."], ["He sustained a serious injury.", "Anh ấy bị chấn thương nặng."], ["You may have concussion.", "Bạn có thể bị chấn động não."], ["She dislocated her elbow.", "Cô ấy bị trật khớp khuỷu tay."], ["He collapsed in agony.", "Anh ấy gục xuống đau đớn."]], "zh": [["我正在除草的時候，突然閃到腰。|Wǒ zhèngzài chúcǎo de shíhou, tūrán shǎn dào yāo.", "Tôi đang nhổ cỏ thì bỗng sái lưng."], ["他跑步時腿突然抽筋了。|Tā pǎobù shí tuǐ tūrán chōujīn le.", "Anh ấy đang chạy thì bỗng chuột rút."], ["下樓的時候不小心摔倒了。|Xià lóu de shíhou bù xiǎoxīn shuāidǎo le.", "Lúc xuống lầu vô ý bị ngã."], ["傷口縫了十二針。|Shāngkǒu féng le shí'èr zhēn.", "Vết thương khâu mười hai mũi."], ["我膝蓋上還有傷疤。|Wǒ xīgài shàng hái yǒu shāngbā.", "Đầu gối tôi vẫn còn sẹo."], ["他臉都腫了。|Tā liǎn dōu zhǒng le.", "Mặt anh ấy sưng cả lên."], ["新鞋磨腳。|Xīn xié mó jiǎo.", "Giày mới cọ chân."], ["只是皮肉傷。|Zhǐshì píròu shāng.", "Chỉ là vết thương ngoài da."], ["頭被撞可能腦震盪。|Tóu bèi zhuàng kěnéng nǎozhèndàng.", "Bị đập đầu có thể chấn động não."], ["她手肘脫臼了。|Tā shǒuzhǒu tuōjiù le.", "Cô ấy trật khớp khuỷu tay."], ["他背部一陣刺痛。|Tā bèibù yí zhèn cìtòng.", "Lưng anh ấy nhói một cơn."], ["他一條腿瘸了。|Tā yì tiáo tuǐ qué le.", "Anh ấy què một chân."]], "th": [["ตอนที่ถอนหญ้า จู่ ๆ หลังก็เคล็ด|tɔɔn-thîi thɔ̌ɔn yâa jùu jùu lǎng gɔ̂ɔ khlét", "Lúc nhổ cỏ, bỗng dưng lưng bị sái."], ["ขณะที่ว่ายน้ำ ขาก็เป็นตะคริว|khà-nà-thîi wâai-náam khǎa gɔ̂ɔ pen tà-khriw", "Trong khi bơi, chân bị chuột rút."], ["เดินอยู่ดี ๆ ก็ล้ม|dəən yùu dii dii gɔ̂ɔ lóm", "Đang đi bình thường thì ngã."], ["แผลต้องเย็บสิบสองเข็ม|phlɛ̌ɛ tɔ̂ng yép sìp-sɔ̌ɔng khěm", "Vết thương phải khâu mười hai mũi."], ["ยังมีแผลเป็นที่เข่า|yang mii phlɛ̌ɛ pen thîi khào", "Vẫn còn sẹo ở đầu gối."], ["หน้าบวม|nâa buam", "Mặt sưng."], ["รองเท้าใหม่กัดส้นเท้า|rɔɔng-tháao mài gàt sôn-tháao", "Giày mới cọ gót chân."], ["แค่แผลตื้น ๆ|khɛ̂ɛ phlɛ̌ɛ tʉ̂ʉn tʉ̂ʉn", "Chỉ là vết thương nông."], ["เขาพันแผลเพื่อห้ามเลือด|khǎo phan phlɛ̌ɛ phʉ̂a hâam lʉ̂at", "Anh ấy băng vết thương để cầm máu."], ["หกล้มจนข้อศอกเคลื่อน|hòk lóm jon khɔ̂ɔ-sɔ̀ɔk khlʉ̂an", "Ngã đến trật khớp khuỷu tay."], ["รู้สึกปวดแปลบที่หลัง|rúu-sʉ̀k pùat plɛ̀ɛp thîi lǎng", "Thấy đau nhói ở lưng."], ["หลังอุบัติเหตุขาเป๋|lǎng ù-bàt-tì-hèet khǎa pěe", "Sau tai nạn bị què chân."]], "de": [["Als ich fünf war, fiel ich vom Fahrrad.", "Năm tuổi tôi bị ngã xe đạp."], ["Wenn ich schwimme, bekomme ich oft einen Krampf.", "Mỗi khi bơi tôi hay bị chuột rút."], ["Während er lief, verletzte er sich.", "Trong lúc chạy anh ấy bị thương."], ["Die Wunde wurde mit zwölf Stichen genäht.", "Vết thương được khâu mười hai mũi."], ["Ich habe eine Narbe am Knie.", "Tôi có sẹo ở đầu gối."], ["Er hat eine Beule am Kopf.", "Anh ấy bị u đầu."], ["Sein Gesicht war geschwollen.", "Mặt anh ấy sưng."], ["Es ist nur eine Fleischwunde.", "Chỉ là vết thương ngoài da."], ["Er hat vielleicht eine Gehirnerschütterung.", "Anh ấy có thể bị chấn động não."], ["Sie hat einen Bandscheibenvorfall.", "Cô ấy bị thoát vị đĩa đệm."], ["Er spürte einen stechenden Schmerz.", "Anh ấy thấy đau nhói."], ["Beim Unkrautjäten bekam ich einen Hexenschuss.", "Đang nhổ cỏ tôi bị sái lưng."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
