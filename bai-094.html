@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 94 – Du lịch hàng không và đường biển (2/3): Chuyến bay và tàu biển</title>
+<meta name="claude:search" content="Bài học từ vựng Du lịch hàng không và đường biển (2/3): Chuyến bay và tàu biển với khoảng 19 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 94, "title": "Du lịch hàng không và đường biển (2/3): Chuyến bay và tàu biển", "en_title": "Air & Sea Travel · 2/3", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 2 (Air & Sea Travel). Ví dụ, giải thích và bài tập được viết mới.", "review": [92, 93]}, "sections": [{"title": "Chuyến bay", "words": [{"en": "cabin crew", "ipa": "/ˈkæbɪn kruː/", "pos": "n", "vi": "phi hành đoàn (tiếp viên)", "zh": {"w": "空服員 (機組人員)", "r": "kōngfúyuán", "s": "<b>空服員<\/b>幫乘客穿救生衣。", "sr": "Kōngfúyuán bāng chéngkè chuān jiùshēngyī.", "t": "Tiếp viên giúp hành khách mặc áo phao."}, "th": {"w": "ลูกเรือ", "r": "lûuk-rʉa", "s": "<b>ลูกเรือ<\/b>ช่วยผู้โดยสารใส่เสื้อชูชีพ", "sr": "lûuk-rʉa chûay phûu-dooi-sǎan sài sʉ̂a chuu-chîip", "t": "Tiếp viên giúp khách mặc áo phao."}, "de": {"w": "die Flugbegleiter (Pl.) (Kabinenpersonal)", "r": "", "s": "Das <b>Kabinenpersonal<\/b> half den Passagieren.", "sr": "", "t": "Tiếp viên giúp hành khách."}, "enx": {"w": "cabin crew", "r": "/ˈkæbɪn kruː/", "s": "The <b>cabin crew<\/b> helped the passengers put on their life jackets.", "sr": "", "t": "Tiếp viên giúp hành khách mặc áo phao."}}, {"en": "in-flight", "ipa": "/ˌɪn ˈflaɪt/", "pos": "adj", "vi": "trên chuyến bay", "zh": {"w": "機上", "r": "jī shàng", "s": "她不看<b>機上<\/b>娛樂，寧願睡覺。", "sr": "Tā bú kàn jī shàng yúlè, nìngyuàn shuìjiào.", "t": "Cô ấy thà ngủ chứ không xem giải trí trên máy bay."}, "th": {"w": "บนเครื่อง", "r": "bon khrʉ̂ang", "s": "เธอนอนแทนดูความบันเทิง<b>บนเครื่อง<\/b>", "sr": "thəə nɔɔn thɛɛn duu khwaam ban-thəəng bon khrʉ̂ang", "t": "Cô ấy ngủ thay vì xem giải trí trên máy bay."}, "de": {"w": "Bord- (das Bordprogramm)", "r": "", "s": "Sie schlief, statt das <b>Bordprogramm<\/b> zu sehen.", "sr": "", "t": "Cô ấy ngủ thay vì xem chương trình trên máy bay."}, "enx": {"w": "in-flight", "r": "/ˌɪn ˈflaɪt/", "s": "Julia preferred to sleep rather than watch the <b>in-flight<\/b> entertainment.", "sr": "", "t": "Julia thích ngủ hơn xem chương trình giải trí trên chuyến bay."}}, {"en": "upgraded", "ipa": "/ʌpˈɡreɪdɪd/", "pos": "adj", "vi": "được nâng hạng", "zh": {"w": "升等", "r": "shēngděng", "s": "我被<b>升等<\/b>到商務艙。", "sr": "Wǒ bèi shēngděng dào shāngwùcāng.", "t": "Tôi được nâng lên hạng thương gia."}, "th": {"w": "อัปเกรด", "r": "áp-grèet", "s": "ฉันได้<b>อัปเกรด<\/b>เป็นชั้นธุรกิจ", "sr": "chǎn dâi áp-grèet pen chán thú-rá-gìt", "t": "Tôi được nâng hạng thương gia."}, "de": {"w": "hochgestuft", "r": "", "s": "Ich wurde in die Businessclass <b>hochgestuft<\/b>.", "sr": "", "t": "Tôi được nâng hạng thương gia."}, "enx": {"w": "upgraded", "r": "/ʌpˈɡreɪdɪd/", "s": "When I flew to Cape Town, I was <b>upgraded<\/b> to business class.", "sr": "", "t": "Khi bay tới Cape Town, tôi được nâng lên hạng thương gia."}}, {"en": "turbulence", "ipa": "/ˈtɜːbjələns/", "pos": "n", "vi": "nhiễu động (không khí)", "zh": {"w": "亂流", "r": "luànliú", "s": "飛機遇到強烈<b>亂流<\/b>。", "sr": "Fēijī yù dào qiángliè luànliú.", "t": "Máy bay gặp nhiễu động mạnh."}, "th": {"w": "หลุมอากาศ (อากาศแปรปรวน)", "r": "lǔm aa-gàat", "s": "เครื่องตก<b>หลุมอากาศ<\/b>", "sr": "khrʉ̂ang tòk lǔm aa-gàat", "t": "Máy bay rơi vào ổ gà không khí."}, "de": {"w": "die Turbulenzen (Pl.)", "r": "", "s": "Das Flugzeug geriet in <b>Turbulenzen<\/b>.", "sr": "", "t": "Máy bay gặp nhiễu động."}, "enx": {"w": "turbulence", "r": "/ˈtɜːbjələns/", "s": "The aircraft experienced severe <b>turbulence<\/b> during the final approach.", "sr": "", "t": "Máy bay gặp nhiễu động mạnh khi chuẩn bị hạ cánh."}}, {"en": "visibility", "ipa": "/ˌvɪzəˈbɪləti/", "pos": "n", "vi": "tầm nhìn", "zh": {"w": "能見度", "r": "néngjiàndù", "s": "<b>能見度<\/b>太低，飛機轉降。", "sr": "Néngjiàndù tài dī, fēijī zhuǎnjiàng.", "t": "Tầm nhìn quá thấp, máy bay hạ cánh nơi khác."}, "th": {"w": "ทัศนวิสัย", "r": "thát-sà-ná-wí-sǎi", "s": "<b>ทัศนวิสัย<\/b>ไม่ดี", "sr": "thát-sà-ná-wí-sǎi mâi dii", "t": "Tầm nhìn kém."}, "de": {"w": "die Sicht", "r": "", "s": "Wegen schlechter <b>Sicht<\/b> landete er woanders.", "sr": "", "t": "Vì tầm nhìn kém, anh ấy hạ cánh nơi khác."}, "enx": {"w": "visibility", "r": "/ˌvɪzəˈbɪləti/", "s": "Poor <b>visibility<\/b> led the pilot to land at an alternative airport.", "sr": "", "t": "Tầm nhìn kém khiến phi công hạ cánh ở sân bay khác."}}, {"en": "sound barrier", "ipa": "/ˈsaʊnd ˌbæriə/", "pos": "n", "vi": "bức tường âm thanh", "zh": {"w": "音障", "r": "yīnzhàng", "s": "協和號突破了<b>音障<\/b>。", "sr": "Xiéhé hào tūpò le yīnzhàng.", "t": "Concorde đã vượt bức tường âm thanh."}, "th": {"w": "กำแพงเสียง", "r": "gam-phɛɛng sǐang", "s": "คองคอร์ดทะลุ<b>กำแพงเสียง<\/b>", "sr": "khɔɔng-khɔ̀ɔt thá-lú gam-phɛɛng sǐang", "t": "Concorde phá bức tường âm thanh."}, "de": {"w": "die Schallmauer", "r": "", "s": "Die Concorde durchbrach die <b>Schallmauer<\/b>.", "sr": "", "t": "Concorde phá bức tường âm thanh."}, "enx": {"w": "sound barrier", "r": "/ˈsaʊnd ˌbæriə/", "s": "Concorde was the only commercial plane to have broken the <b>sound barrier<\/b>.", "sr": "", "t": "Concorde là máy bay thương mại duy nhất phá được bức tường âm thanh."}}, {"en": "hijack", "ipa": "/ˈhaɪdʒæk/", "pos": "v", "vi": "cướp (máy bay)", "zh": {"w": "劫機 (劫持)", "r": "jiéchí", "s": "那架飛機被<b>劫持<\/b>了。", "sr": "Nà jià fēijī bèi jiéchí le.", "t": "Chiếc máy bay đó bị cướp."}, "th": {"w": "จี้ (จี้เครื่องบิน)", "r": "jîi khrʉ̂ang-bin", "s": "เครื่องบินถูก<b>จี้<\/b>", "sr": "khrʉ̂ang-bin thùuk jîi", "t": "Máy bay bị cướp."}, "de": {"w": "entführen", "r": "", "s": "Das Flugzeug wurde entführt (<b>entführen<\/b>).", "sr": "", "t": "Máy bay bị cướp."}, "enx": {"w": "hijack", "r": "/ˈhaɪdʒæk/", "s": "I've just heard that my plane might have been <b>hijack<\/b>ed.", "sr": "", "t": "Tôi vừa nghe tin máy bay của mình có thể đã bị cướp."}}, {"en": "extinguish", "ipa": "/ɪkˈstɪŋɡwɪʃ/", "pos": "v", "vi": "dập tắt", "zh": {"w": "熄滅", "r": "xīmiè", "s": "請<b>熄滅<\/b>香菸。", "sr": "Qǐng xīmiè xiāngyān.", "t": "Xin dập tắt thuốc lá."}, "th": {"w": "ดับ", "r": "dàp", "s": "กรุณา<b>ดับ<\/b>บุหรี่", "sr": "gà-rú-naa dàp bù-rìi", "t": "Xin dập thuốc lá."}, "de": {"w": "löschen (ausmachen)", "r": "", "s": "Bitte machen Sie Ihre Zigaretten aus (<b>ausmachen<\/b>).", "sr": "", "t": "Xin dập tắt thuốc lá."}, "enx": {"w": "extinguish", "r": "/ɪkˈstɪŋɡwɪʃ/", "s": "Passengers are asked to <b>extinguish<\/b> their cigarettes.", "sr": "", "t": "Hành khách được yêu cầu dập tắt thuốc lá."}}, {"en": "detained", "ipa": "/dɪˈteɪnd/", "pos": "adj", "vi": "bị giữ lại, tạm giữ", "zh": {"w": "被扣留", "r": "bèi kòuliú", "s": "我在機場<b>被扣留<\/b>。", "sr": "Wǒ zài jīchǎng bèi kòuliú.", "t": "Tôi bị giữ lại ở sân bay."}, "th": {"w": "ถูกกักตัว", "r": "thùuk gàk tua", "s": "ฉัน<b>ถูกกักตัว<\/b>ที่สนามบิน", "sr": "chǎn thùuk gàk tua thîi sà-nǎam-bin", "t": "Tôi bị giữ lại ở sân bay."}, "de": {"w": "festgehalten", "r": "", "s": "Ich wurde am Flughafen <b>festgehalten<\/b>.", "sr": "", "t": "Tôi bị giữ lại ở sân bay."}, "enx": {"w": "detained", "r": "/dɪˈteɪnd/", "s": "I was <b>detained<\/b> by officials at the airport because I was carrying fresh food.", "sr": "", "t": "Tôi bị nhân viên sân bay giữ lại vì mang thực phẩm tươi."}}, {"en": "miss a connection", "ipa": "/ˌmɪs ə kəˈnekʃn/", "pos": "phr", "vi": "lỡ chuyến nối", "zh": {"w": "錯過轉機", "r": "cuòguò zhuǎnjī", "s": "班機延誤會<b>錯過轉機<\/b>嗎？", "sr": "Bānjī yánwù huì cuòguò zhuǎnjī ma?", "t": "Chuyến bay trễ có lỡ chuyến nối không?"}, "th": {"w": "ตกเครื่องต่อ", "r": "tòk khrʉ̂ang tɔ̀ɔ", "s": "ถ้าล่าช้าจะ<b>ตกเครื่องต่อ<\/b>ไหม", "sr": "thâa lâa-cháa jà tòk khrʉ̂ang tɔ̀ɔ mǎi", "t": "Nếu trễ có lỡ chuyến nối không?"}, "de": {"w": "den Anschluss verpassen", "r": "", "s": "<b>Verpassen<\/b> wir den Anschluss?", "sr": "", "t": "Ta có lỡ chuyến nối không?"}, "enx": {"w": "miss a connection", "r": "/ˌmɪs ə kəˈnekʃn/", "s": "If our flight is delayed, will we <b>miss a connection<\/b> in Los Angeles?", "sr": "", "t": "Nếu chuyến bay trễ, ta có lỡ chuyến nối ở Los Angeles không?"}}, {"en": "solid ground", "ipa": "/ˌsɒlɪd ˈɡraʊnd/", "pos": "n", "vi": "đất liền vững chãi", "zh": {"w": "腳踏實地", "r": "jiǎo tà shí dì", "s": "她喜歡<b>腳踏實地<\/b>，不愛坐飛機。", "sr": "Tā xǐhuān jiǎo tà shí dì, bú ài zuò fēijī.", "t": "Cô ấy thích đứng trên mặt đất, không thích bay."}, "th": {"w": "พื้นดิน", "r": "phʉ́ʉn-din", "s": "เธอชอบอยู่บน<b>พื้นดิน<\/b>มากกว่า", "sr": "thəə chɔ̂ɔp yùu bon phʉ́ʉn-din mâak gwàa", "t": "Cô ấy thích ở trên mặt đất hơn."}, "de": {"w": "fester Boden", "r": "", "s": "Sie bleibt lieber auf festem Boden (<b>fester Boden<\/b>).", "sr": "", "t": "Cô ấy thích ở trên mặt đất hơn."}, "enx": {"w": "solid ground", "r": "/ˌsɒlɪd ˈɡraʊnd/", "s": "My sister hates flying – she likes to keep both feet on <b>solid ground<\/b>.", "sr": "", "t": "Chị tôi ghét đi máy bay – thích đứng vững trên mặt đất."}}]}, {"title": "Tàu biển", "words": [{"en": "voyage", "ipa": "/ˈvɔɪɪdʒ/", "pos": "n", "vi": "chuyến hải hành", "zh": {"w": "航行 (航程)", "r": "hángchéng", "s": "海浪大，<b>航程<\/b>花了六小時。", "sr": "Hǎilàng dà, hángchéng huā le liù xiǎoshí.", "t": "Sóng lớn, chuyến đi mất sáu tiếng."}, "th": {"w": "การเดินทางทางเรือ", "r": "gaan dəən-thaang thaang rʉa", "s": "<b>การเดินทางทางเรือ<\/b>ใช้เวลาหกชั่วโมง", "sr": "gaan dəən-thaang thaang rʉa chái wee-laa hòk chûa-moong", "t": "Chuyến đi tàu mất sáu tiếng."}, "de": {"w": "die Seereise", "r": "", "s": "Die <b>Seereise<\/b> dauerte fast sechs Stunden.", "sr": "", "t": "Chuyến hải hành mất gần sáu tiếng."}, "enx": {"w": "voyage", "r": "/ˈvɔɪɪdʒ/", "s": "The sea was so rough that the <b>voyage<\/b> took nearly six hours.", "sr": "", "t": "Biển động đến mức chuyến đi mất gần sáu tiếng."}}, {"en": "disembark", "ipa": "/ˌdɪsɪmˈbɑːk/", "pos": "v", "vi": "xuống tàu/máy bay (≠ embark)", "zh": {"w": "下船", "r": "xià chuán", "s": "船靠岸後乘客<b>下船<\/b>。", "sr": "Chuán kào àn hòu chéngkè xià chuán.", "t": "Tàu cập bến, hành khách xuống tàu."}, "th": {"w": "ขึ้นฝั่ง (ลงจากเรือ)", "r": "long jàak rʉa", "s": "ผู้โดยสาร<b>ลงจากเรือ<\/b>", "sr": "phûu-dooi-sǎan long jàak rʉa", "t": "Hành khách xuống tàu."}, "de": {"w": "von Bord (von Bord gehen)", "r": "", "s": "Die Passagiere gingen <b>von Bord<\/b>.", "sr": "", "t": "Hành khách xuống tàu."}, "enx": {"w": "disembark", "r": "/ˌdɪsɪmˈbɑːk/", "s": "Shortly after the boat docked, the passengers <b>disembark<\/b>ed.", "sr": "", "t": "Tàu cập bến ít lâu thì hành khách xuống tàu."}}, {"en": "masts", "ipa": "/mɑːsts/", "pos": "n", "vi": "cột buồm", "zh": {"w": "桅杆", "r": "wéigān", "s": "帆船有三根高<b>桅杆<\/b>。", "sr": "Fānchuán yǒu sān gēn gāo wéigān.", "t": "Thuyền buồm có ba cột buồm cao."}, "th": {"w": "เสากระโดง", "r": "sǎo grà-doong", "s": "เรือใบมี<b>เสากระโดง<\/b>สามต้น", "sr": "rʉa bai mii sǎo grà-doong sǎam tôn", "t": "Thuyền buồm có ba cột buồm."}, "de": {"w": "der Mast, -en", "r": "", "s": "Das Segelschiff hatte drei <b>Masten<\/b>.", "sr": "", "t": "Thuyền buồm có ba cột buồm."}, "enx": {"w": "masts", "r": "/mɑːsts/", "s": "The photograph showed a sailing ship with three tall <b>masts<\/b>.", "sr": "", "t": "Bức ảnh chụp chiếc thuyền buồm ba cột cao."}}, {"en": "sinking", "ipa": "/ˈsɪŋkɪŋ/", "pos": "n", "vi": "vụ chìm tàu", "zh": {"w": "沉沒", "r": "chénmò", "s": "鐵達尼號因冰山而<b>沉沒<\/b>。", "sr": "Tiědání hào yīn bīngshān ér chénmò.", "t": "Titanic chìm vì tảng băng."}, "th": {"w": "ล่ม (เรือล่ม)", "r": "rʉa lôm", "s": "เรือไททานิก<b>ล่ม<\/b>เพราะภูเขาน้ำแข็ง", "sr": "rʉa thai-thaa-ník lôm phrɔ́ phuu-khǎo náam-khɛ̌ng", "t": "Titanic chìm vì núi băng."}, "de": {"w": "der Untergang", "r": "", "s": "Der <b>Untergang<\/b> der Titanic wurde durch einen Eisberg verursacht.", "sr": "", "t": "Titanic chìm do tảng băng."}, "enx": {"w": "sinking", "r": "/ˈsɪŋkɪŋ/", "s": "The <b>sinking<\/b> of the Titanic was caused by an iceberg.", "sr": "", "t": "Vụ chìm tàu Titanic do tảng băng trôi gây ra."}}, {"en": "christen", "ipa": "/ˈkrɪsn/", "pos": "v", "vi": "đặt tên (lễ hạ thủy tàu)", "zh": {"w": "命名", "r": "mìngmíng", "s": "為新船<b>命名<\/b>。", "sr": "Wèi xīn chuán mìngmíng.", "t": "Đặt tên cho tàu mới."}, "th": {"w": "ตั้งชื่อ", "r": "tâng chʉ̂ʉ", "s": "<b>ตั้งชื่อ<\/b>เรือลำใหม่", "sr": "tâng chʉ̂ʉ rʉa lam mài", "t": "Đặt tên cho tàu mới."}, "de": {"w": "taufen", "r": "", "s": "Das Schiff wurde auf den Namen Titanic getauft (<b>taufen<\/b>).", "sr": "", "t": "Con tàu được đặt tên Titanic."}, "enx": {"w": "christen", "r": "/ˈkrɪsn/", "s": "\"I <b>christen<\/b> this ship Titanic. May God bless all who sail in her.\"", "sr": "", "t": "“Tôi đặt tên con tàu này là Titanic. Cầu Chúa phù hộ những ai đi trên nó.”"}}, {"en": "at the mercy of", "ipa": "/ət ðə ˈmɜːsi əv/", "pos": "phr", "vi": "phó mặc cho", "zh": {"w": "擺布 (任由…擺布)", "r": "rènyóu … bǎibù", "s": "小船任由風浪<b>擺布<\/b>。", "sr": "Xiǎo chuán rènyóu fēnglàng bǎibù.", "t": "Thuyền nhỏ phó mặc cho sóng gió."}, "th": {"w": "ตามยถากรรม", "r": "taam yá-thǎa-gam", "s": "เรือลอยไป<b>ตามยถากรรม<\/b>", "sr": "rʉa lɔɔy pai taam yá-thǎa-gam", "t": "Thuyền trôi phó mặc số phận."}, "de": {"w": "ausgeliefert", "r": "", "s": "Das Boot war Wind und Wellen <b>ausgeliefert<\/b>.", "sr": "", "t": "Con thuyền phó mặc cho gió và sóng."}, "enx": {"w": "at the mercy of", "r": "/ət ðə ˈmɜːsi əv/", "s": "The small boat drifted helplessly <b>at the mercy of<\/b> the wind and waves.", "sr": "", "t": "Con thuyền nhỏ trôi dạt bất lực, phó mặc cho gió và sóng."}}, {"en": "alert", "ipa": "/əˈlɜːt/", "pos": "v", "vi": "báo động, báo cho", "zh": {"w": "通報", "r": "tōngbào", "s": "我們<b>通報<\/b>了海岸巡防隊。", "sr": "Wǒmen tōngbào le hǎi'àn xúnfángduì.", "t": "Chúng tôi báo cho tuần duyên."}, "th": {"w": "แจ้ง (แจ้งเตือน)", "r": "jɛ̂ɛng", "s": "เรา<b>แจ้ง<\/b>หน่วยยามฝั่ง", "sr": "rao jɛ̂ɛng nùay yaam fàng", "t": "Chúng tôi báo tuần duyên."}, "de": {"w": "alarmieren", "r": "", "s": "Wir <b>alarmierten<\/b> die Küstenwache.", "sr": "", "t": "Chúng tôi báo động cho tuần duyên."}, "enx": {"w": "alert", "r": "/əˈlɜːt/", "s": "We decided to <b>alert<\/b> the coastguard when the yacht was hours late.", "sr": "", "t": "Chúng tôi quyết định báo cảnh sát biển khi du thuyền trễ nhiều giờ."}}, {"en": "ensuing", "ipa": "/ɪnˈsjuːɪŋ/", "pos": "adj", "vi": "xảy ra tiếp theo", "zh": {"w": "隨之而來的", "r": "suí zhī ér lái de", "s": "碰撞後<b>隨之而來的<\/b>爆炸傷了兩人。", "sr": "Pèngzhuàng hòu suí zhī ér lái de bàozhà shāng le liǎng rén.", "t": "Vụ nổ sau va chạm làm hai người bị thương."}, "th": {"w": "ที่ตามมา", "r": "thîi taam maa", "s": "ระเบิด<b>ที่ตามมา<\/b>ทำให้บาดเจ็บ", "sr": "rá-bə̀ət thîi taam maa tham-hâi bàat-jèp", "t": "Vụ nổ sau đó gây thương tích."}, "de": {"w": "nachfolgend", "r": "", "s": "Bei der <b>nachfolgenden<\/b> Explosion wurden zwei verletzt.", "sr": "", "t": "Vụ nổ sau đó làm hai người bị thương."}, "enx": {"w": "ensuing", "r": "/ɪnˈsjuːɪŋ/", "s": "After the collision, two seamen were injured in the <b>ensuing<\/b> explosion.", "sr": "", "t": "Sau va chạm, hai thủy thủ bị thương trong vụ nổ tiếp theo."}}]}], "confuse": [{"t": "Cabin crew, in-flight, upgraded", "words": ["cabin crew", "in-flight", "upgraded"], "x": "<b>cabin crew<\/b>: tiếp viên (danh từ tập hợp); <b>in-flight<\/b> meals/entertainment: trên máy bay; <b>be upgraded to<\/b> business class: được nâng hạng."}, {"t": "Turbulence, visibility, sound barrier", "words": ["turbulence", "visibility", "sound barrier"], "x": "<b>turbulence<\/b>: nhiễu động; <b>poor visibility<\/b>: tầm nhìn kém; <b>break the sound barrier<\/b>: vượt bức tường âm thanh."}, {"t": "Hijack, detained, extinguish", "words": ["hijack", "detained", "extinguish"], "x": "<b>hijack<\/b> a plane: cướp máy bay (người: <i>hijacker<\/i>); <b>be detained<\/b>: bị tạm giữ; <b>extinguish<\/b> a cigarette/fire: dập tắt (trang trọng hơn <i>put out<\/i>)."}, {"t": "Miss a connection, solid ground", "words": ["miss a connection", "solid ground"], "x": "<b>miss a connection / connecting flight<\/b>: lỡ chuyến nối; <b>(keep both feet) on solid ground<\/b>: trên đất liền (nghĩa bóng: thực tế)."}, {"t": "Voyage, disembark, masts, christen", "words": ["voyage", "disembark", "masts", "christen"], "x": "<b>voyage<\/b>: chuyến đi biển dài (khác <i>journey, trip, flight<\/i>); <b>disembark<\/b> ≠ <i>embark<\/i>; <b>masts<\/b>: cột buồm; <b>christen<\/b> a ship: đặt tên khi hạ thủy."}, {"t": "Sinking, ensuing, at the mercy of, alert", "words": ["sinking", "ensuing", "at the mercy of", "alert"], "x": "<b>the sinking of<\/b>: vụ chìm; <b>ensuing<\/b> = <i>subsequent<\/i>: tiếp sau đó; <b>at the mercy of<\/b>: phó mặc; <b>alert<\/b> the coastguard: báo động."}], "grammar": {"en": {"t": "Bị động với động từ tường thuật (văn tin tức): It is reported that… / … is believed to…", "lvl": "C1", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>It is reported / believed that<\/b> + mệnh đề<\/td><td><b>It is believed that<\/b> 200 people were on board.<\/td><\/tr>\n<tr><td>S + <b>is said / believed to<\/b> + V<\/td><td>The captain <b>is said to be<\/b> very experienced.<\/td><\/tr>\n<tr><td>S + <b>is thought to have<\/b> + V3<\/td><td>The plane <b>is thought to have been<\/b> hijacked.<\/td><\/tr>\n<tr><td>S + <b>is reported to be<\/b> + V-ing<\/td><td>Rescuers <b>are reported to be searching<\/b> the area.<\/td><\/tr><\/table>\n<p>Dùng <b>to have + V3<\/b> khi việc xảy ra <b>trước<\/b> lúc tường thuật.<\/p>"}, "zh": {"t": "Bị động trang trọng: 遭(到) / 受到 / 被… (tin tức)", "lvl": "B1–B2", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>班機<b>遭到<\/b>劫持。<\/td><td>Chuyến bay bị cướp.<\/td><\/tr>\n<tr><td>乘客<b>受到<\/b>驚嚇。<\/td><td>Hành khách bị hoảng sợ.<\/td><\/tr>\n<tr><td>船隻<b>遭<\/b>巨浪襲擊。<\/td><td>Con tàu bị sóng lớn tấn công.<\/td><\/tr>\n<tr><td>他<b>被<\/b>海關扣留。<\/td><td>Anh ấy bị hải quan giữ lại.<\/td><\/tr><\/table>\n<p><b>遭(到)<\/b> dùng cho điều bất hạnh; <b>受到<\/b> trung tính (受到歡迎, 受到影響).<\/p>"}, "th": {"t": "Tin tức: มีรายงานว่า / คาดว่า / เชื่อว่า", "lvl": "A2 · Bước 94", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>มีรายงานว่า<\/b>เครื่องบินถูกจี้<\/td><td>Có tin báo máy bay bị cướp.<\/td><\/tr>\n<tr><td><b>คาดว่า<\/b>มีผู้โดยสารสองร้อยคน<\/td><td>Ước tính có 200 hành khách.<\/td><\/tr>\n<tr><td><b>เชื่อว่า<\/b>เรือล่มเพราะพายุ<\/td><td>Người ta tin tàu chìm vì bão.<\/td><\/tr><\/table>"}, "de": {"t": "sollen = nghe nói (tin chưa xác nhận)", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>Das Flugzeug <b>soll<\/b> entführt worden <b>sein<\/b>.<\/td><td>Nghe nói máy bay đã bị cướp.<\/td><\/tr>\n<tr><td>Der Kapitän <b>soll<\/b> sehr erfahren <b>sein<\/b>.<\/td><td>Nghe nói thuyền trưởng rất kinh nghiệm.<\/td><\/tr>\n<tr><td>An Bord <b>sollen<\/b> 200 Menschen gewesen <b>sein<\/b>.<\/td><td>Nghe nói trên tàu có 200 người.<\/td><\/tr><\/table>\n<p>Quá khứ: <b>soll + Partizip II + haben/sein<\/b> (cuối câu).<\/p>"}}, "exercises": {"en": [["It is believed that 200 people were on board.", "Người ta tin rằng có 200 người trên tàu."], ["The plane is thought to have been hijacked.", "Máy bay được cho là đã bị cướp."], ["The captain is said to be very experienced.", "Thuyền trưởng được cho là rất kinh nghiệm."], ["Rescuers are reported to be searching the area.", "Có tin lực lượng cứu hộ đang tìm kiếm khu vực."], ["The cabin crew helped the passengers.", "Tiếp viên giúp hành khách."], ["I was upgraded to business class.", "Tôi được nâng lên hạng thương gia."], ["We experienced severe turbulence.", "Chúng tôi gặp nhiễu động mạnh."], ["Visibility was poor.", "Tầm nhìn kém."], ["We might miss a connection.", "Chúng ta có thể lỡ chuyến nối."], ["The passengers disembarked.", "Hành khách xuống tàu."], ["The boat was at the mercy of the waves.", "Con thuyền phó mặc cho sóng."], ["We alerted the coastguard.", "Chúng tôi báo tuần duyên."]], "zh": [["班機遭到劫持。|Bānjī zāodào jiéchí.", "Chuyến bay bị cướp."], ["乘客受到驚嚇。|Chéngkè shòudào jīngxià.", "Hành khách bị hoảng sợ."], ["船隻遭巨浪襲擊。|Chuánzhī zāo jùlàng xíjí.", "Con tàu bị sóng lớn tấn công."], ["他被海關扣留。|Tā bèi hǎiguān kòuliú.", "Anh ấy bị hải quan giữ lại."], ["空服員幫乘客穿救生衣。|Kōngfúyuán bāng chéngkè chuān jiùshēngyī.", "Tiếp viên giúp khách mặc áo phao."], ["我被升等到商務艙。|Wǒ bèi shēngděng dào shāngwùcāng.", "Tôi được nâng hạng thương gia."], ["飛機遇到亂流。|Fēijī yù dào luànliú.", "Máy bay gặp nhiễu động."], ["能見度太低。|Néngjiàndù tài dī.", "Tầm nhìn quá thấp."], ["請熄滅香菸。|Qǐng xīmiè xiāngyān.", "Xin dập thuốc lá."], ["船靠岸後乘客下船。|Chuán kào àn hòu chéngkè xià chuán.", "Tàu cập bến, khách xuống tàu."], ["鐵達尼號沉沒了。|Tiědání hào chénmò le.", "Titanic đã chìm."], ["小船任由風浪擺布。|Xiǎo chuán rènyóu fēnglàng bǎibù.", "Thuyền nhỏ phó mặc sóng gió."]], "th": [["มีรายงานว่าเครื่องบินถูกจี้|mii raai-ngaan wâa khrʉ̂ang-bin thùuk jîi", "Có tin máy bay bị cướp."], ["คาดว่ามีผู้โดยสารสองร้อยคน|khâat wâa mii phûu-dooi-sǎan sɔ̌ɔng rɔ́ɔy khon", "Ước tính có 200 hành khách."], ["เชื่อว่าเรือล่มเพราะพายุ|chʉ̂a wâa rʉa lôm phrɔ́ phaa-yú", "Người ta tin tàu chìm vì bão."], ["ลูกเรือช่วยผู้โดยสาร|lûuk-rʉa chûay phûu-dooi-sǎan", "Tiếp viên giúp hành khách."], ["ฉันได้อัปเกรดเป็นชั้นธุรกิจ|chǎn dâi áp-grèet pen chán thú-rá-gìt", "Tôi được nâng hạng thương gia."], ["เครื่องตกหลุมอากาศ|khrʉ̂ang tòk lǔm aa-gàat", "Máy bay rơi ổ gà không khí."], ["ทัศนวิสัยไม่ดี|thát-sà-ná-wí-sǎi mâi dii", "Tầm nhìn kém."], ["กรุณาดับบุหรี่|gà-rú-naa dàp bù-rìi", "Xin dập thuốc lá."], ["ฉันถูกกักตัวที่สนามบิน|chǎn thùuk gàk tua thîi sà-nǎam-bin", "Tôi bị giữ lại ở sân bay."], ["ถ้าล่าช้าจะตกเครื่องต่อไหม|thâa lâa-cháa jà tòk khrʉ̂ang tɔ̀ɔ mǎi", "Nếu trễ có lỡ chuyến nối không?"], ["ผู้โดยสารลงจากเรือ|phûu-dooi-sǎan long jàak rʉa", "Hành khách xuống tàu."], ["เราแจ้งหน่วยยามฝั่ง|rao jɛ̂ɛng nùay yaam fàng", "Chúng tôi báo tuần duyên."]], "de": [["Das Flugzeug soll entführt worden sein.", "Nghe nói máy bay đã bị cướp."], ["Der Kapitän soll sehr erfahren sein.", "Nghe nói thuyền trưởng rất kinh nghiệm."], ["An Bord sollen 200 Menschen gewesen sein.", "Nghe nói trên tàu có 200 người."], ["Ich wurde in die Businessclass hochgestuft.", "Tôi được nâng hạng thương gia."], ["Das Flugzeug geriet in Turbulenzen.", "Máy bay gặp nhiễu động."], ["Die Sicht war schlecht.", "Tầm nhìn kém."], ["Die Concorde durchbrach die Schallmauer.", "Concorde phá bức tường âm thanh."], ["Ich wurde am Flughafen festgehalten.", "Tôi bị giữ lại ở sân bay."], ["Verpassen wir den Anschluss?", "Ta có lỡ chuyến nối không?"], ["Die Passagiere gingen von Bord.", "Hành khách xuống tàu."], ["Das Boot war den Wellen ausgeliefert.", "Con thuyền phó mặc cho sóng."], ["Wir alarmierten die Küstenwache.", "Chúng tôi báo động tuần duyên."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
