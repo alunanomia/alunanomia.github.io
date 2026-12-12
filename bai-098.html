@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 98 – Kỳ nghỉ: Lên kế hoạch và tận hưởng</title>
+<meta name="claude:search" content="Bài học từ vựng Kỳ nghỉ: Lên kế hoạch và tận hưởng với khoảng 14 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 98, "title": "Kỳ nghỉ: Lên kế hoạch và tận hưởng", "en_title": "Holidays · Level 3 finale", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 60–61 (Holidays) – chỉ chọn những từ chưa học. Ví dụ, giải thích và bài tập được viết mới.", "review": [96, 97]}, "sections": [{"title": "Lên kế hoạch kỳ nghỉ", "words": [{"en": "set aside", "ipa": "/ˌset əˈsaɪd/", "pos": "v", "vi": "để dành (tiền, thời gian)", "zh": {"w": "存 (存下來)", "r": "cún xiàlái", "s": "她每個月<b>存<\/b>一點錢去旅行。", "sr": "Tā měi ge yuè cún yìdiǎn qián qù lǚxíng.", "t": "Mỗi tháng cô ấy để dành chút tiền đi du lịch."}, "th": {"w": "กัน (กันไว้)", "r": "gan wái", "s": "เธอ<b>กัน<\/b>เงินไว้เที่ยวทุกเดือน", "sr": "thəə gan ngən wái thîaw thúk dʉan", "t": "Mỗi tháng cô ấy để riêng tiền đi chơi."}, "de": {"w": "zurücklegen", "r": "", "s": "Sie legt jeden Monat Geld für den Urlaub zurück (<b>zurücklegen<\/b>).", "sr": "", "t": "Mỗi tháng cô ấy để dành tiền đi nghỉ."}, "enx": {"w": "set aside", "r": "/ˌset əˈsaɪd/", "s": "She tries to <b>set aside<\/b> some money each month for her holidays.", "sr": "", "t": "Mỗi tháng cô ấy cố để dành một ít tiền cho kỳ nghỉ."}}, {"en": "funds", "ipa": "/fʌndz/", "pos": "n", "vi": "tiền bạc, ngân quỹ", "zh": {"w": "資金 (手頭)", "r": "shǒutóu", "s": "今年<b>手頭<\/b>太緊，不能去度假。", "sr": "Jīnnián shǒutóu tài jǐn, bù néng qù dùjià.", "t": "Năm nay túng tiền, không đi nghỉ được."}, "th": {"w": "เงินทุน (งบ)", "r": "ngóp", "s": "ปีนี้<b>งบ<\/b>ไม่พอไปเที่ยว", "sr": "pii níi ngóp mâi phɔɔ pai thîaw", "t": "Năm nay không đủ tiền đi chơi."}, "de": {"w": "die Mittel (Pl.) (Geldmittel)", "r": "", "s": "Unsere <b>Mittel<\/b> reichen dieses Jahr nicht.", "sr": "", "t": "Năm nay tiền không đủ."}, "enx": {"w": "funds", "r": "/fʌndz/", "s": "We can't go on holiday this year – our <b>funds<\/b> are too low.", "sr": "", "t": "Năm nay không đi nghỉ được – tiền nong cạn quá."}}, {"en": "expired", "ipa": "/ɪkˈspaɪəd/", "pos": "adj", "vi": "hết hạn", "zh": {"w": "過期", "r": "guòqī", "s": "我的護照<b>過期<\/b>了。", "sr": "Wǒ de hùzhào guòqī le.", "t": "Hộ chiếu tôi hết hạn rồi."}, "th": {"w": "หมดอายุ", "r": "mòt aa-yú", "s": "พาสปอร์ต<b>หมดอายุ<\/b>แล้ว", "sr": "pháat-sà-pɔ̀ɔt mòt aa-yú lɛ́ɛw", "t": "Hộ chiếu hết hạn rồi."}, "de": {"w": "abgelaufen", "r": "", "s": "Mein Pass ist <b>abgelaufen<\/b>.", "sr": "", "t": "Hộ chiếu tôi hết hạn."}, "enx": {"w": "expired", "r": "/ɪkˈspaɪəd/", "s": "My passport has <b>expired<\/b>, so I'll have to get a new one.", "sr": "", "t": "Hộ chiếu tôi hết hạn rồi, phải làm cái mới."}}, {"en": "shelved", "ipa": "/ʃelvd/", "pos": "adj", "vi": "bị gác lại", "zh": {"w": "擱置", "r": "gēzhì", "s": "旅行計畫只好<b>擱置<\/b>。", "sr": "Lǚxíng jìhuà zhǐhǎo gēzhì.", "t": "Kế hoạch du lịch đành gác lại."}, "th": {"w": "พักไว้ก่อน", "r": "phák wái gɔ̀ɔn", "s": "แผนเที่ยวต้อง<b>พักไว้ก่อน<\/b>", "sr": "phɛ̌ɛn thîaw tɔ̂ng phák wái gɔ̀ɔn", "t": "Kế hoạch đi chơi phải tạm gác."}, "de": {"w": "auf Eis gelegt", "r": "", "s": "Unsere Reisepläne wurden <b>auf Eis gelegt<\/b>.", "sr": "", "t": "Kế hoạch du lịch bị gác lại."}, "enx": {"w": "shelved", "r": "/ʃelvd/", "s": "Our holiday plans had to be <b>shelved<\/b> because of my mother's sudden illness.", "sr": "", "t": "Kế hoạch đi nghỉ phải gác lại vì mẹ tôi đột ngột ốm."}}, {"en": "misleading", "ipa": "/ˌmɪsˈliːdɪŋ/", "pos": "adj", "vi": "gây hiểu lầm", "zh": {"w": "誤導", "r": "wùdǎo", "s": "旅遊手冊常常<b>誤導<\/b>人。", "sr": "Lǚyóu shǒucè chángcháng wùdǎo rén.", "t": "Sách quảng cáo du lịch hay gây hiểu lầm."}, "th": {"w": "ทำให้เข้าใจผิด", "r": "tham-hâi khâo-jai phìt", "s": "โบรชัวร์<b>ทำให้เข้าใจผิด<\/b>", "sr": "broo-chua tham-hâi khâo-jai phìt", "t": "Tờ quảng cáo gây hiểu lầm."}, "de": {"w": "irreführend", "r": "", "s": "Reiseprospekte sind oft <b>irreführend<\/b>.", "sr": "", "t": "Tờ quảng cáo du lịch thường gây hiểu lầm."}, "enx": {"w": "misleading", "r": "/ˌmɪsˈliːdɪŋ/", "s": "Holiday brochures can be very <b>misleading<\/b> about what a resort is really like.", "sr": "", "t": "Tờ quảng cáo du lịch có thể rất gây hiểu lầm về khu nghỉ thật."}}, {"en": "youth hostel", "ipa": "/ˈjuːθ ˌhɒstl/", "pos": "n", "vi": "nhà trọ thanh niên", "zh": {"w": "青年旅館", "r": "qīngnián lǚguǎn", "s": "<b>青年旅館<\/b>很便宜。", "sr": "Qīngnián lǚguǎn hěn piányi.", "t": "Nhà trọ thanh niên rất rẻ."}, "th": {"w": "โฮสเทล", "r": "hoos-then", "s": "พัก<b>โฮสเทล<\/b>ประหยัด", "sr": "phák hoos-then prà-yàt", "t": "Ở hostel tiết kiệm."}, "de": {"w": "die Jugendherberge", "r": "", "s": "<b>Jugendherbergen<\/b> sind günstig.", "sr": "", "t": "Nhà trọ thanh niên rẻ."}, "enx": {"w": "youth hostel", "r": "/ˈjuːθ ˌhɒstl/", "s": "<b>Youth hostels<\/b> are a cheap choice of accommodation when travelling abroad.", "sr": "", "t": "Nhà trọ thanh niên là lựa chọn rẻ khi đi nước ngoài."}}]}, {"title": "Trong kỳ nghỉ", "words": [{"en": "at the seaside", "ipa": "/ət ðə ˈsiːsaɪd/", "pos": "phr", "vi": "ở bờ biển (nghỉ mát)", "zh": {"w": "海邊", "r": "hǎibiān", "s": "小時候我們都在<b>海邊<\/b>過暑假。", "sr": "Xiǎoshíhou wǒmen dōu zài hǎibiān guò shǔjià.", "t": "Hồi nhỏ chúng tôi nghỉ hè ở biển."}, "th": {"w": "ชายทะเล", "r": "chaai thá-lee", "s": "ตอนเด็กไปเที่ยว<b>ชายทะเล<\/b>ทุกปี", "sr": "tɔɔn dèk pai thîaw chaai thá-lee thúk pii", "t": "Hồi nhỏ năm nào cũng đi biển."}, "de": {"w": "am Meer", "r": "", "s": "Als Kinder waren wir im Sommer immer <b>am Meer<\/b>.", "sr": "", "t": "Hồi nhỏ mùa hè chúng tôi luôn ở biển."}, "enx": {"w": "at the seaside", "r": "/ət ðə ˈsiːsaɪd/", "s": "We always spent our summer holidays <b>at the seaside<\/b> when we were children.", "sr": "", "t": "Hồi nhỏ chúng tôi luôn nghỉ hè ở biển."}}, {"en": "sightseers", "ipa": "/ˈsaɪtsiːəz/", "pos": "n", "vi": "khách tham quan", "zh": {"w": "觀光客", "r": "guānguāngkè", "s": "每年有成千上萬的<b>觀光客<\/b>。", "sr": "Měinián yǒu chéng qiān shàng wàn de guānguāngkè.", "t": "Mỗi năm có hàng vạn du khách."}, "th": {"w": "นักท่องเที่ยว (ผู้มาเที่ยวชม)", "r": "nák thɔ̂ng-thîaw", "s": "<b>นักท่องเที่ยว<\/b>นับพันมาที่นี่", "sr": "nák thɔ̂ng-thîaw náp phan maa thîi-nîi", "t": "Hàng nghìn du khách đến đây."}, "de": {"w": "die Schaulustigen (Touristen)", "r": "", "s": "Tausende <b>Touristen<\/b> besuchen den Eiffelturm.", "sr": "", "t": "Hàng nghìn du khách thăm tháp Eiffel."}, "enx": {"w": "sightseers", "r": "/ˈsaɪtsiːəz/", "s": "Thousands of <b>sightseers<\/b> make their way to the Eiffel Tower every year.", "sr": "", "t": "Hàng nghìn du khách đến tháp Eiffel mỗi năm."}}, {"en": "excursion", "ipa": "/ɪkˈskɜːʃn/", "pos": "n", "vi": "chuyến tham quan ngắn", "zh": {"w": "短途旅行 (一日遊)", "r": "yírì yóu", "s": "飯店每週二有<b>一日遊<\/b>。", "sr": "Fàndiàn měi zhōu'èr yǒu yírì yóu.", "t": "Khách sạn có tour trong ngày mỗi thứ Ba."}, "th": {"w": "ทัศนศึกษา (ทริปสั้น)", "r": "thát-sà-ná-sʉ̀k-sǎa", "s": "โรงแรมจัด<b>ทริปสั้น<\/b>ไปเกาะ", "sr": "roong-rɛɛm jàt thríp sân pai gɔ̀", "t": "Khách sạn tổ chức chuyến đi ngắn ra đảo."}, "de": {"w": "der Ausflug, Ausflüge", "r": "", "s": "Das Hotel organisiert einen <b>Ausflug<\/b> zur Insel.", "sr": "", "t": "Khách sạn tổ chức chuyến tham quan ra đảo."}, "enx": {"w": "excursion", "r": "/ɪkˈskɜːʃn/", "s": "The hotel organises an <b>excursion<\/b> to the island every Tuesday.", "sr": "", "t": "Khách sạn tổ chức chuyến tham quan đảo mỗi thứ Ba."}}, {"en": "stopover", "ipa": "/ˈstɒpəʊvə/", "pos": "n", "vi": "điểm dừng chân (giữa chuyến)", "zh": {"w": "中途停留", "r": "zhōngtú tíngliú", "s": "我們在新加坡<b>中途停留<\/b>兩天。", "sr": "Wǒmen zài Xīnjiāpō zhōngtú tíngliú liǎng tiān.", "t": "Chúng tôi dừng chân hai ngày ở Singapore."}, "th": {"w": "แวะพัก", "r": "wɛ́ phák", "s": "<b>แวะพัก<\/b>ที่สิงคโปร์สองวัน", "sr": "wɛ́ phák thîi sǐng-khá-poo sɔ̌ɔng wan", "t": "Dừng nghỉ hai ngày ở Singapore."}, "de": {"w": "der Zwischenstopp", "r": "", "s": "Wir machten einen <b>Zwischenstopp<\/b> in Singapur.", "sr": "", "t": "Chúng tôi dừng chân ở Singapore."}, "enx": {"w": "stopover", "r": "/ˈstɒpəʊvə/", "s": "We had a two-day <b>stopover<\/b> in Singapore on the way to Australia.", "sr": "", "t": "Trên đường đi Úc, chúng tôi dừng chân hai ngày ở Singapore."}}, {"en": "bussed", "ipa": "/bʌst/", "pos": "adj", "vi": "được chở bằng xe buýt", "zh": {"w": "用巴士接送 (接送)", "r": "jiēsòng", "s": "遊客由巴士<b>接送<\/b>。", "sr": "Yóukè yóu bāshì jiēsòng.", "t": "Du khách được xe buýt đưa đón."}, "th": {"w": "รถบัสรับส่ง (รับส่งด้วยรถบัส)", "r": "ráp sòng dûay rót bát", "s": "ผู้ชมมี<b>รถบัสรับส่ง<\/b>", "sr": "phûu-chom mii rót bát ráp sòng", "t": "Khách có xe buýt đưa đón."}, "de": {"w": "mit dem Bus gebracht (gebracht)", "r": "", "s": "Die Besucher werden <b>mit dem Bus gebracht<\/b>.", "sr": "", "t": "Khách được đưa đi bằng xe buýt."}, "enx": {"w": "bussed", "r": "/bʌst/", "s": "Visitors will be <b>bussed<\/b> to and from the art exhibition.", "sr": "", "t": "Khách tham quan được đưa đón bằng xe buýt tới triển lãm."}}, {"en": "make the most of", "ipa": "/ˌmeɪk ðə ˈməʊst əv/", "pos": "phr", "vi": "tận dụng tối đa", "zh": {"w": "充分利用", "r": "chōngfèn lìyòng", "s": "要<b>充分利用<\/b>這次旅行。", "sr": "Yào chōngfèn lìyòng zhè cì lǚxíng.", "t": "Phải tận dụng chuyến đi này."}, "th": {"w": "ให้คุ้ม (ใช้ให้คุ้ม)", "r": "hâi khúm", "s": "ต้องเที่ยว<b>ให้คุ้ม<\/b>", "sr": "tɔ̂ng thîaw hâi khúm", "t": "Phải đi chơi cho đáng."}, "de": {"w": "das Beste daraus machen (das Beste)", "r": "", "s": "Mach das <b>Beste<\/b> aus deiner Reise!", "sr": "", "t": "Hãy tận dụng tối đa chuyến đi!"}, "enx": {"w": "make the most of", "r": "/ˌmeɪk ðə ˈməʊst əv/", "s": "You'll need a tour guide if you want to <b>make the most of<\/b> your trip.", "sr": "", "t": "Muốn tận dụng tối đa chuyến đi thì cần hướng dẫn viên."}}, {"en": "the swing of things", "ipa": "/ðə ˌswɪŋ əv ˈθɪŋz/", "pos": "idiom", "vi": "nhịp sinh hoạt thường ngày", "zh": {"w": "進入狀況", "r": "jìnrù zhuàngkuàng", "s": "長假後很難<b>進入狀況<\/b>。", "sr": "Chángjià hòu hěn nán jìnrù zhuàngkuàng.", "t": "Sau kỳ nghỉ dài khó vào guồng."}, "th": {"w": "เข้าที่เข้าทาง", "r": "khâo thîi khâo thaang", "s": "หลังเที่ยวยาวกลับมา<b>เข้าที่เข้าทาง<\/b>ยาก", "sr": "lǎng thîaw yaao glàp maa khâo thîi khâo thaang yâak", "t": "Sau kỳ nghỉ dài khó vào nếp."}, "de": {"w": "wieder in den Tritt kommen (in den Tritt)", "r": "", "s": "Nach dem Urlaub kommt man schwer wieder <b>in den Tritt<\/b>.", "sr": "", "t": "Sau kỳ nghỉ khó vào guồng lại."}, "enx": {"w": "the swing of things", "r": "/ðə ˌswɪŋ əv ˈθɪŋz/", "s": "It's hard to get back into <b>the swing of things<\/b> after a long holiday.", "sr": "", "t": "Nghỉ dài xong khó quay lại nhịp thường ngày."}}, {"en": "the lion's share", "ipa": "/ðə ˌlaɪənz ˈʃeə/", "pos": "idiom", "vi": "phần lớn nhất", "zh": {"w": "最大的一份 (大部分)", "r": "dà bùfen", "s": "大旅行社拿走了<b>大部分<\/b>利潤。", "sr": "Dà lǚxíngshè ná zǒu le dà bùfen lìrùn.", "t": "Hãng lữ hành lớn lấy phần lớn lợi nhuận."}, "th": {"w": "ส่วนแบ่งก้อนโต", "r": "sùan-bɛ̀ng gɔ̂ɔn too", "s": "บริษัททัวร์ใหญ่ได้<b>ส่วนแบ่งก้อนโต<\/b>", "sr": "bɔɔ-rí-sàt thua yài dâi sùan-bɛ̀ng gɔ̂ɔn too", "t": "Công ty tour lớn được phần to."}, "de": {"w": "der Löwenanteil", "r": "", "s": "Große Reiseveranstalter bekommen den <b>Löwenanteil<\/b>.", "sr": "", "t": "Hãng lữ hành lớn lấy phần lớn nhất."}, "enx": {"w": "the lion's share", "r": "/ðə ˌlaɪənz ˈʃeə/", "s": "It seems to be the big tour operators that take <b>the lion's share<\/b> of the profits.", "sr": "", "t": "Có vẻ các hãng lữ hành lớn ăn phần lớn lợi nhuận."}}]}], "confuse": [{"t": "Set aside, funds, expired", "words": ["set aside", "funds", "expired"], "x": "<b>set aside<\/b> money/time: để dành (= <i>put aside<\/i>); <b>funds<\/b>: tiền quỹ (số nhiều); passport <b>expired<\/b>: hết hạn (≠ <i>valid<\/i>)."}, {"t": "Shelved, misleading", "words": ["shelved", "misleading"], "x": "<b>be shelved<\/b>: bị gác lại (≠ <i>cancelled<\/i>: hủy hẳn); <b>misleading<\/b>: gây hiểu lầm (động từ <i>mislead<\/i>, quá khứ <i>misled<\/i>)."}, {"t": "Excursion, stopover, sightseers", "words": ["excursion", "stopover", "sightseers"], "x": "<b>excursion<\/b>: chuyến đi ngắn trong ngày; <b>stopover<\/b>: điểm dừng giữa hành trình (khác <i>layover<\/i>: chờ chuyến nối vài giờ); <b>sightseers<\/b>: khách tham quan."}, {"t": "Youth hostel, at the seaside, bussed", "words": ["youth hostel", "at the seaside", "bussed"], "x": "<b>youth hostel<\/b>: nhà trọ thanh niên; <b>at the seaside<\/b> (BrE) – không nói <s>in the seaside<\/s>; <b>be bussed<\/b>: được chở bằng xe buýt."}, {"t": "Make the most of, the swing of things, the lion's share", "words": ["make the most of", "the swing of things", "the lion's share"], "x": "<b>make the most of<\/b>: tận dụng tối đa; <b>get back into the swing of things<\/b>: quay lại guồng; <b>the lion's share<\/b>: phần lớn nhất."}], "grammar": {"en": {"t": "Nói về kế hoạch tương lai: present continuous / going to / will / be planning to", "lvl": "B1–B2", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Dùng khi<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td><b>present continuous<\/b><\/td><td>đã sắp xếp (vé, lịch cụ thể)<\/td><td>We<b>'re flying<\/b> to Bangkok on Friday.<\/td><\/tr>\n<tr><td><b>be going to<\/b><\/td><td>dự định (đã quyết)<\/td><td>I<b>'m going to<\/b> set aside money for a trip.<\/td><\/tr>\n<tr><td><b>will<\/b><\/td><td>quyết định ngay lúc nói / dự đoán<\/td><td>It's raining – I<b>'ll<\/b> take a taxi.<\/td><\/tr>\n<tr><td><b>be planning / hoping to<\/b><\/td><td>kế hoạch chưa chắc<\/td><td>We<b>'re hoping to<\/b> visit Taiwan next year.<\/td><\/tr><\/table>"}, "zh": {"t": "打算 / 準備 / 計畫 / 想 (dự định)", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>我<b>打算<\/b>明年去泰國。<\/td><td>Tôi định năm sau đi Thái.<\/td><\/tr>\n<tr><td>我們<b>準備<\/b>下週出發。<\/td><td>Chúng tôi chuẩn bị tuần sau lên đường.<\/td><\/tr>\n<tr><td>他們<b>計畫<\/b>環遊世界。<\/td><td>Họ lên kế hoạch đi vòng quanh thế giới.<\/td><\/tr>\n<tr><td>我<b>想<\/b>去德國看看。<\/td><td>Tôi muốn đi Đức xem sao.<\/td><\/tr><\/table>"}, "th": {"t": "ว่าจะ / ตั้งใจจะ / มีแผนจะ (dự định)", "lvl": "A2 · Bước 98", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>ปีหน้า<b>ว่าจะ<\/b>ไปไต้หวัน<\/td><td>Năm sau định đi Đài Loan.<\/td><\/tr>\n<tr><td><b>ตั้งใจจะ<\/b>เก็บเงินไปเที่ยว<\/td><td>Quyết tâm để dành tiền đi chơi.<\/td><\/tr>\n<tr><td>เรา<b>มีแผนจะ<\/b>เที่ยวรอบโลก<\/td><td>Chúng tôi có kế hoạch đi vòng quanh thế giới.<\/td><\/tr><\/table>\n<p><b>ว่าจะ<\/b> nhẹ, chưa chắc; <b>ตั้งใจจะ<\/b> quyết tâm; <b>มีแผนจะ<\/b> có kế hoạch rõ.<\/p>"}, "de": {"t": "vorhaben / planen + zu-Infinitiv / Präsens cho tương lai", "lvl": "A2–B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>Am Freitag <b>fliegen<\/b> wir nach Bangkok.<\/td><td>Thứ Sáu chúng tôi bay đi Bangkok.<\/td><\/tr>\n<tr><td>Ich <b>habe vor<\/b>, nächstes Jahr nach Taiwan <b>zu<\/b> reisen.<\/td><td>Tôi định năm sau đi Đài Loan.<\/td><\/tr>\n<tr><td>Wir <b>planen<\/b>, eine Weltreise <b>zu<\/b> machen.<\/td><td>Chúng tôi dự định đi vòng quanh thế giới.<\/td><\/tr><\/table>\n<p>Tiếng Đức hay dùng <b>Präsens + trạng từ thời gian<\/b> cho tương lai, ít dùng <i>werden<\/i>.<\/p>"}}, "exercises": {"en": [["We're flying to Bangkok on Friday.", "Thứ Sáu chúng tôi bay đi Bangkok."], ["I'm going to set aside money for a trip.", "Tôi sẽ để dành tiền cho một chuyến đi."], ["We're hoping to visit Taiwan next year.", "Chúng tôi mong năm sau đi Đài Loan."], ["Our funds are too low this year.", "Năm nay tiền nong cạn quá."], ["My passport has expired.", "Hộ chiếu tôi hết hạn rồi."], ["Our plans had to be shelved.", "Kế hoạch phải gác lại."], ["The brochure was misleading.", "Tờ quảng cáo gây hiểu lầm."], ["We stayed in youth hostels.", "Chúng tôi ở nhà trọ thanh niên."], ["We had a stopover in Singapore.", "Chúng tôi dừng chân ở Singapore."], ["Let's make the most of our holiday.", "Hãy tận dụng tối đa kỳ nghỉ."], ["It's hard to get back into the swing of things.", "Khó quay lại nhịp thường ngày."], ["Big companies take the lion's share.", "Các công ty lớn lấy phần lớn nhất."]], "zh": [["我打算明年去泰國。|Wǒ dǎsuàn míngnián qù Tàiguó.", "Tôi định năm sau đi Thái."], ["我們準備下週出發。|Wǒmen zhǔnbèi xià zhōu chūfā.", "Chúng tôi chuẩn bị tuần sau lên đường."], ["他們計畫環遊世界。|Tāmen jìhuà huányóu shìjiè.", "Họ dự định đi vòng quanh thế giới."], ["她每個月存一點錢。|Tā měi ge yuè cún yìdiǎn qián.", "Mỗi tháng cô ấy để dành chút tiền."], ["我的護照過期了。|Wǒ de hùzhào guòqī le.", "Hộ chiếu tôi hết hạn rồi."], ["旅行計畫只好擱置。|Lǚxíng jìhuà zhǐhǎo gēzhì.", "Kế hoạch du lịch đành gác lại."], ["旅遊手冊常常誤導人。|Lǚyóu shǒucè chángcháng wùdǎo rén.", "Sách quảng cáo hay gây hiểu lầm."], ["青年旅館很便宜。|Qīngnián lǚguǎn hěn piányi.", "Nhà trọ thanh niên rất rẻ."], ["我們在海邊過暑假。|Wǒmen zài hǎibiān guò shǔjià.", "Chúng tôi nghỉ hè ở biển."], ["我們在新加坡中途停留。|Wǒmen zài Xīnjiāpō zhōngtú tíngliú.", "Chúng tôi dừng chân ở Singapore."], ["要充分利用這次旅行。|Yào chōngfèn lìyòng zhè cì lǚxíng.", "Phải tận dụng chuyến đi."], ["長假後很難進入狀況。|Chángjià hòu hěn nán jìnrù zhuàngkuàng.", "Sau kỳ nghỉ dài khó vào guồng."]], "th": [["ปีหน้าว่าจะไปไต้หวัน|pii nâa wâa jà pai tâi-wǎn", "Năm sau định đi Đài Loan."], ["ตั้งใจจะเก็บเงินไปเที่ยว|tâng-jai jà gèp ngən pai thîaw", "Quyết tâm để dành tiền đi chơi."], ["เรามีแผนจะเที่ยวรอบโลก|rao mii phɛ̌ɛn jà thîaw rɔ̂ɔp lôok", "Chúng tôi có kế hoạch đi vòng quanh thế giới."], ["ปีนี้งบไม่พอ|pii níi ngóp mâi phɔɔ", "Năm nay không đủ tiền."], ["พาสปอร์ตหมดอายุแล้ว|pháat-sà-pɔ̀ɔt mòt aa-yú lɛ́ɛw", "Hộ chiếu hết hạn rồi."], ["แผนเที่ยวต้องพักไว้ก่อน|phɛ̌ɛn thîaw tɔ̂ng phák wái gɔ̀ɔn", "Kế hoạch đi chơi phải tạm gác."], ["โบรชัวร์ทำให้เข้าใจผิด|broo-chua tham-hâi khâo-jai phìt", "Tờ quảng cáo gây hiểu lầm."], ["พักโฮสเทลประหยัด|phák hoos-then prà-yàt", "Ở hostel tiết kiệm."], ["ไปเที่ยวชายทะเล|pai thîaw chaai thá-lee", "Đi chơi biển."], ["แวะพักที่สิงคโปร์|wɛ́ phák thîi sǐng-khá-poo", "Dừng nghỉ ở Singapore."], ["ต้องเที่ยวให้คุ้ม|tɔ̂ng thîaw hâi khúm", "Phải đi chơi cho đáng."], ["บริษัทใหญ่ได้ส่วนแบ่งก้อนโต|bɔɔ-rí-sàt yài dâi sùan-bɛ̀ng gɔ̂ɔn too", "Công ty lớn được phần to."]], "de": [["Am Freitag fliegen wir nach Bangkok.", "Thứ Sáu chúng tôi bay đi Bangkok."], ["Ich habe vor, nach Taiwan zu reisen.", "Tôi định đi Đài Loan."], ["Wir planen, eine Weltreise zu machen.", "Chúng tôi dự định đi vòng quanh thế giới."], ["Sie legt jeden Monat Geld zurück.", "Mỗi tháng cô ấy để dành tiền."], ["Mein Pass ist abgelaufen.", "Hộ chiếu tôi hết hạn."], ["Unsere Pläne wurden auf Eis gelegt.", "Kế hoạch bị gác lại."], ["Reiseprospekte sind oft irreführend.", "Tờ quảng cáo thường gây hiểu lầm."], ["Jugendherbergen sind günstig.", "Nhà trọ thanh niên rẻ."], ["Als Kinder waren wir immer am Meer.", "Hồi nhỏ chúng tôi luôn ở biển."], ["Das Hotel organisiert einen Ausflug.", "Khách sạn tổ chức một chuyến tham quan."], ["Wir machten einen Zwischenstopp in Singapur.", "Chúng tôi dừng chân ở Singapore."], ["Mach das Beste aus deiner Reise!", "Hãy tận dụng tối đa chuyến đi!"]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
