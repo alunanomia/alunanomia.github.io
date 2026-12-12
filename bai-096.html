@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 96 – Lái xe (1/2): Xe cộ và đường sá</title>
+<meta name="claude:search" content="Bài học từ vựng Lái xe (1/2): Xe cộ và đường sá với khoảng 25 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 96, "title": "Lái xe (1/2): Xe cộ và đường sá", "en_title": "Motoring · 1/2", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 73 (Motoring). Ví dụ, giải thích và bài tập được viết mới.", "review": [94, 95]}, "sections": [{"title": "Chiếc xe", "words": [{"en": "bodywork", "ipa": "/ˈbɒdiwɜːk/", "pos": "n", "vi": "thân vỏ xe", "zh": {"w": "車身", "r": "chēshēn", "s": "<b>車身<\/b>都生鏽了。", "sr": "Chēshēn dōu shēng xiù le.", "t": "Thân xe gỉ hết rồi."}, "th": {"w": "ตัวถัง", "r": "tua-thǎng", "s": "<b>ตัวถัง<\/b>รถขึ้นสนิม", "sr": "tua-thǎng rót khʉ̂n sà-nǐm", "t": "Thân xe bị gỉ."}, "de": {"w": "die Karosserie", "r": "", "s": "Die <b>Karosserie<\/b> ist völlig verrostet.", "sr": "", "t": "Thân xe gỉ sét hoàn toàn."}, "enx": {"w": "bodywork", "r": "/ˈbɒdiwɜːk/", "s": "The engine is fine, but most of the <b>bodywork<\/b> has been eaten away by rust.", "sr": "", "t": "Máy vẫn tốt nhưng phần lớn thân vỏ đã bị gỉ ăn mòn."}}, {"en": "scrap", "ipa": "/skræp/", "pos": "n", "vi": "phế liệu", "zh": {"w": "廢鐵", "r": "fèitiě", "s": "我的車只能當<b>廢鐵<\/b>賣。", "sr": "Wǒ de chē zhǐ néng dāng fèitiě mài.", "t": "Xe tôi chỉ bán được như sắt vụn."}, "th": {"w": "เศษเหล็ก", "r": "sèet lèk", "s": "รถเก่าจนขายได้แค่<b>เศษเหล็ก<\/b>", "sr": "rót gào jon khǎai dâi khɛ̂ɛ sèet lèk", "t": "Xe cũ đến mức chỉ bán sắt vụn."}, "de": {"w": "der Schrott", "r": "", "s": "Ich konnte das Auto nur als <b>Schrott<\/b> verkaufen.", "sr": "", "t": "Tôi chỉ bán được xe làm sắt vụn."}, "enx": {"w": "scrap", "r": "/skræp/", "s": "My car was so old that I could only sell it for <b>scrap<\/b>.", "sr": "", "t": "Xe tôi cũ đến mức chỉ bán được làm phế liệu."}}, {"en": "clutch", "ipa": "/klʌtʃ/", "pos": "n", "vi": "côn (ly hợp)", "zh": {"w": "離合器", "r": "líhéqì", "s": "要慢慢放開<b>離合器<\/b>。", "sr": "Yào mànmàn fàngkāi líhéqì.", "t": "Phải nhả côn từ từ."}, "th": {"w": "คลัตช์", "r": "khlát", "s": "ต้องปล่อย<b>คลัตช์<\/b>ช้า ๆ", "sr": "tɔ̂ng plɔ̀y khlát cháa cháa", "t": "Phải nhả côn từ từ."}, "de": {"w": "die Kupplung", "r": "", "s": "Lass die <b>Kupplung<\/b> langsam kommen.", "sr": "", "t": "Nhả côn từ từ."}, "enx": {"w": "clutch", "r": "/klʌtʃ/", "s": "In order not to jerk the car, you must release the <b>clutch<\/b> gently.", "sr": "", "t": "Để xe không giật, phải nhả côn từ từ."}}, {"en": "flat tyre", "ipa": "/ˌflæt ˈtaɪə/", "pos": "n", "vi": "lốp xẹp", "zh": {"w": "爆胎 (輪胎沒氣)", "r": "bàotāi", "s": "車子<b>爆胎<\/b>了。", "sr": "Chēzi bàotāi le.", "t": "Xe bị nổ lốp."}, "th": {"w": "ยางแบน", "r": "yaang bɛɛn", "s": "รถ<b>ยางแบน<\/b>", "sr": "rót yaang bɛɛn", "t": "Xe bị xẹp lốp."}, "de": {"w": "der Platten", "r": "", "s": "Wir hatten einen <b>Platten<\/b>.", "sr": "", "t": "Chúng tôi bị xẹp lốp."}, "enx": {"w": "flat tyre", "r": "/ˌflæt ˈtaɪə/", "s": "The car had a <b>flat tyre<\/b>, so we had to change the wheel.", "sr": "", "t": "Xe bị xẹp lốp nên chúng tôi phải thay bánh."}}, {"en": "reliable", "ipa": "/rɪˈlaɪəbl/", "pos": "adj", "vi": "đáng tin cậy, bền bỉ", "zh": {"w": "可靠", "r": "kěkào", "s": "我的車很<b>可靠<\/b>。", "sr": "Wǒ de chē hěn kěkào.", "t": "Xe tôi rất đáng tin."}, "th": {"w": "ไว้ใจได้ (ทนทาน)", "r": "thon-thaan", "s": "รถเก่าแต่<b>ทนทาน<\/b>", "sr": "rót gào tɛ̀ɛ thon-thaan", "t": "Xe cũ nhưng bền."}, "de": {"w": "zuverlässig", "r": "", "s": "Mein Auto ist alt, aber <b>zuverlässig<\/b>.", "sr": "", "t": "Xe tôi cũ nhưng bền."}, "enx": {"w": "reliable", "r": "/rɪˈlaɪəbl/", "s": "My car is old but very <b>reliable<\/b> – it has never broken down.", "sr": "", "t": "Xe tôi cũ nhưng rất bền – chưa từng hỏng."}}, {"en": "filling station", "ipa": "/ˈfɪlɪŋ ˌsteɪʃn/", "pos": "n", "vi": "trạm xăng", "zh": {"w": "加油站", "r": "jiāyóuzhàn", "s": "我在找<b>加油站<\/b>。", "sr": "Wǒ zài zhǎo jiāyóuzhàn.", "t": "Tôi đang tìm trạm xăng."}, "th": {"w": "ปั๊มน้ำมัน", "r": "pám náam-man", "s": "หา<b>ปั๊มน้ำมัน<\/b>", "sr": "hǎa pám náam-man", "t": "Tìm trạm xăng."}, "de": {"w": "die Tankstelle", "r": "", "s": "Ich suchte eine <b>Tankstelle<\/b>.", "sr": "", "t": "Tôi tìm trạm xăng."}, "enx": {"w": "filling station", "r": "/ˈfɪlɪŋ ˌsteɪʃn/", "s": "I was running low on petrol, so I started looking for a <b>filling station<\/b>.", "sr": "", "t": "Sắp hết xăng nên tôi bắt đầu tìm trạm xăng."}}, {"en": "on impulse", "ipa": "/ɒn ˈɪmpʌls/", "pos": "phr", "vi": "bốc đồng, theo hứng", "zh": {"w": "一時衝動", "r": "yìshí chōngdòng", "s": "他<b>一時衝動<\/b>買了車。", "sr": "Tā yìshí chōngdòng mǎi le chē.", "t": "Anh ấy bốc đồng mua xe."}, "th": {"w": "ตามอารมณ์", "r": "taam aa-rom", "s": "เขาซื้อรถ<b>ตามอารมณ์<\/b>", "sr": "khǎo sʉ́ʉ rót taam aa-rom", "t": "Anh ấy mua xe theo hứng."}, "de": {"w": "aus einer Laune heraus (Laune)", "r": "", "s": "Er kaufte das Auto <b>aus einer Laune heraus<\/b>.", "sr": "", "t": "Anh ấy mua xe theo hứng."}, "enx": {"w": "on impulse", "r": "/ɒn ˈɪmpʌls/", "s": "Fred bought his new car <b>on impulse<\/b>, without thinking.", "sr": "", "t": "Fred mua xe mới theo hứng, chẳng suy nghĩ."}}, {"en": "boast", "ipa": "/bəʊst/", "pos": "v", "vi": "khoe khoang", "zh": {"w": "炫耀", "r": "xuànyào", "s": "他常<b>炫耀<\/b>他的名車。", "sr": "Tā cháng xuànyào tā de míngchē.", "t": "Anh ta hay khoe xe xịn."}, "th": {"w": "คุยโว (อวด)", "r": "ùat", "s": "เขาชอบ<b>อวด<\/b>รถแพง", "sr": "khǎo chɔ̂ɔp ùat rót phɛɛng", "t": "Anh ta thích khoe xe đắt."}, "de": {"w": "prahlen", "r": "", "s": "Er <b>prahlt<\/b> oft mit seinem Auto.", "sr": "", "t": "Anh ta hay khoe xe."}, "enx": {"w": "boast", "r": "/bəʊst/", "s": "He often <b>boasts<\/b> about his expensive car.", "sr": "", "t": "Anh ta hay khoe chiếc xe đắt tiền."}}]}, {"title": "Trên đường", "words": [{"en": "set out", "ipa": "/ˌset ˈaʊt/", "pos": "v", "vi": "khởi hành", "zh": {"w": "出發", "r": "chūfā", "s": "我們天亮就<b>出發<\/b>。", "sr": "Wǒmen tiānliàng jiù chūfā.", "t": "Trời sáng là chúng tôi xuất phát."}, "th": {"w": "ออกเดินทาง", "r": "ɔ̀ɔk dəən-thaang", "s": "เราต้อง<b>ออกเดินทาง<\/b>ตอนเช้ามืด", "sr": "rao tɔ̂ng ɔ̀ɔk dəən-thaang tɔɔn cháo mʉ̂ʉt", "t": "Phải khởi hành lúc tờ mờ sáng."}, "de": {"w": "aufbrechen", "r": "", "s": "Wir müssen im Morgengrauen <b>aufbrechen<\/b>.", "sr": "", "t": "Ta phải khởi hành lúc rạng sáng."}, "enx": {"w": "set out", "r": "/ˌset ˈaʊt/", "s": "To beat the holiday traffic, we'll have to <b>set out<\/b> at dawn.", "sr": "", "t": "Để tránh kẹt xe dịp lễ, ta phải khởi hành lúc bình minh."}}, {"en": "hard shoulder", "ipa": "/ˌhɑːd ˈʃəʊldə/", "pos": "n", "vi": "làn dừng khẩn cấp (đường cao tốc)", "zh": {"w": "路肩", "r": "lùjiān", "s": "除非緊急，不可停在<b>路肩<\/b>。", "sr": "Chúfēi jǐnjí, bù kě tíng zài lùjiān.", "t": "Trừ khẩn cấp, không được đỗ ở lề đường."}, "th": {"w": "ไหล่ทาง", "r": "lài thaang", "s": "ห้ามจอด<b>ไหล่ทาง<\/b>", "sr": "hâam jɔ̀ɔt lài thaang", "t": "Cấm đỗ ở lề đường."}, "de": {"w": "der Standstreifen", "r": "", "s": "Auf dem <b>Standstreifen<\/b> darf man nicht parken.", "sr": "", "t": "Không được đỗ ở làn khẩn cấp."}, "enx": {"w": "hard shoulder", "r": "/ˌhɑːd ˈʃəʊldə/", "s": "You're not supposed to park on the <b>hard shoulder<\/b> except in an emergency.", "sr": "", "t": "Không được đỗ ở làn khẩn cấp trừ trường hợp khẩn cấp."}}, {"en": "oncoming", "ipa": "/ˈɒnkʌmɪŋ/", "pos": "adj", "vi": "(xe) đi ngược chiều tới", "zh": {"w": "對向", "r": "duìxiàng", "s": "<b>對向<\/b>車的燈很刺眼。", "sr": "Duìxiàng chē de dēng hěn cìyǎn.", "t": "Đèn xe ngược chiều rất chói."}, "th": {"w": "สวนมา", "r": "sǔan maa", "s": "ไฟรถที่<b>สวนมา<\/b>แยงตา", "sr": "fai rót thîi sǔan maa yɛɛng taa", "t": "Đèn xe ngược chiều chói mắt."}, "de": {"w": "entgegenkommend", "r": "", "s": "Die Scheinwerfer der <b>entgegenkommenden<\/b> Autos blendeten mich.", "sr": "", "t": "Đèn xe ngược chiều làm tôi lóa."}, "enx": {"w": "oncoming", "r": "/ˈɒnkʌmɪŋ/", "s": "The lights of the <b>oncoming<\/b> cars almost blinded me.", "sr": "", "t": "Đèn xe ngược chiều gần như làm tôi lóa mắt."}}, {"en": "dazzling", "ipa": "/ˈdæzlɪŋ/", "pos": "adj", "vi": "chói lóa", "zh": {"w": "刺眼", "r": "cìyǎn", "s": "車燈太<b>刺眼<\/b>了。", "sr": "Chēdēng tài cìyǎn le.", "t": "Đèn xe chói quá."}, "th": {"w": "แสบตา (จ้า)", "r": "jâa", "s": "ไฟหน้ารถ<b>จ้า<\/b>มาก", "sr": "fai nâa rót jâa mâak", "t": "Đèn pha chói lắm."}, "de": {"w": "blendend", "r": "", "s": "Das Licht war <b>blendend<\/b> hell.", "sr": "", "t": "Ánh đèn chói lóa."}, "enx": {"w": "dazzling", "r": "/ˈdæzlɪŋ/", "s": "The headlights were so <b>dazzling<\/b> that the cyclist had to stop.", "sr": "", "t": "Đèn pha chói đến mức người đi xe đạp phải dừng lại."}}, {"en": "swerve", "ipa": "/swɜːv/", "pos": "v", "vi": "ngoặt gấp (để tránh)", "zh": {"w": "急轉 (急轉彎)", "r": "jí zhuǎnwān", "s": "司機<b>急轉彎<\/b>避開小狗。", "sr": "Sījī jí zhuǎnwān bìkāi xiǎogǒu.", "t": "Tài xế ngoặt gấp tránh con chó."}, "th": {"w": "หักหลบ", "r": "hàk lòp", "s": "คนขับ<b>หักหลบ<\/b>หมา", "sr": "khon khàp hàk lòp mǎa", "t": "Tài xế bẻ lái tránh chó."}, "de": {"w": "ausweichen", "r": "", "s": "Der Fahrer musste dem Hund <b>ausweichen<\/b>.", "sr": "", "t": "Tài xế phải ngoặt tránh con chó."}, "enx": {"w": "swerve", "r": "/swɜːv/", "s": "The driver had to <b>swerve<\/b> to avoid hitting the dog.", "sr": "", "t": "Tài xế phải ngoặt gấp để tránh con chó."}}, {"en": "a hair's breadth", "ipa": "/ə ˌheəz ˈbredθ/", "pos": "idiom", "vi": "suýt soát, trong gang tấc", "zh": {"w": "千鈞一髮 (差一點)", "r": "chà yìdiǎn", "s": "那輛車<b>差一點<\/b>撞到我們。", "sr": "Nà liàng chē chà yìdiǎn zhuàng dào wǒmen.", "t": "Chiếc xe suýt đâm chúng tôi."}, "th": {"w": "เฉียดฉิว", "r": "chìat chǐw", "s": "รถ<b>เฉียดฉิว<\/b>ไปนิดเดียว", "sr": "rót chìat chǐw pai nít diaw", "t": "Xe sượt qua trong gang tấc."}, "de": {"w": "um Haaresbreite", "r": "", "s": "Das Auto verfehlte uns <b>um Haaresbreite<\/b>.", "sr": "", "t": "Chiếc xe suýt đâm trúng chúng tôi."}, "enx": {"w": "a hair's breadth", "r": "/ə ˌheəz ˈbredθ/", "s": "The speeding car missed us by <b>a hair's breadth<\/b>.", "sr": "", "t": "Chiếc xe phóng nhanh suýt nữa đâm chúng tôi."}}, {"en": "run over", "ipa": "/ˌrʌn ˈəʊvə/", "pos": "v", "vi": "cán phải", "zh": {"w": "輾過", "r": "niǎn guò", "s": "他開車<b>輾過<\/b>一隻狐狸。", "sr": "Tā kāichē niǎn guò yì zhī húli.", "t": "Anh ấy lái xe cán qua con cáo."}, "th": {"w": "ทับ (รถทับ)", "r": "rót tháp", "s": "<b>รถทับ<\/b>สุนัขจิ้งจอก", "sr": "rót tháp sù-nák jîng-jɔ̀ɔk", "t": "Xe cán con cáo."}, "de": {"w": "überfahren", "r": "", "s": "Er hat einen Fuchs <b>überfahren<\/b>.", "sr": "", "t": "Anh ấy cán phải con cáo."}, "enx": {"w": "run over", "r": "/ˌrʌn ˈəʊvə/", "s": "The motorist must have <b>run over<\/b> the fox without noticing.", "sr": "", "t": "Tài xế chắc đã cán phải con cáo mà không biết."}}, {"en": "ditch", "ipa": "/dɪtʃ/", "pos": "n", "vi": "mương, rãnh", "zh": {"w": "水溝", "r": "shuǐgōu", "s": "車子滑進<b>水溝<\/b>。", "sr": "Chēzi huá jìn shuǐgōu.", "t": "Xe trượt xuống mương."}, "th": {"w": "คู (ร่องน้ำ)", "r": "khuu", "s": "รถไถลลง<b>คู<\/b>", "sr": "rót thà-lǎi long khuu", "t": "Xe trượt xuống mương."}, "de": {"w": "der Graben", "r": "", "s": "Das Auto rutschte in den <b>Graben<\/b>.", "sr": "", "t": "Xe trượt xuống mương."}, "enx": {"w": "ditch", "r": "/dɪtʃ/", "s": "The car skidded off the road into a <b>ditch<\/b> full of muddy water.", "sr": "", "t": "Xe trượt khỏi đường rơi xuống mương nước bùn."}}, {"en": "take risks", "ipa": "/ˌteɪk ˈrɪsks/", "pos": "phr", "vi": "liều lĩnh, mạo hiểm", "zh": {"w": "冒險", "r": "màoxiǎn", "s": "夜間開車別<b>冒險<\/b>。", "sr": "Yèjiān kāichē bié màoxiǎn.", "t": "Lái đêm đừng mạo hiểm."}, "th": {"w": "เสี่ยง", "r": "sìang", "s": "ขับกลางคืนอย่า<b>เสี่ยง<\/b>", "sr": "khàp glaang khʉʉn yàa sìang", "t": "Lái đêm đừng liều."}, "de": {"w": "etwas riskieren (riskieren)", "r": "", "s": "Nachts sollte man nichts <b>riskieren<\/b>.", "sr": "", "t": "Ban đêm đừng liều."}, "enx": {"w": "take risks", "r": "/ˌteɪk ˈrɪsks/", "s": "When you're driving at night, you shouldn't <b>take risks<\/b>.", "sr": "", "t": "Lái xe ban đêm không nên liều lĩnh."}}, {"en": "stretch our legs", "ipa": "/ˌstretʃ aʊə ˈleɡz/", "pos": "phr", "vi": "duỗi chân, đi lại cho đỡ mỏi", "zh": {"w": "活動筋骨 (伸伸腿)", "r": "shēnshen tuǐ", "s": "停下來<b>伸伸腿<\/b>吧。", "sr": "Tíng xiàlái shēnshen tuǐ ba.", "t": "Dừng lại duỗi chân chút đi."}, "th": {"w": "ยืดเส้นยืดสาย", "r": "yʉ̂ʉt sên yʉ̂ʉt sǎai", "s": "จอดพัก<b>ยืดเส้นยืดสาย<\/b>หน่อย", "sr": "jɔ̀ɔt phák yʉ̂ʉt sên yʉ̂ʉt sǎai nɔ̀y", "t": "Dừng nghỉ vươn vai chút."}, "de": {"w": "sich die Beine vertreten (die Beine)", "r": "", "s": "Lass uns anhalten und die Beine <b>vertreten<\/b>.", "sr": "", "t": "Dừng lại duỗi chân chút."}, "enx": {"w": "stretch our legs", "r": "/ˌstretʃ aʊə ˈleɡz/", "s": "We've been driving for ages – can we stop and <b>stretch our legs<\/b>?", "sr": "", "t": "Lái mãi rồi – dừng lại duỗi chân chút được không?"}}]}, {"title": "Luật và chi phí", "words": [{"en": "learner driver", "ipa": "/ˌlɜːnə ˈdraɪvə/", "pos": "n", "vi": "người tập lái", "zh": {"w": "學員 (學開車的人)", "r": "xué kāichē de rén", "s": "<b>學開車的人<\/b>要有人陪同。", "sr": "Xué kāichē de rén yào yǒu rén péitóng.", "t": "Người tập lái phải có người đi kèm."}, "th": {"w": "ผู้หัดขับ", "r": "phûu hàt khàp", "s": "<b>ผู้หัดขับ<\/b>ต้องมีคนนั่งไปด้วย", "sr": "phûu hàt khàp tɔ̂ng mii khon nâng pai dûay", "t": "Người tập lái phải có người ngồi cùng."}, "de": {"w": "der Fahrschüler", "r": "", "s": "Ein <b>Fahrschüler<\/b> braucht eine Begleitperson.", "sr": "", "t": "Người tập lái cần người đi kèm."}, "enx": {"w": "learner driver", "r": "/ˌlɜːnə ˈdraɪvə/", "s": "A <b>learner driver<\/b> must be accompanied by a qualified driver.", "sr": "", "t": "Người tập lái phải có tài xế có bằng đi kèm."}}, {"en": "impound", "ipa": "/ɪmˈpaʊnd/", "pos": "v", "vi": "tạm giữ (xe)", "zh": {"w": "拖吊 (扣押)", "r": "tuōdiào", "s": "我的車被<b>拖吊<\/b>了。", "sr": "Wǒ de chē bèi tuōdiào le.", "t": "Xe tôi bị cẩu đi."}, "th": {"w": "ยึด (ยึดรถ)", "r": "yʉ́t rót", "s": "ตำรวจ<b>ยึดรถ<\/b>", "sr": "tam-rùat yʉ́t rót", "t": "Cảnh sát giữ xe."}, "de": {"w": "abschleppen (beschlagnahmen)", "r": "", "s": "Die Polizei hat mein Auto abgeschleppt (<b>abschleppen<\/b>).", "sr": "", "t": "Cảnh sát kéo xe tôi đi."}, "enx": {"w": "impound", "r": "/ɪmˈpaʊnd/", "s": "I parked in a restricted area and the police <b>impound<\/b>ed my car.", "sr": "", "t": "Tôi đỗ ở khu cấm và cảnh sát giữ xe."}}, {"en": "infringe", "ipa": "/ɪnˈfrɪndʒ/", "pos": "v", "vi": "xâm phạm", "zh": {"w": "侵犯", "r": "qīnfàn", "s": "他<b>侵犯<\/b>了我們的權利。", "sr": "Tā qīnfàn le wǒmen de quánlì.", "t": "Anh ta xâm phạm quyền của chúng tôi."}, "th": {"w": "ละเมิด", "r": "lá-mə̂ət", "s": "เขา<b>ละเมิด<\/b>สิทธิ์ของเรา", "sr": "khǎo lá-mə̂ət sìt khɔ̌ɔng rao", "t": "Anh ta xâm phạm quyền chúng tôi."}, "de": {"w": "verletzen (Rechte verletzen)", "r": "", "s": "Er hat unsere Rechte verletzt (<b>verletzen<\/b>).", "sr": "", "t": "Anh ta xâm phạm quyền của chúng tôi."}, "enx": {"w": "infringe", "r": "/ɪnˈfrɪndʒ/", "s": "When he parked in our driveway, he <b>infringe<\/b>d on our property rights.", "sr": "", "t": "Đỗ xe trong lối vào nhà chúng tôi là anh ta xâm phạm quyền sở hữu."}}, {"en": "extent", "ipa": "/ɪkˈstent/", "pos": "n", "vi": "mức độ (thiệt hại)", "zh": {"w": "程度", "r": "chéngdù", "s": "損壞的<b>程度<\/b>很嚴重。", "sr": "Sǔnhuài de chéngdù hěn yánzhòng.", "t": "Mức độ hư hại rất nặng."}, "th": {"w": "ขอบเขต (ความเสียหาย)", "r": "khɔ̀ɔp-khèet", "s": "ขอบเขต<b>ความเสียหาย<\/b>", "sr": "khɔ̀ɔp-khèet khwaam sǐa-hǎai", "t": "Mức độ thiệt hại."}, "de": {"w": "das Ausmaß", "r": "", "s": "Das <b>Ausmaß<\/b> des Schadens war groß.", "sr": "", "t": "Mức độ hư hại lớn."}, "enx": {"w": "extent", "r": "/ɪkˈstent/", "s": "Only a mechanic could appreciate the true <b>extent<\/b> of the damage.", "sr": "", "t": "Chỉ thợ máy mới đánh giá hết mức độ hư hại."}}, {"en": "insurance claim", "ipa": "/ɪnˈʃʊərəns kleɪm/", "pos": "n", "vi": "yêu cầu bồi thường bảo hiểm", "zh": {"w": "保險理賠", "r": "bǎoxiǎn lǐpéi", "s": "他申請<b>保險理賠<\/b>。", "sr": "Tā shēnqǐng bǎoxiǎn lǐpéi.", "t": "Anh ấy xin bồi thường bảo hiểm."}, "th": {"w": "เคลมประกัน", "r": "khleem prà-gan", "s": "เขายื่น<b>เคลมประกัน<\/b>", "sr": "khǎo yʉ̂ʉn khleem prà-gan", "t": "Anh ấy nộp yêu cầu bồi thường."}, "de": {"w": "der Versicherungsanspruch (Schadensmeldung)", "r": "", "s": "Er reichte eine <b>Schadensmeldung<\/b> ein.", "sr": "", "t": "Anh ấy nộp yêu cầu bồi thường."}, "enx": {"w": "insurance claim", "r": "/ɪnˈʃʊərəns kleɪm/", "s": "After the theft of his car, he put in an <b>insurance claim<\/b>.", "sr": "", "t": "Sau khi mất xe, anh ấy nộp yêu cầu bồi thường bảo hiểm."}}, {"en": "talk her into", "ipa": "/ˌtɔːk hər ˈɪntə/", "pos": "v", "vi": "thuyết phục (làm gì)", "zh": {"w": "說服 (勸)", "r": "quàn", "s": "他<b>勸<\/b>她買新車。", "sr": "Tā quàn tā mǎi xīn chē.", "t": "Anh ta khuyên cô ấy mua xe mới."}, "th": {"w": "เกลี้ยกล่อม", "r": "glîa-glɔ̀m", "s": "เขา<b>เกลี้ยกล่อม<\/b>ให้เธอซื้อรถ", "sr": "khǎo glîa-glɔ̀m hâi thəə sʉ́ʉ rót", "t": "Anh ta thuyết phục cô ấy mua xe."}, "de": {"w": "überredete (überreden zu)", "r": "", "s": "Er <b>überredete<\/b> sie zum Kauf.", "sr": "", "t": "Anh ta thuyết phục cô ấy mua."}, "enx": {"w": "talk her into", "r": "/ˌtɔːk hər ˈɪntə/", "s": "The salesman managed to <b>talk her into<\/b> buying a new car.", "sr": "", "t": "Người bán cố dụ cô ấy mua xe mới."}}, {"en": "much less", "ipa": "/ˌmʌtʃ ˈles/", "pos": "phr", "vi": "huống hồ, nói gì đến", "zh": {"w": "更別說", "r": "gèng bié shuō", "s": "二手車都買不起，<b>更別說<\/b>進口車。", "sr": "Èrshǒuchē dōu mǎi bù qǐ, gèng bié shuō jìnkǒuchē.", "t": "Xe cũ còn không mua nổi, nói gì xe nhập."}, "th": {"w": "นับประสาอะไรกับ", "r": "náp prà-sǎa a-rai gàp", "s": "รถมือสองยังซื้อไม่ไหว <b>นับประสาอะไรกับ<\/b>รถนอก", "sr": "rót mʉʉ sɔ̌ɔng yang sʉ́ʉ mâi wǎi náp prà-sǎa a-rai gàp rót nɔ̂ɔk", "t": "Xe cũ còn không mua nổi, huống gì xe ngoại."}, "de": {"w": "geschweige denn", "r": "", "s": "Wir können uns kein Gebrauchtes leisten, <b>geschweige denn<\/b> ein neues.", "sr": "", "t": "Xe cũ còn không mua nổi, huống hồ xe mới."}, "enx": {"w": "much less", "r": "/ˌmʌtʃ ˈles/", "s": "We can't afford a second-hand car, <b>much less<\/b> an expensive foreign one.", "sr": "", "t": "Xe cũ còn không mua nổi, huống hồ xe ngoại đắt tiền."}}]}], "confuse": [{"t": "Bodywork, clutch, flat tyre, scrap", "words": ["bodywork", "clutch", "flat tyre", "scrap"], "x": "<b>bodywork<\/b>: thân vỏ; <b>clutch<\/b>: côn (<i>brake<\/i>: phanh, <i>accelerator<\/i>: chân ga); <b>flat tyre<\/b> (BrE) = <i>flat tire<\/i>/<i>puncture<\/i>; <b>sell for scrap<\/b>: bán sắt vụn."}, {"t": "Hard shoulder, filling station, ditch", "words": ["hard shoulder", "filling station", "ditch"], "x": "<b>hard shoulder<\/b> (BrE): làn khẩn cấp; <b>filling / petrol station<\/b> = <i>gas station<\/i> (AmE); <b>ditch<\/b>: mương ven đường (khác <i>gutter<\/i>: rãnh thoát nước)."}, {"t": "Oncoming, dazzling, swerve, a hair's breadth", "words": ["oncoming", "dazzling", "swerve", "a hair's breadth"], "x": "<b>oncoming traffic<\/b>: xe ngược chiều; <b>dazzling<\/b> headlights: đèn chói; <b>swerve<\/b>: ngoặt gấp (khác <i>skid<\/i>: trượt bánh); <b>by a hair's breadth<\/b>: trong gang tấc."}, {"t": "Run over, take risks, set out, stretch our legs", "words": ["run over", "take risks", "set out", "stretch our legs"], "x": "<b>run over<\/b>: cán qua (khác <i>run into<\/i>: đâm vào); <b>take risks<\/b> (không nói <s>make risks<\/s>); <b>set out<\/b> = <i>set off<\/i>: khởi hành; <b>stretch one's legs<\/b>: duỗi chân."}, {"t": "Learner driver, impound, infringe, insurance claim", "words": ["learner driver", "impound", "infringe", "insurance claim", "extent"], "x": "<b>learner driver<\/b> (biển L ở Anh); <b>impound<\/b> a car: giữ xe; <b>infringe (on)<\/b> rights: xâm phạm; <b>put in / make an insurance claim<\/b>; <b>the extent of the damage<\/b>: mức độ hư hại."}, {"t": "On impulse, boast, talk into, much less, reliable", "words": ["on impulse", "boast", "talk her into", "much less", "reliable"], "x": "<b>buy on impulse<\/b> (<i>impulse buy<\/i>); <b>boast about/of<\/b>; <b>talk sb into<\/b> ≠ <i>talk sb out of<\/i>; <b>much less<\/b> = <i>let alone<\/i>; <b>reliable<\/b>: bền, đáng tin."}], "grammar": {"en": {"t": "let alone / much less / not to mention (huống hồ, chưa kể)", "lvl": "C1", "html": "\n<table class=\"g\"><tr><th>Cấu trúc<\/th><th>Ví dụ<\/th><\/tr>\n<tr><td>câu phủ định + <b>let alone<\/b> + N/V<\/td><td>I can't afford a bike, <b>let alone<\/b> a car.<\/td><\/tr>\n<tr><td>câu phủ định + <b>much less<\/b><\/td><td>He can't drive, <b>much less<\/b> repair an engine.<\/td><\/tr>\n<tr><td><b>not to mention<\/b> (khẳng định/phủ định)<\/td><td>The car is fast, <b>not to mention<\/b> very economical.<\/td><\/tr>\n<tr><td><b>never mind<\/b> (khẩu ngữ)<\/td><td>I can't park, <b>never mind<\/b> reverse into a space.<\/td><\/tr><\/table>\n<p>Vế sau <i>let alone<\/i> là điều <b>khó hơn/lớn hơn<\/b> vế đầu.<\/p>"}, "zh": {"t": "連…都/也…，更別說… (ngay cả… còn…, huống hồ…)", "lvl": "B1–B2", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>我<b>連<\/b>二手車<b>都<\/b>買不起，<b>更別說<\/b>新車了。<\/td><td>Xe cũ tôi còn không mua nổi, nói gì xe mới.<\/td><\/tr>\n<tr><td>他<b>連<\/b>停車<b>都<\/b>不會，<b>何況<\/b>修車。<\/td><td>Anh ấy đỗ xe còn không biết, huống hồ sửa xe.<\/td><\/tr><\/table>\n<p><b>何況<\/b> trang trọng hơn <b>更別說<\/b>.<\/p>"}, "th": {"t": "…ยัง…ไม่…เลย นับประสาอะไรกับ… / อย่าว่าแต่…", "lvl": "A2 · Bước 96", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>รถมือสอง<b>ยัง<\/b>ซื้อ<b>ไม่<\/b>ไหว <b>นับประสาอะไรกับ<\/b>รถใหม่<\/td><td>Xe cũ còn không mua nổi, huống gì xe mới.<\/td><\/tr>\n<tr><td><b>อย่าว่าแต่<\/b>ซ่อมรถเลย จอดรถยังไม่เป็น<\/td><td>Đừng nói sửa xe, đỗ xe còn chưa biết.<\/td><\/tr><\/table>"}, "de": {"t": "geschweige denn / nicht einmal (huống hồ / thậm chí không)", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>Ich kann mir <b>nicht einmal<\/b> ein Fahrrad leisten, <b>geschweige denn<\/b> ein Auto.<\/td><td>Xe đạp tôi còn không mua nổi, huống hồ ô tô.<\/td><\/tr>\n<tr><td>Er kann <b>nicht einmal<\/b> einparken.<\/td><td>Anh ấy thậm chí không biết đỗ xe.<\/td><\/tr><\/table>\n<p><b>geschweige denn<\/b> chỉ dùng sau câu phủ định.<\/p>"}}, "exercises": {"en": [["I can't afford a bike, let alone a car.", "Xe đạp còn không mua nổi, huống hồ ô tô."], ["He can't drive, much less repair an engine.", "Anh ấy không biết lái, huống hồ sửa máy."], ["The car is fast, not to mention economical.", "Xe chạy nhanh, chưa kể còn tiết kiệm."], ["Most of the bodywork is rusty.", "Phần lớn thân vỏ bị gỉ."], ["I sold the car for scrap.", "Tôi bán xe làm sắt vụn."], ["Release the clutch gently.", "Nhả côn từ từ."], ["We had a flat tyre.", "Chúng tôi bị xẹp lốp."], ["Don't park on the hard shoulder.", "Đừng đỗ ở làn khẩn cấp."], ["He swerved to avoid the dog.", "Anh ấy ngoặt gấp tránh con chó."], ["The car missed us by a hair's breadth.", "Chiếc xe suýt đâm chúng tôi."], ["Let's stop and stretch our legs.", "Dừng lại duỗi chân chút."], ["The police impounded my car.", "Cảnh sát giữ xe tôi."]], "zh": [["我連二手車都買不起，更別說新車了。|Wǒ lián èrshǒuchē dōu mǎi bù qǐ, gèng bié shuō xīn chē le.", "Xe cũ còn không mua nổi, nói gì xe mới."], ["他連停車都不會，何況修車。|Tā lián tíngchē dōu bú huì, hékuàng xiū chē.", "Đỗ xe còn không biết, huống hồ sửa xe."], ["車身都生鏽了。|Chēshēn dōu shēng xiù le.", "Thân xe gỉ hết rồi."], ["要慢慢放開離合器。|Yào mànmàn fàngkāi líhéqì.", "Phải nhả côn từ từ."], ["車子爆胎了。|Chēzi bàotāi le.", "Xe bị nổ lốp."], ["我在找加油站。|Wǒ zài zhǎo jiāyóuzhàn.", "Tôi đang tìm trạm xăng."], ["他一時衝動買了車。|Tā yìshí chōngdòng mǎi le chē.", "Anh ấy bốc đồng mua xe."], ["我們天亮就出發。|Wǒmen tiānliàng jiù chūfā.", "Trời sáng là xuất phát."], ["對向車的燈很刺眼。|Duìxiàng chē de dēng hěn cìyǎn.", "Đèn xe ngược chiều chói mắt."], ["那輛車差一點撞到我們。|Nà liàng chē chà yìdiǎn zhuàng dào wǒmen.", "Chiếc xe suýt đâm chúng tôi."], ["夜間開車別冒險。|Yèjiān kāichē bié màoxiǎn.", "Lái đêm đừng mạo hiểm."], ["我的車被拖吊了。|Wǒ de chē bèi tuōdiào le.", "Xe tôi bị cẩu."]], "th": [["รถมือสองยังซื้อไม่ไหว นับประสาอะไรกับรถใหม่|rót mʉʉ sɔ̌ɔng yang sʉ́ʉ mâi wǎi náp prà-sǎa a-rai gàp rót mài", "Xe cũ còn không mua nổi, huống gì xe mới."], ["อย่าว่าแต่ซ่อมรถเลย จอดรถยังไม่เป็น|yàa wâa tɛ̀ɛ sɔ̂ɔm rót ləəi jɔ̀ɔt rót yang mâi pen", "Đừng nói sửa xe, đỗ xe còn chưa biết."], ["ตัวถังรถขึ้นสนิม|tua-thǎng rót khʉ̂n sà-nǐm", "Thân xe bị gỉ."], ["ต้องปล่อยคลัตช์ช้า ๆ|tɔ̂ng plɔ̀y khlát cháa cháa", "Phải nhả côn từ từ."], ["รถยางแบน|rót yaang bɛɛn", "Xe bị xẹp lốp."], ["หาปั๊มน้ำมัน|hǎa pám náam-man", "Tìm trạm xăng."], ["ห้ามจอดไหล่ทาง|hâam jɔ̀ɔt lài thaang", "Cấm đỗ ở lề đường."], ["คนขับหักหลบหมา|khon khàp hàk lòp mǎa", "Tài xế bẻ lái tránh chó."], ["รถไถลลงคู|rót thà-lǎi long khuu", "Xe trượt xuống mương."], ["ขับกลางคืนอย่าเสี่ยง|khàp glaang khʉʉn yàa sìang", "Lái đêm đừng liều."], ["ตำรวจยึดรถ|tam-rùat yʉ́t rót", "Cảnh sát giữ xe."], ["เขาชอบอวดรถแพง|khǎo chɔ̂ɔp ùat rót phɛɛng", "Anh ta thích khoe xe đắt."]], "de": [["Ich kann mir nicht einmal ein Fahrrad leisten, geschweige denn ein Auto.", "Xe đạp còn không mua nổi, huống hồ ô tô."], ["Er kann nicht einmal einparken.", "Anh ấy thậm chí không biết đỗ xe."], ["Die Karosserie ist verrostet.", "Thân xe bị gỉ."], ["Lass die Kupplung langsam kommen.", "Nhả côn từ từ."], ["Wir hatten einen Platten.", "Chúng tôi bị xẹp lốp."], ["Ich suchte eine Tankstelle.", "Tôi tìm trạm xăng."], ["Wir müssen früh aufbrechen.", "Ta phải khởi hành sớm."], ["Der Fahrer musste ausweichen.", "Tài xế phải ngoặt tránh."], ["Das Auto rutschte in den Graben.", "Xe trượt xuống mương."], ["Er hat einen Fuchs überfahren.", "Anh ấy cán phải con cáo."], ["Ein Fahrschüler braucht eine Begleitperson.", "Người tập lái cần người đi kèm."], ["Er prahlt mit seinem Auto.", "Anh ta khoe xe."]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
