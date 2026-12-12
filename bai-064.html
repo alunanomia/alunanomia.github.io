@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 64 – Bóng đá (1/2)</title>
+<meta name="claude:search" content="Bài học từ vựng Bóng đá (1/2) với khoảng 21 từ, giải thích bằng tiếng Việt. Người học bấm tab để đổi giữa tiếng Anh, tiếng Trung phồn thể, tiếng Thái và tiếng Đức, nghe phát âm, đọc câu ví dụ, học ngữ pháp và làm bài dịch sang tiếng Việt. Giống một trang sổ tay từ vựng đa ngôn ngữ.">
+<style>
+/* VOICE: sổ tay học nhồi, gọn và rõ, như trang từ điển song ngữ in đẹp.
+   IDEA: một trang trong cuốn sổ từ vựng đa ngôn ngữ, mỗi tab là một ngôn ngữ.
+   PICTURE: chính bảng từ là hình; mỗi ngôn ngữ có một màu nhận diện.
+   COLOUR and TYPE: nền giấy trắng ấm, mực xanh đậm, màu theo ngôn ngữ; Be Vietnam Pro + Noto Sans TC/Thai.
+   LAYOUT: cột đơn 980px, thanh tab dính trên cùng, mỗi từ là một hàng hai cột, xuống một cột trên điện thoại. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#14161b);--card:light-dark(#ffffff,#1c1f26);--ink:light-dark(#1b2230,#e8eaef);
+ --muted:light-dark(#5b6476,#a3abbb);--line:light-dark(#e6e3da,#2c313b);--soft:light-dark(#f3f1ea,#22262e);
+ --en:#1f5fbf;--zh:#c2362b;--th:#7a3fb0;--de:#1d7a46;--acc:var(--en);--accsoft:light-dark(#e9f0fb,#1b2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,"Noto Sans TC","Noto Sans Thai",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.count{font-size:13px;font-weight:500;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 18px;border-radius:999px;font:600 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.warn{color:#b3261e}
+@media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
+</style>
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span>Âm thanh:</span>
+    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
+    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="voiceNote"></span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<style>
+.sec{scroll-margin-top:150px}
+.w{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:12px 4px;border-top:1px solid var(--line)}
+.w:first-of-type{border-top:none}
+.head{font-size:19px;font-weight:600;line-height:1.35}
+.head .en{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.rom{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.mean{font-weight:600}
+.ex{margin-top:3px}
+.ex .s{font-size:15.5px}
+.ex .s b{color:var(--acc)}
+.tr{font-size:14px;color:var(--muted)}
+.say{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
+.say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
+.say svg{width:15px;height:15px}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr{filter:blur(6px);user-select:none}
+body.hide .w{cursor:pointer}
+@media(max-width:640px){.w{grid-template-columns:1fr}.head{font-size:18px}}
+</style>
+<section id="vocab"></section>
+
+<style>
+.cf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.cf h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:13.5px;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px}
+.cf p{margin:0;font-size:15px}
+</style>
+<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+
+<style>
+.gram{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:6px 18px 14px}
+.gram h3{margin-top:14px}
+.gram ul{padding-left:20px;margin:6px 0}
+.gram li{margin:3px 0}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}
+table.g th,table.g td{text-align:left;border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{font-size:12.5px;color:var(--muted);border-top:none}
+</style>
+<section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
+
+<style>
+.ex2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex2 .n{color:var(--muted);font-size:13px;margin-right:6px}
+.ex2 details{margin-top:4px}
+.ex2 summary{cursor:pointer;font-size:14px;color:var(--acc);min-height:28px}
+.ex2 .ans{font-weight:600;margin-top:2px}
+</style>
+<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="kicker">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+
+<style>.kicker a{color:var(--acc);text-decoration:none}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pn a{color:var(--acc);text-decoration:none;font-weight:600}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}</style>
+<div class="pn" id="pn"></div>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const D = {"meta": {"num": 64, "title": "Bóng đá (1/2)", "en_title": "Football · 1/2", "level": "Cấp 3 · Mở rộng", "source": "Từ vựng lấy từ sách Vĩnh Bá, Test 47 (Football). Ví dụ, giải thích và bài tập được viết mới.", "review": [62, 63]}, "sections": [{"title": "Trước trận đấu", "words": [{"en": "hot favourite", "ipa": "/ˌhɒt ˈfeɪvərɪt/", "pos": "n", "vi": "ứng cử viên số một (đội được đánh giá cao nhất)", "zh": {"w": "大熱門", "r": "dà rèmén", "s": "今年我們隊是奪冠<b>大熱門<\/b>。", "sr": "Jīnnián wǒmen duì shì duóguàn dà rèmén.", "t": "Năm nay đội ta là ứng viên vô địch số một."}, "th": {"w": "ตัวเต็ง", "r": "tua teng", "s": "ปีนี้ทีมเราเป็น<b>ตัวเต็ง<\/b>", "sr": "pii níi thiim rao pen tua teng", "t": "Năm nay đội ta là ứng viên số một."}, "de": {"w": "der große Favorit", "r": "", "s": "Unser Team ist dieses Jahr der <b>große Favorit<\/b>.", "sr": "", "t": "Năm nay đội ta là ứng viên số một."}, "enx": {"w": "hot favourite", "r": "/ˌhɒt ˈfeɪvərɪt/", "s": "This year our team are the <b>hot favourites<\/b> to win the cup.", "sr": "", "t": "Năm nay đội ta là ứng cử viên số một cho chức vô địch."}}, {"en": "rigorous", "ipa": "/ˈrɪɡərəs/", "pos": "adj", "vi": "nghiêm ngặt, khắt khe", "zh": {"w": "嚴格", "r": "yángé", "s": "教練堅持<b>嚴格<\/b>的訓練。", "sr": "Jiàoliàn jiānchí yángé de xùnliàn.", "t": "Huấn luyện viên kiên quyết tập luyện nghiêm ngặt."}, "th": {"w": "เข้มงวด", "r": "khêm-nguat", "s": "โค้ชให้ซ้อมอย่าง<b>เข้มงวด<\/b>", "sr": "khóot hâi sɔ́ɔm yàang khêm-nguat", "t": "HLV cho tập nghiêm ngặt."}, "de": {"w": "hart (streng)", "r": "", "s": "Der Trainer bestand auf <b>harte<\/b>m Training.", "sr": "", "t": "HLV đòi tập luyện khắt khe."}, "enx": {"w": "rigorous", "r": "/ˈrɪɡərəs/", "s": "The coach insisted on a programme of <b>rigorous<\/b> training before the big match.", "sr": "", "t": "Huấn luyện viên đòi chương trình tập luyện nghiêm ngặt trước trận lớn."}}, {"en": "regain", "ipa": "/rɪˈɡeɪn/", "pos": "v", "vi": "giành lại", "zh": {"w": "奪回", "r": "duóhuí", "s": "球隊努力訓練想<b>奪回<\/b>獎盃。", "sr": "Qiúduì nǔlì xùnliàn xiǎng duóhuí jiǎngbēi.", "t": "Đội tập chăm để giành lại cúp."}, "th": {"w": "ทวงคืน (เอาคืน)", "r": "thuang khʉʉn", "s": "ทีมอยาก<b>ทวงคืน<\/b>ถ้วย", "sr": "thiim yàak thuang khʉʉn thûay", "t": "Đội muốn giành lại cúp."}, "de": {"w": "zurückerobern", "r": "", "s": "Das Team will den Pokal <b>zurückerobern<\/b>.", "sr": "", "t": "Đội muốn giành lại cúp."}, "enx": {"w": "regain", "r": "/rɪˈɡeɪn/", "s": "The team has trained hard so that it can <b>regain<\/b> the trophy.", "sr": "", "t": "Đội đã tập chăm để có thể giành lại chiếc cúp."}}, {"en": "qualify for", "ipa": "/ˈkwɒlɪfaɪ fə/", "pos": "v", "vi": "giành quyền vào (vòng sau)", "zh": {"w": "晉級", "r": "jìnjí", "s": "最近的勝利讓他們<b>晉級<\/b>準決賽。", "sr": "Zuìjìn de shènglì ràng tāmen jìnjí zhǔnjuésài.", "t": "Những trận thắng gần đây đưa họ vào bán kết."}, "th": {"w": "ผ่านเข้ารอบ", "r": "phàan khâo rɔ̂ɔp", "s": "ทีม<b>ผ่านเข้ารอบ<\/b>รองชนะเลิศ", "sr": "thiim phàan khâo rɔ̂ɔp rɔɔng chá-ná-lə̂ət", "t": "Đội vào bán kết."}, "de": {"w": "sich qualifizieren (qualifiziert)", "r": "", "s": "Sie haben sich für das Halbfinale <b>qualifiziert<\/b>.", "sr": "", "t": "Họ giành vé vào bán kết."}, "enx": {"w": "qualify for", "r": "/ˈkwɒlɪfaɪ fə/", "s": "The team's recent wins should help them <b>qualify for<\/b> the semi-finals.", "sr": "", "t": "Những trận thắng gần đây sẽ giúp đội giành vé vào bán kết."}}, {"en": "floodlights", "ipa": "/ˈflʌdlaɪts/", "pos": "n", "vi": "đèn pha sân vận động", "zh": {"w": "照明燈 (探照燈)", "r": "zhàomíngdēng", "s": "晚上比賽開著<b>照明燈<\/b>。", "sr": "Wǎnshang bǐsài kāi zhe zhàomíngdēng.", "t": "Thi đấu buổi tối bật đèn chiếu sáng."}, "th": {"w": "ไฟสปอตไลต์", "r": "fai sà-pɔ́t-lái", "s": "สนามเปิด<b>ไฟสปอตไลต์<\/b>", "sr": "sà-nǎam pə̀ət fai sà-pɔ́t-lái", "t": "Sân bật đèn pha."}, "de": {"w": "das Flutlicht", "r": "", "s": "Das Abendspiel fand unter <b>Flutlicht<\/b> statt.", "sr": "", "t": "Trận buổi tối diễn ra dưới ánh đèn pha."}, "enx": {"w": "floodlights", "r": "/ˈflʌdlaɪts/", "s": "During the evening match the stadium was lit by <b>floodlights<\/b>.", "sr": "", "t": "Trận buổi tối sân vận động được chiếu bằng đèn pha."}}, {"en": "on duty", "ipa": "/ɒn ˈdjuːti/", "pos": "phr", "vi": "đang làm nhiệm vụ (≠ off duty)", "zh": {"w": "值勤", "r": "zhíqín", "s": "比賽時有十二名警察<b>值勤<\/b>。", "sr": "Bǐsài shí yǒu shí'èr míng jǐngchá zhíqín.", "t": "Trong trận có mười hai cảnh sát làm nhiệm vụ."}, "th": {"w": "ปฏิบัติหน้าที่", "r": "pà-tì-bàt nâa-thîi", "s": "ตำรวจสิบสองนาย<b>ปฏิบัติหน้าที่<\/b>", "sr": "tam-rùat sìp-sɔ̌ɔng naai pà-tì-bàt nâa-thîi", "t": "Mười hai cảnh sát làm nhiệm vụ."}, "de": {"w": "im Dienst", "r": "", "s": "Zwölf Polizisten waren <b>im Dienst<\/b>.", "sr": "", "t": "Mười hai cảnh sát làm nhiệm vụ."}, "enx": {"w": "on duty", "r": "/ɒn ˈdjuːti/", "s": "There were twelve police officers <b>on duty<\/b> at the ground during the match.", "sr": "", "t": "Có mười hai cảnh sát làm nhiệm vụ ở sân trong trận đấu."}}]}, {"title": "Trên sân cỏ", "words": [{"en": "commentator", "ipa": "/ˈkɒmənteɪtə/", "pos": "n", "vi": "bình luận viên", "zh": {"w": "球評 (解說員)", "r": "jiěshuōyuán", "s": "比賽很無聊，但<b>解說員<\/b>講得很精彩。", "sr": "Bǐsài hěn wúliáo, dàn jiěshuōyuán jiǎng de hěn jīngcǎi.", "t": "Trận nhạt nhưng bình luận viên nói rất hay."}, "th": {"w": "ผู้บรรยาย (นักพากย์)", "r": "nák phâak", "s": "<b>นักพากย์<\/b>ทำให้เกมสนุก", "sr": "nák phâak tham-hâi geem sà-nùk", "t": "Bình luận viên làm trận đấu vui hơn."}, "de": {"w": "der Kommentator, -en", "r": "", "s": "Der <b>Kommentator<\/b> machte das Spiel spannend.", "sr": "", "t": "Bình luận viên làm trận đấu hấp dẫn."}, "enx": {"w": "commentator", "r": "/ˈkɒmənteɪtə/", "s": "Even though the match was dull, the <b>commentator<\/b> made it sound exciting.", "sr": "", "t": "Dù trận đấu nhạt, bình luận viên vẫn làm nó nghe hấp dẫn."}}, {"en": "send off", "ipa": "/ˌsend ˈɒf/", "pos": "v", "vi": "đuổi khỏi sân (thẻ đỏ)", "zh": {"w": "罰下場 (紅牌)", "r": "fá xià chǎng", "s": "十分鐘內兩名球員被<b>罰下場<\/b>。", "sr": "Shí fēnzhōng nèi liǎng míng qiúyuán bèi fá xià chǎng.", "t": "Trong mười phút hai cầu thủ bị đuổi."}, "th": {"w": "ไล่ออกจากสนาม", "r": "lâi ɔ̀ɔk jàak sà-nǎam", "s": "ผู้เล่นสองคนถูก<b>ไล่ออกจากสนาม<\/b>", "sr": "phûu-lên sɔ̌ɔng khon thùuk lâi ɔ̀ɔk jàak sà-nǎam", "t": "Hai cầu thủ bị đuổi khỏi sân."}, "de": {"w": "vom Platz stellen", "r": "", "s": "Zwei Spieler wurden vom Platz <b>gestellt<\/b>.", "sr": "", "t": "Hai cầu thủ bị đuổi khỏi sân."}, "enx": {"w": "send off", "r": "/ˌsend ˈɒf/", "s": "The referee had to <b>send off<\/b> two players within ten minutes.", "sr": "", "t": "Trọng tài phải đuổi hai cầu thủ chỉ trong mười phút."}}, {"en": "offside", "ipa": "/ˌɒfˈsaɪd/", "pos": "adj", "vi": "việt vị", "zh": {"w": "越位", "r": "yuèwèi", "s": "他的進球因<b>越位<\/b>被判無效。", "sr": "Tā de jìnqiú yīn yuèwèi bèi pàn wúxiào.", "t": "Bàn thắng của anh ấy bị hủy vì việt vị."}, "th": {"w": "ล้ำหน้า", "r": "lám nâa", "s": "ประตูไม่นับเพราะ<b>ล้ำหน้า<\/b>", "sr": "prà-tuu mâi náp phrɔ́ lám nâa", "t": "Bàn thắng không tính vì việt vị."}, "de": {"w": "im Abseits", "r": "", "s": "Er stand <b>im Abseits<\/b>.", "sr": "", "t": "Anh ấy rơi vào thế việt vị."}, "enx": {"w": "offside", "r": "/ˌɒfˈsaɪd/", "s": "Owen's second goal was disallowed because he was <b>offside<\/b>.", "sr": "", "t": "Bàn thứ hai của Owen không được công nhận vì việt vị."}}, {"en": "disallow", "ipa": "/ˌdɪsəˈlaʊ/", "pos": "v", "vi": "không công nhận (bàn thắng)", "zh": {"w": "無效 (判無效)", "r": "pàn wúxiào", "s": "裁判判進球<b>無效<\/b>。", "sr": "Cáipàn pàn jìnqiú wúxiào.", "t": "Trọng tài xử bàn thắng không hợp lệ."}, "th": {"w": "ไม่ให้ประตู", "r": "mâi hâi prà-tuu", "s": "กรรมการ<b>ไม่ให้ประตู<\/b>", "sr": "gam-má-gaan mâi hâi prà-tuu", "t": "Trọng tài không công nhận bàn thắng."}, "de": {"w": "aberkennen", "r": "", "s": "Der Schiedsrichter musste das Tor <b>aberkennen<\/b>.", "sr": "", "t": "Trọng tài không công nhận bàn thắng."}, "enx": {"w": "disallow", "r": "/ˌdɪsəˈlaʊ/", "s": "The referee <b>disallow<\/b>ed the goal because of an earlier foul.", "sr": "", "t": "Trọng tài không công nhận bàn thắng vì một pha phạm lỗi trước đó."}}, {"en": "play on", "ipa": "/ˌpleɪ ˈɒn/", "pos": "v", "vi": "(trọng tài cho) tiếp tục thi đấu", "zh": {"w": "繼續比賽", "r": "jìxù bǐsài", "s": "裁判讓他們<b>繼續比賽<\/b>。", "sr": "Cáipàn ràng tāmen jìxù bǐsài.", "t": "Trọng tài cho họ đá tiếp."}, "th": {"w": "เล่นต่อ", "r": "lên tɔ̀ɔ", "s": "กรรมการให้<b>เล่นต่อ<\/b>", "sr": "gam-má-gaan hâi lên tɔ̀ɔ", "t": "Trọng tài cho chơi tiếp."}, "de": {"w": "weiterspielen", "r": "", "s": "Der Schiedsrichter ließ <b>weiterspielen<\/b>.", "sr": "", "t": "Trọng tài cho đá tiếp."}, "enx": {"w": "play on", "r": "/ˌpleɪ ˈɒn/", "s": "Even though Jones handled the ball, the referee told them to <b>play on<\/b>.", "sr": "", "t": "Dù Jones chạm tay, trọng tài vẫn cho đá tiếp."}}, {"en": "contest", "ipa": "/kənˈtest/", "pos": "v", "vi": "phản đối, khiếu nại (quyết định)", "zh": {"w": "質疑 (抗議)", "r": "zhìyí", "s": "別<b>質疑<\/b>裁判的判決。", "sr": "Bié zhìyí cáipàn de pànjué.", "t": "Đừng phản đối phán quyết của trọng tài."}, "th": {"w": "โต้แย้ง", "r": "tôo-yɛ́ɛng", "s": "อย่า<b>โต้แย้ง<\/b>คำตัดสิน", "sr": "yàa tôo-yɛ́ɛng kham tàt-sǐn", "t": "Đừng phản đối phán quyết."}, "de": {"w": "anfechten", "r": "", "s": "Die Entscheidung sollte man nicht <b>anfechten<\/b>.", "sr": "", "t": "Không nên phản đối quyết định."}, "enx": {"w": "contest", "r": "/kənˈtest/", "s": "I advise you not to <b>contest<\/b> the referee's decision.", "sr": "", "t": "Tôi khuyên bạn đừng phản đối quyết định của trọng tài."}}, {"en": "outclass", "ipa": "/ˌaʊtˈklɑːs/", "pos": "v", "vi": "vượt trội hẳn, áp đảo", "zh": {"w": "壓制 (被完全壓制)", "r": "bèi wánquán yāzhì", "s": "村隊被職業隊完全<b>壓制<\/b>。", "sr": "Cūnduì bèi zhíyèduì wánquán yāzhì.", "t": "Đội làng bị đội chuyên nghiệp áp đảo."}, "th": {"w": "เหนือชั้นกว่า", "r": "nʉ̌a chán gwàa", "s": "ทีมอาชีพ<b>เหนือชั้นกว่า<\/b>มาก", "sr": "thiim aa-chîip nʉ̌a chán gwàa mâak", "t": "Đội chuyên nghiệp vượt trội hẳn."}, "de": {"w": "deklassieren", "r": "", "s": "Die Profis <b>deklassierten<\/b> das Dorfteam.", "sr": "", "t": "Đội chuyên nghiệp áp đảo đội làng."}, "enx": {"w": "outclass", "r": "/ˌaʊtˈklɑːs/", "s": "Our village team was hopelessly <b>outclass<\/b>ed by the professional visitors.", "sr": "", "t": "Đội làng ta bị đội khách chuyên nghiệp áp đảo hoàn toàn."}}, {"en": "come into his own", "ipa": "/ˌkʌm ɪntə jər ˈəʊn/", "pos": "idiom", "vi": "phát huy hết khả năng (come into your own)", "zh": {"w": "漸入佳境", "r": "jiàn rù jiā jìng", "s": "他一開始緊張，後來<b>漸入佳境<\/b>。", "sr": "Tā yì kāishǐ jǐnzhāng, hòulái jiàn rù jiā jìng.", "t": "Ban đầu căng thẳng, sau đó anh ấy vào phong độ."}, "th": {"w": "เข้าฝัก (โชว์ฝีมือเต็มที่)", "r": "khâo fàk", "s": "ตอนหลังเขา<b>เข้าฝัก<\/b>", "sr": "tɔɔn lǎng khǎo khâo fàk", "t": "Về sau anh ấy vào phong độ."}, "de": {"w": "aufblühen", "r": "", "s": "Später <b>blühte<\/b> er richtig auf.", "sr": "", "t": "Về sau anh ấy chơi rất bùng nổ."}, "enx": {"w": "come into his own", "r": "/ˌkʌm ɪntə jər ˈəʊn/", "s": "Give him time and he will <b>come into his own<\/b>.", "sr": "", "t": "Cho anh ấy thời gian, anh ấy sẽ phát huy hết khả năng."}}]}, {"title": "Khán đài", "words": [{"en": "chant", "ipa": "/tʃɑːnt/", "pos": "v", "vi": "hô vang đồng thanh", "zh": {"w": "齊聲高喊", "r": "qíshēng gāohǎn", "s": "觀眾<b>齊聲高喊<\/b>。", "sr": "Guānzhòng qíshēng gāohǎn.", "t": "Khán giả đồng thanh hô."}, "th": {"w": "ตะโกนพร้อมกัน", "r": "tà-koon phrɔ́ɔm gan", "s": "แฟนบอล<b>ตะโกนพร้อมกัน<\/b>", "sr": "fɛɛn-bɔn tà-koon phrɔ́ɔm gan", "t": "Cổ động viên đồng thanh hô."}, "de": {"w": "Sprechchöre anstimmen (skandieren)", "r": "", "s": "Die Fans <b>skandierten<\/b> den Namen.", "sr": "", "t": "Cổ động viên hô vang tên."}, "enx": {"w": "chant", "r": "/tʃɑːnt/", "s": "As they watched the match, the crowd <b>chant<\/b>ed in unison.", "sr": "", "t": "Xem trận đấu, đám đông đồng thanh hô vang."}}, {"en": "hooligan", "ipa": "/ˈhuːlɪɡən/", "pos": "n", "vi": "côn đồ bóng đá", "zh": {"w": "足球流氓", "r": "zúqiú liúmáng", "s": "警方說暴力是一小撮<b>足球流氓<\/b>造成的。", "sr": "Jǐngfāng shuō bàolì shì yì xiǎo cuō zúqiú liúmáng zàochéng de.", "t": "Cảnh sát nói bạo lực do một nhóm côn đồ gây ra."}, "th": {"w": "อันธพาลลูกหนัง", "r": "an-thá-phaan lûuk-nǎng", "s": "ตำรวจโทษ<b>อันธพาลลูกหนัง<\/b>", "sr": "tam-rùat thôot an-thá-phaan lûuk-nǎng", "t": "Cảnh sát đổ lỗi cho côn đồ bóng đá."}, "de": {"w": "der Hooligan, -s", "r": "", "s": "Die Polizei machte <b>Hooligan<\/b>s verantwortlich.", "sr": "", "t": "Cảnh sát quy trách nhiệm cho côn đồ bóng đá."}, "enx": {"w": "hooligan", "r": "/ˈhuːlɪɡən/", "s": "Police blamed a small <b>hooligan<\/b> element in the crowd for the violence.", "sr": "", "t": "Cảnh sát quy bạo lực cho một nhóm nhỏ côn đồ trong đám đông."}}, {"en": "standing ovation", "ipa": "/ˌstændɪŋ əʊˈveɪʃn/", "pos": "n", "vi": "tràng vỗ tay đứng dậy", "zh": {"w": "起立鼓掌", "r": "qǐlì gǔzhǎng", "s": "觀眾<b>起立鼓掌<\/b>。", "sr": "Guānzhòng qǐlì gǔzhǎng.", "t": "Khán giả đứng dậy vỗ tay."}, "th": {"w": "ยืนปรบมือ", "r": "yʉʉn pròp-mʉʉ", "s": "ผู้ชม<b>ยืนปรบมือ<\/b>", "sr": "phûu chom yʉʉn pròp-mʉʉ", "t": "Khán giả đứng vỗ tay."}, "de": {"w": "stehende Ovationen", "r": "", "s": "Das Publikum gab <b>stehende Ovationen<\/b>.", "sr": "", "t": "Khán giả đứng dậy vỗ tay."}, "enx": {"w": "standing ovation", "r": "/ˌstændɪŋ əʊˈveɪʃn/", "s": "As the teams left the pitch, the crowd gave them a <b>standing ovation<\/b>.", "sr": "", "t": "Khi hai đội rời sân, khán giả đứng dậy vỗ tay."}}, {"en": "in low spirits", "ipa": "/ɪn ˌləʊ ˈspɪrɪts/", "pos": "phr", "vi": "buồn bã, tinh thần sa sút (≠ in high spirits)", "zh": {"w": "意志消沉 (垂頭喪氣)", "r": "chuí tóu sàng qì", "s": "輸了球，球隊<b>垂頭喪氣<\/b>地回家。", "sr": "Shū le qiú, qiúduì chuí tóu sàng qì de huí jiā.", "t": "Thua trận, cả đội ủ rũ về nhà."}, "th": {"w": "หมดกำลังใจ", "r": "mòt gam-lang-jai", "s": "ทีมกลับบ้านอย่าง<b>หมดกำลังใจ<\/b>", "sr": "thiim glàp bâan yàang mòt gam-lang-jai", "t": "Đội về nhà trong tâm trạng chán nản."}, "de": {"w": "niedergeschlagen", "r": "", "s": "Die Mannschaft fuhr <b>niedergeschlagen<\/b> nach Hause.", "sr": "", "t": "Đội về nhà buồn bã."}, "enx": {"w": "in low spirits", "r": "/ɪn ˌləʊ ˈspɪrɪts/", "s": "Having lost the match, the team travelled home <b>in low spirits<\/b>.", "sr": "", "t": "Thua trận, cả đội về nhà với tinh thần sa sút."}}, {"en": "discouraged", "ipa": "/dɪsˈkʌrɪdʒd/", "pos": "adj", "vi": "nản lòng", "zh": {"w": "氣餒", "r": "qìněi", "s": "別因為這次輸球而<b>氣餒<\/b>。", "sr": "Bié yīnwèi zhè cì shū qiú ér qìněi.", "t": "Đừng nản vì trận thua này."}, "th": {"w": "ท้อ", "r": "thɔ́ɔ", "s": "อย่า<b>ท้อ<\/b>เพราะแพ้นัดเดียว", "sr": "yàa thɔ́ɔ phrɔ́ phɛ́ɛ nát diaw", "t": "Đừng nản vì thua một trận."}, "de": {"w": "entmutigt", "r": "", "s": "Seid nicht <b>entmutigt<\/b>!", "sr": "", "t": "Đừng nản lòng!"}, "enx": {"w": "discouraged", "r": "/dɪsˈkʌrɪdʒd/", "s": "Don't get <b>discouraged<\/b> by this minor defeat – we're improving.", "sr": "", "t": "Đừng nản vì trận thua nhỏ này – chúng ta đang tiến bộ."}}, {"en": "doomed", "ipa": "/duːmd/", "pos": "adj", "vi": "cầm chắc thất bại, định sẵn (doomed to)", "zh": {"w": "注定", "r": "zhùdìng", "s": "看來球隊<b>注定<\/b>空手而回。", "sr": "Kànlái qiúduì zhùdìng kōngshǒu ér huí.", "t": "Xem ra đội đã định sẵn về tay trắng."}, "th": {"w": "ถูกลิขิตให้ (คงต้อง)", "r": "khong tɔ̂ng", "s": "ทีม<b>คงต้อง<\/b>กลับมือเปล่า", "sr": "thiim khong tɔ̂ng glàp mʉʉ plàao", "t": "Đội chắc phải về tay trắng."}, "de": {"w": "zum Scheitern verurteilt", "r": "", "s": "Das Team scheint <b>zum Scheitern verurteilt<\/b>.", "sr": "", "t": "Đội có vẻ cầm chắc thất bại."}, "enx": {"w": "doomed", "r": "/duːmd/", "s": "Judging by the results, the team look <b>doomed<\/b> to return without a medal.", "sr": "", "t": "Xem kết quả thì đội có vẻ chắc chắn về tay trắng."}}, {"en": "exclusion", "ipa": "/ɪkˈskluːʒn/", "pos": "n", "vi": "sự loại khỏi (đội hình)", "zh": {"w": "被排除 (落選)", "r": "luòxuǎn", "s": "他表現差，<b>落選<\/b>很合理。", "sr": "Tā biǎoxiàn chà, luòxuǎn hěn hélǐ.", "t": "Chơi kém nên bị loại là hợp lý."}, "th": {"w": "ตัดชื่อ (ถูกตัดชื่อ)", "r": "thùuk tàt chʉ̂ʉ", "s": "เล่นแย่จึง<b>ถูกตัดชื่อ<\/b>", "sr": "lên yɛ̂ɛ jʉng thùuk tàt chʉ̂ʉ", "t": "Chơi kém nên bị gạch tên."}, "de": {"w": "der Ausschluss", "r": "", "s": "Sein <b>Ausschluss<\/b> aus dem Team ist berechtigt.", "sr": "", "t": "Việc loại anh ấy khỏi đội là chính đáng."}, "enx": {"w": "exclusion", "r": "/ɪkˈskluːʒn/", "s": "His poor play fully justifies his <b>exclusion<\/b> from the team.", "sr": "", "t": "Lối chơi kém hoàn toàn đủ lý do để loại anh ấy khỏi đội."}}]}], "confuse": [{"t": "Send off, disallow, offside", "words": ["send off", "disallow", "offside", "play on"], "x": "<b>send off<\/b> (thẻ đỏ) ≠ <i>book<\/i> (thẻ vàng: <i>he was booked<\/i>); <b>disallow<\/b> a goal: không công nhận; <b>offside<\/b>: việt vị; <b>play on<\/b>: cho đá tiếp (luật lợi thế)."}, {"t": "Spectator, crowd, audience, viewer", "words": ["chant", "standing ovation", "hooligan"], "x": "<i>spectators / the crowd<\/i>: khán giả tại sân; <i>audience<\/i>: khán giả nhà hát; <i>viewers<\/i>: người xem TV. Đám đông <b>chant<\/b> (hô đồng thanh), <i>cheer<\/i> (reo hò), <i>boo<\/i> (la ó); <b>standing ovation<\/b>: đứng dậy vỗ tay."}, {"t": "Regain, qualify, hot favourite", "words": ["regain", "qualify for", "hot favourite"], "x": "<b>regain<\/b>: giành lại (cúp, phong độ, ý thức); <b>qualify for<\/b>: giành vé vào (≠ <i>be knocked out of<\/i>: bị loại); <b>hot favourite<\/b> ≠ <i>underdog<\/i> (đội cửa dưới)."}, {"t": "Outclass, come into your own", "words": ["outclass", "come into his own", "rigorous"], "x": "<b>outclass<\/b>: vượt hẳn đẳng cấp; <i>outplay<\/i>: chơi hay hơn; <b>come into one's own<\/b>: tỏa sáng đúng sở trường; <b>rigorous<\/b> training: tập nghiêm ngặt."}, {"t": "Discouraged, in low spirits, doomed", "words": ["discouraged", "in low spirits", "doomed", "exclusion"], "x": "<b>discouraged<\/b>: nản (mất động lực); <b>in low spirits<\/b> ≠ <i>in high spirits<\/i>; <b>doomed (to failure)<\/b>: cầm chắc thất bại; <b>exclusion<\/b> (từ <i>exclude<\/i>) ≠ <i>inclusion<\/i>."}, {"t": "Contest, commentator, on duty", "words": ["contest", "commentator", "on duty", "floodlights"], "x": "<b>contest<\/b> /kənˈtest/ (động từ): phản đối, tranh chấp; <i>contest<\/i> /ˈkɒntest/ (danh từ): cuộc thi – trọng âm khác! <b>commentator<\/b>; <b>on duty<\/b> ≠ <i>off duty<\/i>."}], "grammar": {"en": {"t": "Bị động với get (get sent off, get injured)", "lvl": "B2", "html": "\n<table class=\"g\"><tr><th>be-passive<\/th><th>get-passive (khẩu ngữ, thường là việc bất ngờ/không mong muốn)<\/th><\/tr>\n<tr><td>Two players were sent off.<\/td><td>Two players <b>got sent off<\/b>.<\/td><\/tr>\n<tr><td>He was injured in the first half.<\/td><td>He <b>got injured<\/b> in the first half.<\/td><\/tr>\n<tr><td>Our team was beaten 3–0.<\/td><td>We <b>got beaten<\/b> 3–0.<\/td><\/tr><\/table>\n<p>Cụm cố định: <i>get married, get dressed, get lost, get discouraged, get caught, get hurt<\/i>.<\/p>\n<p>Không dùng <i>get<\/i> cho trạng thái lâu dài hoặc văn trang trọng: <i>The stadium <b>was built<\/b> in 1990<\/i> (không <s>got built<\/s>).<\/p>"}, "zh": {"t": "對…來說 / 對於 (đối với)", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Mẫu<\/th><th>Ví dụ<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td><b>對<\/b> + người + <b>來說<\/b><\/td><td><b>對<\/b>我<b>來說<\/b>，這場比賽很重要。<\/td><td>Đối với tôi, trận này rất quan trọng.<\/td><\/tr>\n<tr><td><b>對於<\/b> + vấn đề<\/td><td><b>對於<\/b>裁判的判決，大家很不滿。<\/td><td>Về phán quyết trọng tài, mọi người rất bất mãn.<\/td><\/tr>\n<tr><td><b>對<\/b> + O + V<\/td><td>他<b>對<\/b>足球很有興趣。<\/td><td>Anh ấy rất hứng thú với bóng đá.<\/td><\/tr><\/table>"}, "th": {"t": "ไม่ค่อย… (không… lắm)", "lvl": "A2 · Bước 64", "html": "\n<table class=\"g\"><tr><th>Tiếng Thái<\/th><th>Nghĩa<\/th><\/tr>\n<tr><td>เกมนี้<b>ไม่ค่อย<\/b>สนุก<\/td><td>Trận này không vui lắm<\/td><\/tr>\n<tr><td><b>ไม่ค่อย<\/b>ได้ดูบอล<\/td><td>Ít khi xem bóng đá<\/td><\/tr>\n<tr><td><b>ไม่ค่อยจะ<\/b>ชนะ<\/td><td>Hiếm khi thắng<\/td><\/tr>\n<tr><td><b>ค่อนข้าง<\/b>ดี<\/td><td>Khá tốt<\/td><\/tr><\/table>\n<p><b>ไม่ค่อย<\/b> + động từ = ít khi; + tính từ = không… lắm (lịch sự hơn <b>ไม่<\/b>).<\/p>"}, "de": {"t": "Mệnh đề quan hệ với giới từ và Dativ", "lvl": "B1", "html": "\n<table class=\"g\"><tr><th>Câu<\/th><th>Ghi chú<\/th><\/tr>\n<tr><td>Der Spieler, <b>dem<\/b> der Trainer vertraut, …<\/td><td>vertrauen + Dativ<\/td><\/tr>\n<tr><td>Das Stadion, <b>in dem<\/b> wir spielen, …<\/td><td>giới từ + đại từ quan hệ<\/td><\/tr>\n<tr><td>Die Fans, <b>mit denen<\/b> ich gefahren bin, …<\/td><td>Dativ số nhiều: <b>denen<\/b><\/td><\/tr>\n<tr><td>Der Verein, <b>für den<\/b> er spielt, …<\/td><td>für + Akkusativ<\/td><\/tr><\/table>\n<p>Giới từ đứng <b>trước<\/b> đại từ quan hệ; động từ đứng cuối mệnh đề.<\/p>"}}, "exercises": {"en": [["Two players got sent off in the first ten minutes.", "Hai cầu thủ bị đuổi trong mười phút đầu."], ["He got injured in the first half.", "Anh ấy bị chấn thương ở hiệp một."], ["We got beaten three–nil.", "Chúng ta bị thua ba–không."], ["This year our team are the hot favourites.", "Năm nay đội ta là ứng viên số một."], ["The team want to regain the trophy.", "Đội muốn giành lại chiếc cúp."], ["Owen's goal was disallowed because he was offside.", "Bàn thắng của Owen không được công nhận vì việt vị."], ["The referee told them to play on.", "Trọng tài cho họ đá tiếp."], ["Don't contest the referee's decision.", "Đừng phản đối quyết định trọng tài."], ["Our team was hopelessly outclassed.", "Đội ta bị áp đảo hoàn toàn."], ["The crowd chanted in unison.", "Đám đông đồng thanh hô vang."], ["The team travelled home in low spirits.", "Cả đội về nhà với tinh thần sa sút."], ["Don't get discouraged by this defeat.", "Đừng nản vì trận thua này."]], "zh": [["對我來說，這場比賽很重要。|Duì wǒ lái shuō, zhè chǎng bǐsài hěn zhòngyào.", "Đối với tôi trận này rất quan trọng."], ["對於裁判的判決，大家很不滿。|Duìyú cáipàn de pànjué, dàjiā hěn bùmǎn.", "Mọi người rất bất mãn với phán quyết trọng tài."], ["他對足球很有興趣。|Tā duì zúqiú hěn yǒu xìngqù.", "Anh ấy rất hứng thú với bóng đá."], ["今年我們隊是奪冠大熱門。|Jīnnián wǒmen duì shì duóguàn dà rèmén.", "Năm nay đội ta là ứng viên vô địch số một."], ["球隊想奪回獎盃。|Qiúduì xiǎng duóhuí jiǎngbēi.", "Đội muốn giành lại cúp."], ["兩名球員被罰下場。|Liǎng míng qiúyuán bèi fá xià chǎng.", "Hai cầu thủ bị đuổi khỏi sân."], ["他的進球因越位被判無效。|Tā de jìnqiú yīn yuèwèi bèi pàn wúxiào.", "Bàn thắng của anh ấy bị hủy vì việt vị."], ["裁判讓他們繼續比賽。|Cáipàn ràng tāmen jìxù bǐsài.", "Trọng tài cho họ đá tiếp."], ["觀眾齊聲高喊。|Guānzhòng qíshēng gāohǎn.", "Khán giả đồng thanh hô."], ["觀眾起立鼓掌。|Guānzhòng qǐlì gǔzhǎng.", "Khán giả đứng dậy vỗ tay."], ["別因為輸球而氣餒。|Bié yīnwèi shū qiú ér qìněi.", "Đừng nản vì thua trận."], ["他一開始緊張，後來漸入佳境。|Tā yì kāishǐ jǐnzhāng, hòulái jiàn rù jiā jìng.", "Ban đầu căng thẳng, sau đó anh ấy vào phong độ."]], "th": [["เกมนี้ไม่ค่อยสนุก|geem níi mâi khɔ̂i sà-nùk", "Trận này không vui lắm."], ["ไม่ค่อยได้ดูบอล|mâi khɔ̂i dâi duu bɔn", "Ít khi xem bóng đá."], ["ค่อนข้างดี|khɔ̂n-khâang dii", "Khá tốt."], ["ปีนี้ทีมเราเป็นตัวเต็ง|pii níi thiim rao pen tua teng", "Năm nay đội ta là ứng viên số một."], ["ทีมผ่านเข้ารอบรองชนะเลิศ|thiim phàan khâo rɔ̂ɔp rɔɔng chá-ná-lə̂ət", "Đội vào bán kết."], ["ผู้เล่นถูกไล่ออกจากสนาม|phûu-lên thùuk lâi ɔ̀ɔk jàak sà-nǎam", "Cầu thủ bị đuổi khỏi sân."], ["ประตูไม่นับเพราะล้ำหน้า|prà-tuu mâi náp phrɔ́ lám nâa", "Bàn thắng không tính vì việt vị."], ["กรรมการให้เล่นต่อ|gam-má-gaan hâi lên tɔ̀ɔ", "Trọng tài cho chơi tiếp."], ["อย่าโต้แย้งคำตัดสิน|yàa tôo-yɛ́ɛng kham tàt-sǐn", "Đừng phản đối phán quyết."], ["ผู้ชมยืนปรบมือ|phûu chom yʉʉn pròp-mʉʉ", "Khán giả đứng vỗ tay."], ["อย่าท้อ|yàa thɔ́ɔ", "Đừng nản."], ["นักพากย์ทำให้เกมสนุก|nák phâak tham-hâi geem sà-nùk", "Bình luận viên làm trận đấu vui hơn."]], "de": [["Der Spieler, dem der Trainer vertraut, spielt heute.", "Cầu thủ được HLV tin tưởng hôm nay ra sân."], ["Das Stadion, in dem wir spielen, ist alt.", "Sân vận động chúng tôi thi đấu đã cũ."], ["Die Fans, mit denen ich gefahren bin, waren laut.", "Những cổ động viên tôi đi cùng rất ồn."], ["Der Verein, für den er spielt, ist reich.", "Câu lạc bộ anh ấy chơi cho rất giàu."], ["Unser Team ist der große Favorit.", "Đội ta là ứng viên số một."], ["Zwei Spieler wurden vom Platz gestellt.", "Hai cầu thủ bị đuổi khỏi sân."], ["Er stand im Abseits.", "Anh ấy rơi vào thế việt vị."], ["Der Schiedsrichter ließ weiterspielen.", "Trọng tài cho đá tiếp."], ["Die Profis deklassierten das Dorfteam.", "Đội chuyên nghiệp áp đảo đội làng."], ["Das Publikum gab stehende Ovationen.", "Khán giả đứng dậy vỗ tay."], ["Die Mannschaft fuhr niedergeschlagen nach Hause.", "Đội về nhà buồn bã."], ["Seid nicht entmutigt!", "Đừng nản lòng!"]]}};
+const LANGS=[{id:"en",label:"English",v:"en-US",c:"var(--en)"},{id:"zh",label:"中文",v:"zh-TW",c:"var(--zh)"},{id:"th",label:"ไทย",v:"th-TH",c:"var(--th)"},{id:"de",label:"Deutsch",v:"de-DE",c:"var(--de)"}];
+const $=id=>document.getElementById(id);
+let lang="en";
+try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
+
+/* ---- âm thanh ---- */
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const synth=window.speechSynthesis||null;let voices=[];
+const vcode=l=>LANGS.find(x=>x.id===l).v;
+function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
+  el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
+const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
+  u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
+  if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.dataset.lang,b);return;}
+  const w=e.target.closest(".w");if(w&&document.body.classList.contains("hide"))w.classList.toggle("show");});
+
+/* ---- dữ liệu theo ngôn ngữ ---- */
+function wordOf(w,l){return l==="en"?w.en:w[l].w;}
+function head(w){
+  if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa} · ${w.pos}</span></div>`;
+  const x=w[lang];
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span></div>`;
+}
+function body(w){
+  const x=lang==="en"?w.enx:w[lang];
+  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+}
+function renderVocab(){
+  let n=0;
+  $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
+   D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
+     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+}
+function renderNav(){
+  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
+   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+}
+function renderConfuse(){
+  const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
+  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+}
+function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderEx(){
+  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
+    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
+}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.level}`;
+$("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span><span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
+$("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+renderNav();render();
+}
+</script>
+</body>
+</html>
