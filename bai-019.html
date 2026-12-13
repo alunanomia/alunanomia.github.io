@@ -43,6 +43,7 @@ h3{font-size:17px;margin:30px 0 6px;display:flex;gap:10px;align-items:baseline}
 .tools{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
 .tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
 .tools input{accent-color:var(--moss)}
+.vsel select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 8px;max-width:220px}
 .nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:thin}
 .nav a{flex:none;font-size:13px;color:var(--ink);text-decoration:none;border-radius:999px;padding:4px 11px;background:var(--paper);border:1px solid var(--line)}
 .nav a:hover{border-color:var(--acc);color:var(--acc)}
@@ -180,6 +181,7 @@ html[data-mode=night] .flowers{display:none}
     <span>Âm thanh:</span>
     <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
     <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <label class="vsel">Giọng: <select id="voiceSel" aria-label="Chọn giọng đọc"></select></label>
     <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
     <span id="voiceNote"></span>
   </div>
@@ -210,13 +212,23 @@ try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const synth=window.speechSynthesis||null;let voices=[];
 const vcode=l=>LANGS.find(x=>x.id===l).v;
-function pickVoice(code){const w=code.toLowerCase(),b=w.split("-")[0];
-  return voices.find(v=>v.lang.toLowerCase().replace("_","-")===w)||(b==="zh"?voices.find(v=>/zh[-_](tw|hk)/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(b));}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed)\b/i;
+function cands(code){const w=code.toLowerCase(),b=w.split("-")[0];
+  return voices.filter(v=>v.lang.toLowerCase().replace("_","-").startsWith(b)&&!NOVELTY.test(v.name));}
+function score(v,code){const n=v.name,l=v.lang.toLowerCase().replace("_","-");let s=0;
+  if(/premium|cao cấp/i.test(n))s+=30;else if(/enhanced|nâng cao|neural|natural/i.test(n))s+=20;
+  if(l===code.toLowerCase())s+=5;if(code.startsWith("zh")&&/zh-(tw|hk)/.test(l))s+=4;if(/google/i.test(n))s+=3;if(v.localService)s+=1;return s;}
+function pickVoice(code){const c=cands(code);if(!c.length)return null;let saved=null;try{saved=localStorage.getItem("luna-voice-"+code);}catch(e){}
+  const sv=saved&&c.find(v=>v.name===saved);if(sv)return sv;return c.slice().sort((a,b)=>score(b,code)-score(a,code))[0];}
+function fillVoices(){const sel=$("voiceSel");if(!sel)return;const code=vcode(lang),c=cands(code).sort((a,b)=>score(b,code)-score(a,code));
+  let saved="";try{saved=localStorage.getItem("luna-voice-"+code)||"";}catch(e){}
+  sel.innerHTML=`<option value="">Tự động (tốt nhất)</option>`+c.map(v=>`<option value="${esc(v.name)}"${v.name===saved?" selected":""}>${esc(v.name)}${/premium|enhanced|nâng cao|cao cấp/i.test(v.name)?"":" (thường)"}</option>`).join("");
+  sel.parentElement.style.display=c.length?"":"none";}
 function note(){const el=$("voiceNote");if(!synth){el.innerHTML='<span class="warn">Trình duyệt này không hỗ trợ đọc to.</span>';return;}
   el.innerHTML=(voices.length&&!pickVoice(vcode(lang)))?'<span class="warn">Máy chưa có giọng đọc cho ngôn ngữ này; hãy cài thêm trong cài đặt ngôn ngữ của máy.</span>':"";}
-function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();}
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}note();fillVoices();}
 if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
 const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
 function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
@@ -260,7 +272,7 @@ function renderTabs(){
   $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
 }
-function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();fillVoices();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
 
 $("kicker").textContent=`Bài ${D.meta.num}, chủ đề ${D.meta.topic||""}`;
 $("title").textContent=D.meta.title;$("entitle").textContent=D.meta.en_title.replace(/ · \d+\/\d+$/,"");
@@ -269,6 +281,7 @@ $("foot").textContent="";
 $("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
 const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
 $("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<64?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+$("voiceSel").onchange=e=>{try{const k="luna-voice-"+vcode(lang);e.target.value?localStorage.setItem(k,e.target.value):localStorage.removeItem(k);}catch(err){}};
 renderNav();render();
 }
 </script>
