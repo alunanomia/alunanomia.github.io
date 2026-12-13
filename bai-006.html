@@ -34,7 +34,7 @@ h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
 <body>
 <main>
 <header>
-  <div class="kicker"><a href="index.html" id="home">← Lộ trình 86 bài</a> · <span id="kicker"></span></div>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 73 bài</a> · <span id="kicker"></span></div>
   <h1 id="title"></h1>
   <div class="meta" id="meta"></div>
 </header>
@@ -188,7 +188,7 @@ $("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.len
 $("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
 $("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
 const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
-$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<86?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<73?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
 renderNav();render();
 }
 </script>
