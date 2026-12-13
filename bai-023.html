@@ -34,7 +34,7 @@ h3{font-size:17px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
 <body>
 <main>
 <header>
-  <div class="kicker"><a href="index.html" id="home">← Lộ trình 153 bài</a> · <span id="kicker"></span></div>
+  <div class="kicker"><a href="index.html" id="home">← Lộ trình 86 bài</a> · <span id="kicker"></span></div>
   <h1 id="title"></h1>
   <div class="meta" id="meta"></div>
 </header>
@@ -171,7 +171,7 @@ function renderConfuse(){
   const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
   $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
 }
-function renderGrammar(){const g=D.grammar[lang];$("gram").innerHTML=`<h3>${g.t} <span class="count">${g.lvl}</span></h3>${g.html}`;}
+function renderGrammar(){const g=D.grammar[lang];const L=Array.isArray(g)?g:[g];$("gram").innerHTML=L.map((x,i)=>`<h3>${L.length>1?(i+1)+". ":""}${x.t} <span class="count">${x.lvl}</span></h3>${x.html}`).join("");}
 function renderEx(){
   $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
     return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
@@ -188,7 +188,7 @@ $("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.len
 $("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
 $("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
 const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
-$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<153?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<86?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
 renderNav();render();
 }
 </script>
