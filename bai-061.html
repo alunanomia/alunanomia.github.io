@@ -190,7 +190,7 @@ function render(){document.documentElement.style.setProperty("--acc",LANGS.find(
 
 $("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.topic||""}`;
 $("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
-$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span>${D.meta.subtitle?`<span class="pill">Gồm: ${D.meta.subtitle}</span>`:""}<span class="pill">Nguồn: ${D.meta.source}</span>`;
+$("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span>${D.meta.subtitle?`<span class="pill">Gồm: ${D.meta.subtitle}</span>`:""}`;
 $("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
 $("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
 const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
