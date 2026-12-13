@@ -188,7 +188,7 @@ function renderTabs(){
 }
 function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
 
-$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.topic||""} · ${D.meta.level}`;
+$("kicker").textContent=`Bài ${D.meta.num} · ${D.meta.topic||""}`;
 $("title").textContent=`${D.meta.title} · ${D.meta.en_title}`;
 $("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span>${D.meta.subtitle?`<span class="pill">Gồm: ${D.meta.subtitle}</span>`:""}<span class="pill">Nguồn: ${D.meta.source}</span>`;
 $("foot").textContent="Câu ví dụ, giải thích và bài tập được viết mới cho bài học này. Âm thanh dùng giọng đọc có sẵn trên thiết bị của bạn.";
