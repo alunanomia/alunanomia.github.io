@@ -147,6 +147,26 @@ table.g th:first-child{border-radius:8px 0 0 8px}table.g th:last-child{border-ra
 .ow{display:block;font-weight:600}.or{display:block;font-size:13.5px;color:var(--muted)}
 .opt.right{border-color:#2e9b55;background:rgba(46,155,85,.12)}.opt.right .ol{background:#2e9b55;color:#fff}
 .opt.bad{border-color:#d0483a;background:rgba(208,72,58,.10)}.opt.bad .ol{background:#d0483a;color:#fff}
+.qlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.qi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.qi.ok{border-left:4px solid #2e9b55}.qi.no{border-left:4px solid #d0483a}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.qn{flex:none;min-width:26px;height:22px;border-radius:11px;background:var(--line);color:var(--ink);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.qpr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.qw{font-size:19px;font-weight:700}.qs{font-size:17px}.qt{font-size:13px;color:var(--mut);width:100%}
+.qi .opts{grid-template-columns:repeat(4,1fr);gap:6px}
+.qi .opt{font-size:14.5px;padding:6px 8px;gap:7px;border-radius:9px;min-height:0}
+.qi .opt .ol{width:20px;height:20px;font-size:11px}
+.qi .opt .or{font-size:11.5px}
+@media(max-width:820px){.qi .opts{grid-template-columns:1fr 1fr}}
+.qi .fb{margin-top:8px;padding:6px 10px;font-size:14px}
+.qi .fb{border-left:0;background:transparent;padding:4px 2px 0}
+.qi .fb summary{cursor:pointer;color:#2e9b55}.qi .fb.no summary{color:#e0675a}
+.qi .fb[open]{background:var(--card);border-radius:10px;padding:6px 10px}
+.qi .fb .fbex{margin:8px 0 4px}.qi .fb .fbo{margin:6px 0 2px;font-size:13px;color:var(--mut)}
+.qi .fb ul{margin:0 0 4px;padding-left:20px}
+.qi .fb.no{border-left-color:#d0483a}
+#qres .qend{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .fb{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--paper);border-left:4px solid #2e9b55}
 .fb.no{border-left-color:#d0483a}
 .fbh{margin:0 0 6px;font-weight:600}
@@ -385,31 +405,33 @@ function renderEx(){QZ=null;
   $("quiz").innerHTML=`<div class="qmenu">`+QT.map((q,i)=>{const b=best(i,lang);
     return `<button type="button" class="qcard" data-q="${i}"><span class="qn">${i+1}</span><span><b>${q.t}</b><span class="qd">${q.d}</span><span class="qd">${buildQuiz(i,lang).length} câu${b?`. Điểm cao nhất: ${b}`:""}</span></span></button>`;}).join("")+`</div>`;
   $("quiz").querySelectorAll(".qcard").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.q));}
-function startQuiz(qi,only){const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,i:0,ok:0,wrong:[],full:!only};showQ();$("quiz").scrollIntoView({block:"start"});}
+function startQuiz(qi,only){const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,ok:0,done:0,wrong:[],full:!only};showAll();$("quiz").scrollIntoView({block:"start"});}
 function optLabel(w){const q=qWord(w,lang);return `<span class="ow">${q.w}</span>${q.r&&lang!=="en"&&lang!=="de"?`<span class="or">${q.r}</span>`:""}`;}
-function showQ(){const W=ALLW(),q=QZ.qs[QZ.i],w=W[q.w],k=QT[QZ.qi].k,qw=qWord(w,lang),ex=exOf(w,lang);let prompt;
-  if(k==="mean")prompt=`<div class="qp"><span class="qbig">${qw.w}</span>${sayBtn(qw.w,lang)}${qw.r?`<span class="rom">${qw.r}</span>`:""}</div><p class="qask">Từ này nghĩa là gì?</p>`;
-  else if(k==="word")prompt=`<div class="qp"><span class="qbig">${w.vi}</span></div><p class="qask">Chọn từ có nghĩa này.</p>`;
-  else prompt=`<div class="qp"><span class="qsent">${ex.s.replace(/<b>.*?<\/b>/g,'<span class="blank">＿＿＿</span>')}</span></div><p class="qask">${ex.t}</p>`;
-  const opts=q.o.map((i,n)=>`<button type="button" class="opt" data-i="${i}"><span class="ol">${"ABCD"[n]}</span><span>${k==="mean"?W[i].vi:optLabel(W[i])}</span></button>`).join("");
-  $("quiz").innerHTML=`<div class="qbox"><div class="qtop"><button type="button" class="qback">← Chọn bài khác</button><span>${QT[QZ.qi].t}: câu ${QZ.i+1}/${QZ.qs.length}</span><span class="qscore">Đúng ${QZ.ok}</span></div>
-    <div class="qbar"><i style="width:${QZ.i/QZ.qs.length*100}%"></i></div>${prompt}<div class="opts">${opts}</div><div class="qfb" id="qfb" aria-live="polite"></div></div>`;
+function qPrompt(q){const W=ALLW(),w=W[q.w],k=QT[QZ.qi].k,qw=qWord(w,lang),ex=exOf(w,lang);
+  if(k==="mean")return `<span class="qw">${qw.w}</span>${sayBtn(qw.w,lang)}${qw.r&&lang!=="en"?`<span class="rom">${qw.r}</span>`:""}`;
+  if(k==="word")return `<span class="qw">${w.vi}</span>`;
+  return `<span class="qs">${ex.s.replace(/<b>.*?<\/b>/g,'<span class="blank">＿＿＿</span>')}</span><span class="qt">${ex.t}</span>`;}
+function showAll(){const W=ALLW(),k=QT[QZ.qi].k,n=QZ.qs.length;
+  const items=QZ.qs.map((q,j)=>`<li class="qi" data-j="${j}"><div class="qh"><span class="qn">${j+1}</span><div class="qpr">${qPrompt(q)}</div></div>
+    <div class="opts">${q.o.map((i,m)=>`<button type="button" class="opt" data-i="${i}"><span class="ol">${"ABCD"[m]}</span><span>${k==="mean"?W[i].vi:optLabel(W[i])}</span></button>`).join("")}</div><div class="qfb" aria-live="polite"></div></li>`).join("");
+  $("quiz").innerHTML=`<div class="qbox"><div class="qtop"><button type="button" class="qback">← Chọn bài khác</button><span>${QT[QZ.qi].t}: ${n} câu</span><span class="qscore" id="qsc">Đã làm 0/${n} · Đúng 0</span></div>
+    <div class="qbar"><i id="qbar" style="width:0"></i></div><p class="qask">${QT[QZ.qi].d||""}</p><ol class="qlist">${items}</ol><div id="qres"></div></div>`;
   $("quiz").querySelector(".qback").onclick=renderEx;
-  $("quiz").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));}
-function answer(i){const W=ALLW(),q=QZ.qs[QZ.i],w=W[q.w],k=QT[QZ.qi].k,good=i===q.w,ex=exOf(w,lang),qw=qWord(w,lang);
-  if(good)QZ.ok++;else QZ.wrong.push(q);
-  $("quiz").querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.i;if(v===q.w)b.classList.add("right");else if(v===i)b.classList.add("bad");});
+  $("quiz").querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(li,+b.dataset.i)));}
+function answer(li,i){const W=ALLW(),q=QZ.qs[+li.dataset.j],w=W[q.w],good=i===q.w,ex=exOf(w,lang),qw=qWord(w,lang),n=QZ.qs.length;
+  QZ.done++;if(good)QZ.ok++;else QZ.wrong.push(q);li.classList.add(good?"ok":"no");
+  li.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.i;if(v===q.w)b.classList.add("right");else if(v===i)b.classList.add("bad");});
   const others=q.o.filter(x=>x!==q.w).map(x=>`<li><b>${qWord(W[x],lang).w}</b>${W[x][lang]&&W[x][lang].r&&lang!=="de"?` <span class="rom-i">${W[x][lang].r}</span>`:""}: ${W[x].vi}</li>`).join("");
   const cf=D.confuse.find(c=>c.words.includes(w.en)&&q.o.some(x=>x!==q.w&&c.words.includes(W[x].en)))||D.confuse.find(c=>c.words.includes(w.en));
-  $("qfb").innerHTML=`<div class="fb ${good?"ok":"no"}"><p class="fbh">${good?"Chính xác!":"Chưa đúng."} Đáp án: <b>${qw.w}</b>${qw.r&&lang!=="de"?` (${qw.r})`:""}, nghĩa là “${w.vi}”.</p>
+  li.querySelector(".qfb").innerHTML=`<details class="fb ${good?"ok":"no"}"><summary><b>${good?"Đúng":"Sai"}</b> · ${qw.w}${qw.r&&lang!=="en"&&lang!=="de"?` (${qw.r})`:""}: ${w.vi}</summary>
    <p class="fbex"><span>${ex.s}</span>${sayBtn(ex.s,lang)}${ex.sr?`<span class="rom">${ex.sr}</span>`:""}<span class="tr">${ex.t}</span></p>
-   <details${good?"":" open"}><summary>Giải thích các lựa chọn khác</summary><ul>${others}</ul>${cf?`<p class="fbcf"><b>${cf.t}</b><br>${cf.x}</p>`:""}</details>
-   <button type="button" class="qnext">${QZ.i+1<QZ.qs.length?"Câu tiếp theo":"Xem kết quả"}</button></div>`;
-  const nb=$("quiz").querySelector(".qnext");nb.onclick=()=>{QZ.i++;QZ.i<QZ.qs.length?showQ():finish();};nb.focus({preventScroll:true});}
+   <p class="fbo">Các lựa chọn khác:</p><ul>${others}</ul>${cf?`<p class="fbcf"><b>${cf.t}</b><br>${cf.x}</p>`:""}</details>`;
+  $("qsc").textContent=`Đã làm ${QZ.done}/${n} · Đúng ${QZ.ok}`;$("qbar").style.width=QZ.done/n*100+"%";
+  if(QZ.done===n)finish();}
 function finish(){const W=ALLW(),n=QZ.qs.length;
   if(QZ.full){try{if(QZ.ok>best(QZ.qi,lang))localStorage.setItem(qkey(QZ.qi,lang),QZ.ok);}catch(e){}}
   const wl=QZ.wrong.map(q=>{const w=W[q.w],x=qWord(w,lang);return `<li><b>${x.w}</b>${x.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${x.r}</span>`:""}: ${w.vi}</li>`;}).join("");
-  $("quiz").innerHTML=`<div class="qbox qend"><h3>${QT[QZ.qi].t}: đúng ${QZ.ok}/${n} câu</h3><p>${QZ.ok===n?"Tuyệt vời, bạn đã nhớ hết các từ trong bài này!":QZ.ok>=n*.8?"Rất tốt! Ôn lại vài từ dưới đây là thuộc hết.":"Hãy ôn lại các từ dưới đây rồi làm lại nhé."}</p>
+  $("qres").innerHTML=`<div class="qend"><h3>Kết quả: đúng ${QZ.ok}/${n} câu</h3><p>${QZ.ok===n?"Tuyệt vời, bạn đã nhớ hết các từ trong bài này!":QZ.ok>=n*.8?"Rất tốt! Ôn lại vài từ dưới đây nhé.":"Hãy ôn lại các từ dưới đây rồi làm lại các câu sai."}</p>
     ${wl?`<h4>Từ cần ôn (${QZ.wrong.length})</h4><ul class="wl">${wl}</ul>`:""}
     <div class="qact">${QZ.wrong.length?`<button type="button" class="qnext" id="redoWrong">Làm lại các câu sai</button>`:""}<button type="button" class="qnext alt" id="redoAll">Làm lại cả bài</button><button type="button" class="qnext alt" id="toMenu">Chọn bài khác</button></div></div>`;
   const wr=QZ.wrong.slice(),qi=QZ.qi;
