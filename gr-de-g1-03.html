@@ -385,7 +385,7 @@ function rb(b){
   if(b.k==="tip")return `<div class="gtip">${b.h}</div>`;
   if(b.k==="ex")return `<div class="gex"><div class="zh">${esc(b.s)}${say(b.s)}</div><span class="rom">${esc(b.r)}</span><div class="tr">${esc(b.t)}</div></div>`;
   if(b.k==="bad")return `<div class="gbad"><span class="w">${esc(b.w)}</span><span class="ok">${esc(b.s)}${say(b.s)}</span><span class="rom">${esc(b.r)}</span>${b.t?`<div class="tr">${esc(b.t)}</div>`:""}</div>`;
-  if(b.k==="table")return `<table class="gtab"><thead><tr>${b.rows[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  if(b.k==="table")return `<table class="gtab"><thead><tr>${b.rows[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   return "";}
 $("theory").innerHTML=D.secs.map((s,i)=>`<section class="gsec" id="${slug(i)}"><h2>${esc(s.h)}</h2>${s.b.map(rb).join("")}</section>`).join("");
 
@@ -409,7 +409,7 @@ const ASK={c:"Chọn từ điền vào chỗ trống.",e:"Phần nào bị sai?"
 function prompt(q){
   if(q.k==="c")return `<span class="qs">${esc(q.q[0])}<span class="blank">?</span>${esc(q.q[1])}</span>${(q.qr[0]||q.qr[1])?`<span class="rom">${esc(q.qr[0])} ___ ${esc(q.qr[1])}</span>`:""}`;
   if(q.k==="e")return `<span class="qs">${q.o.map((o,i)=>`<span class="seg"><u>${esc(o.t)}</u></span>`).join("")}</span>`;
-  if(q.k==="p")return `<span class="qs">${esc(q.s)}${say(q.s)}</span><span class="rom">${esc(q.r)}</span>`;
+  if(q.k==="p")return `<span class="qs">${esc(q.s)}${say(q.say||q.s)}</span>${q.r?`<span class="rom">${esc(q.r)}</span>`:""}`;
   if(q.k==="l")return `<button class="say sayl" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(q.s)}">${ICON}</button>`;
   if(q.k==="r")return `<span class="qs qbigt">${esc(q.s)}</span>`;
   return "";}
