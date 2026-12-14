@@ -147,26 +147,6 @@ table.g th:first-child{border-radius:8px 0 0 8px}table.g th:last-child{border-ra
 .ow{display:block;font-weight:600}.or{display:block;font-size:13.5px;color:var(--muted)}
 .opt.right{border-color:#2e9b55;background:rgba(46,155,85,.12)}.opt.right .ol{background:#2e9b55;color:#fff}
 .opt.bad{border-color:#d0483a;background:rgba(208,72,58,.10)}.opt.bad .ol{background:#d0483a;color:#fff}
-.qlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
-.qi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
-.qi.ok{border-left:4px solid #2e9b55}.qi.no{border-left:4px solid #d0483a}
-.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
-.qn{flex:none;min-width:26px;height:22px;border-radius:11px;background:var(--line);color:var(--ink);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.qpr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.qw{font-size:19px;font-weight:700}.qs{font-size:17px}.qt{font-size:13px;color:var(--mut);width:100%}
-.qi .opts{grid-template-columns:repeat(4,1fr);gap:6px}
-.qi .opt{font-size:14.5px;padding:6px 8px;gap:7px;border-radius:9px;min-height:0}
-.qi .opt .ol{width:20px;height:20px;font-size:11px}
-.qi .opt .or{font-size:11.5px}
-@media(max-width:820px){.qi .opts{grid-template-columns:1fr 1fr}}
-.qi .fb{margin-top:8px;padding:6px 10px;font-size:14px}
-.qi .fb{border-left:0;background:transparent;padding:4px 2px 0}
-.qi .fb summary{cursor:pointer;color:#2e9b55}.qi .fb.no summary{color:#e0675a}
-.qi .fb[open]{background:var(--card);border-radius:10px;padding:6px 10px}
-.qi .fb .fbex{margin:8px 0 4px}.qi .fb .fbo{margin:6px 0 2px;font-size:13px;color:var(--mut)}
-.qi .fb ul{margin:0 0 4px;padding-left:20px}
-.qi .fb.no{border-left-color:#d0483a}
-#qres .qend{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .fb{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--paper);border-left:4px solid #2e9b55}
 .fb.no{border-left-color:#d0483a}
 .fbh{margin:0 0 6px;font-weight:600}
@@ -175,7 +155,45 @@ table.g th:first-child{border-radius:8px 0 0 8px}table.g th:last-child{border-ra
 .fb ul,.wl{margin:6px 0;padding-left:20px}.fb li,.wl li{margin:3px 0}
 .rom-i{color:var(--muted);font-size:13.5px}
 .fbcf{font-size:14.5px;background:var(--leaf2);border-radius:10px;padding:8px 12px;margin:8px 0 0}
-.qnext{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:999px;padding:10px 20px;margin-top:10px;background:var(--acc);color:var(--seltext)}
+/* quiz v3 */
+.qhead{position:sticky;top:var(--barh,72px);z-index:4;background:var(--barbg);backdrop-filter:blur(10px);margin:-16px -20px 0;padding:12px 20px 10px;border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}
+.qsw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.qsw::-webkit-scrollbar{display:none}
+.qsw button{flex:none;white-space:nowrap}
+@media(max-width:520px){.qsw{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.qsw button{white-space:normal;font-size:12.5px;padding:5px 6px;line-height:1.25}.qsw small{display:block;margin:0}.qhead{margin:-16px -14px 0;padding:10px 14px 8px}}
+.qsw button{font:inherit;font-size:14.5px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px}
+.qsw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--seltext);font-weight:600}
+.qsw small{opacity:.75;margin-left:4px;font-size:12px}
+.qstat{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.qstat .qbar{flex:1;margin:0;height:5px}
+.qstat b{color:var(--ink)}
+.qredo{font:inherit;font-size:13.5px;background:none;border:0;color:var(--acc);cursor:pointer;padding:0}
+.qlist{list-style:none;margin:4px 0 0;padding:0}
+.qi{padding:16px 0;border-bottom:1px solid var(--line)}
+.qi:last-child{border-bottom:0}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.qi .qn{all:unset;flex:none;min-width:24px;color:var(--muted);font-size:13px;font-weight:600;text-align:right}
+.qi.ok .qn{color:#2e9b55}.qi.no .qn{color:#e0675a}
+.qpr{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.qw{font-size:19px;font-weight:700}.qs{font-size:17px;line-height:1.5}.qt{font-size:13.5px;color:var(--muted);width:100%}
+.qpr .rom{font-size:14px;color:var(--muted)}
+.qi .opts{grid-template-columns:repeat(4,1fr);gap:6px;margin-left:34px}
+@media(max-width:820px){.qi .opts{grid-template-columns:1fr 1fr;margin-left:0}}
+.qi .opt{display:block;border:0;background:var(--leaf2);font-size:15px;padding:8px 12px;border-radius:10px;line-height:1.35;transition:background .15s}
+.qi .opt:hover:not(:disabled){background:var(--accsoft);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.qi .opt .ow{display:inline;font-weight:500}.qi .opt .or{display:inline;margin-left:6px;font-size:12.5px}
+.qi.done .opt{opacity:.4}
+.qi.done .opt.right,.qi.done .opt.bad{opacity:1}
+.qi .opt.right{background:rgba(46,155,85,.18);box-shadow:inset 0 0 0 1.5px #2e9b55}
+.qi .opt.bad{background:rgba(208,72,58,.14);box-shadow:inset 0 0 0 1.5px #d0483a}
+.qi .opt.right::before{content:"✓ ";color:#2e9b55;font-weight:700}.qi .opt.bad::before{content:"✗ ";color:#d0483a;font-weight:700}
+.qi .fb{margin:8px 0 0 34px;border-left:0;background:transparent;padding:0;font-size:14px}
+@media(max-width:820px){.qi .fb{margin-left:0}}
+.qi .fb summary{cursor:pointer;color:var(--muted)}
+.qi .fb[open]{background:var(--paper);border-radius:10px;padding:8px 12px}
+.qi .fb .fbex{margin:8px 0 4px}.qi .fb .fbo{margin:6px 0 2px;font-size:13px;color:var(--muted)}
+.qi .fb ul{margin:0 0 4px;padding-left:20px}
+#qres .qend{margin-top:8px;padding:16px;border-radius:12px;background:var(--paper)}
+.qnext{display:inline-block;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:999px;padding:10px 20px;margin-top:10px;background:var(--acc);color:var(--seltext)}
 .qnext.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .qact{display:flex;flex-wrap:wrap;gap:8px}
 .qend h3{margin-top:4px}
@@ -281,7 +299,7 @@ html[data-mode=night] .flowers{display:none}
 
 <section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
 
-<section class="sec" id="practice"><h2>Bài tập trắc nghiệm</h2><p class="hint">Ôn từ vựng trong bài bằng 3 bài trắc nghiệm, mỗi bài 50 câu. Câu hỏi theo ngôn ngữ đang chọn ở trên.</p><div id="quiz"></div></section>
+<section class="sec" id="practice"><h2>Bài tập trắc nghiệm</h2><p class="hint">3 bài, mỗi bài 50 câu, theo ngôn ngữ đang chọn ở trên. Bấm tên bài để chuyển.</p><div id="quiz"></div></section>
 
 <div class="pn" id="pn"></div>
 <p class="foot" id="foot"></p>
@@ -401,42 +419,46 @@ function buildQuiz(qi,l){const W=ALLW(),N=W.length,lh={en:1,zh:2,th:3,de:4}[l];
 let QZ=null;window.__bq=buildQuiz;
 const qkey=(qi,l)=>`luna-quiz-${D.meta.num}-${l}-${qi}`;
 function best(qi,l){try{return +localStorage.getItem(qkey(qi,l))||0;}catch(e){return 0;}}
-function renderEx(){QZ=null;
-  $("quiz").innerHTML=`<div class="qmenu">`+QT.map((q,i)=>{const b=best(i,lang);
-    return `<button type="button" class="qcard" data-q="${i}"><span class="qn">${i+1}</span><span><b>${q.t}</b><span class="qd">${q.d}</span><span class="qd">${buildQuiz(i,lang).length} câu${b?`. Điểm cao nhất: ${b}`:""}</span></span></button>`;}).join("")+`</div>`;
-  $("quiz").querySelectorAll(".qcard").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.q));}
-function startQuiz(qi,only){const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,ok:0,done:0,wrong:[],full:!only};showAll();$("quiz").scrollIntoView({block:"start"});}
+let QLAST=0;
+function renderEx(){startQuiz(QZ?QZ.qi:QLAST,null,true);}
+function startQuiz(qi,only,noScroll){QLAST=qi;const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,ok:0,done:0,wrong:[],full:!only};showAll();if(!noScroll)$("quiz").scrollIntoView({block:"start"});}
 function optLabel(w){const q=qWord(w,lang);return `<span class="ow">${q.w}</span>${q.r&&lang!=="en"&&lang!=="de"?`<span class="or">${q.r}</span>`:""}`;}
 function qPrompt(q){const W=ALLW(),w=W[q.w],k=QT[QZ.qi].k,qw=qWord(w,lang),ex=exOf(w,lang);
   if(k==="mean")return `<span class="qw">${qw.w}</span>${sayBtn(qw.w,lang)}${qw.r&&lang!=="en"?`<span class="rom">${qw.r}</span>`:""}`;
   if(k==="word")return `<span class="qw">${w.vi}</span>`;
   return `<span class="qs">${ex.s.replace(/<b>.*?<\/b>/g,'<span class="blank">＿＿＿</span>')}</span><span class="qt">${ex.t}</span>`;}
 function showAll(){const W=ALLW(),k=QT[QZ.qi].k,n=QZ.qs.length;
-  const items=QZ.qs.map((q,j)=>`<li class="qi" data-j="${j}"><div class="qh"><span class="qn">${j+1}</span><div class="qpr">${qPrompt(q)}</div></div>
-    <div class="opts">${q.o.map((i,m)=>`<button type="button" class="opt" data-i="${i}"><span class="ol">${"ABCD"[m]}</span><span>${k==="mean"?W[i].vi:optLabel(W[i])}</span></button>`).join("")}</div><div class="qfb" aria-live="polite"></div></li>`).join("");
-  $("quiz").innerHTML=`<div class="qbox"><div class="qtop"><button type="button" class="qback">← Chọn bài khác</button><span>${QT[QZ.qi].t}: ${n} câu</span><span class="qscore" id="qsc">Đã làm 0/${n} · Đúng 0</span></div>
-    <div class="qbar"><i id="qbar" style="width:0"></i></div><p class="qask">${QT[QZ.qi].d||""}</p><ol class="qlist">${items}</ol><div id="qres"></div></div>`;
-  $("quiz").querySelector(".qback").onclick=renderEx;
+  const sw=QT.map((q,i)=>{const bs=best(i,lang);return `<button type="button" data-q="${i}" aria-pressed="${i===QZ.qi}">${i+1}. ${q.t}${bs?`<small>${bs}/50</small>`:""}</button>`;}).join("");
+  const items=QZ.qs.map((q,j)=>`<li class="qi" data-j="${j}"><div class="qh"><span class="qn">${j+1}.</span><div class="qpr">${qPrompt(q)}</div></div>
+    <div class="opts">${q.o.map(i=>`<button type="button" class="opt" data-i="${i}">${k==="mean"?W[i].vi:optLabel(W[i])}</button>`).join("")}</div><div class="qfb"></div></li>`).join("");
+  $("quiz").innerHTML=`<div class="qbox"><div class="qhead"><div class="qsw">${sw}</div>
+    <div class="qstat"><span id="qsc">${QZ.full?"":"Làm lại câu sai · "}Đã làm <b>0</b>/${n} · Đúng <b>0</b></span><span class="qbar"><i id="qbar" style="width:0"></i></span><button type="button" class="qredo">Làm lại</button></div></div>
+    <p class="qask">${QT[QZ.qi].d}</p><ol class="qlist">${items}</ol><div id="qres"></div></div>`;
+  $("quiz").querySelectorAll(".qsw button").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.q));
+  $("quiz").querySelector(".qredo").onclick=()=>startQuiz(QZ.qi);
   $("quiz").querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(li,+b.dataset.i)));}
 function answer(li,i){const W=ALLW(),q=QZ.qs[+li.dataset.j],w=W[q.w],good=i===q.w,ex=exOf(w,lang),qw=qWord(w,lang),n=QZ.qs.length;
-  QZ.done++;if(good)QZ.ok++;else QZ.wrong.push(q);li.classList.add(good?"ok":"no");
+  QZ.done++;if(good)QZ.ok++;else QZ.wrong.push(q);li.classList.add(good?"ok":"no","done");
   li.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.i;if(v===q.w)b.classList.add("right");else if(v===i)b.classList.add("bad");});
   const others=q.o.filter(x=>x!==q.w).map(x=>`<li><b>${qWord(W[x],lang).w}</b>${W[x][lang]&&W[x][lang].r&&lang!=="de"?` <span class="rom-i">${W[x][lang].r}</span>`:""}: ${W[x].vi}</li>`).join("");
   const cf=D.confuse.find(c=>c.words.includes(w.en)&&q.o.some(x=>x!==q.w&&c.words.includes(W[x].en)))||D.confuse.find(c=>c.words.includes(w.en));
-  li.querySelector(".qfb").innerHTML=`<details class="fb ${good?"ok":"no"}"><summary><b>${good?"Đúng":"Sai"}</b> · ${qw.w}${qw.r&&lang!=="en"&&lang!=="de"?` (${qw.r})`:""}: ${w.vi}</summary>
+  li.querySelector(".qfb").innerHTML=`<details class="fb ${good?"ok":"no"}"><summary>Xem ví dụ và giải thích</summary>
    <p class="fbex"><span>${ex.s}</span>${sayBtn(ex.s,lang)}${ex.sr?`<span class="rom">${ex.sr}</span>`:""}<span class="tr">${ex.t}</span></p>
    <p class="fbo">Các lựa chọn khác:</p><ul>${others}</ul>${cf?`<p class="fbcf"><b>${cf.t}</b><br>${cf.x}</p>`:""}</details>`;
-  $("qsc").textContent=`Đã làm ${QZ.done}/${n} · Đúng ${QZ.ok}`;$("qbar").style.width=QZ.done/n*100+"%";
+  $("qsc").innerHTML=`${QZ.full?"":"Làm lại câu sai · "}Đã làm <b>${QZ.done}</b>/${n} · Đúng <b>${QZ.ok}</b>`;$("qbar").style.width=QZ.done/n*100+"%";
   if(QZ.done===n)finish();}
-function finish(){const W=ALLW(),n=QZ.qs.length;
+function finish(){const W=ALLW(),n=QZ.qs.length,qi=QZ.qi;
   if(QZ.full){try{if(QZ.ok>best(QZ.qi,lang))localStorage.setItem(qkey(QZ.qi,lang),QZ.ok);}catch(e){}}
   const wl=QZ.wrong.map(q=>{const w=W[q.w],x=qWord(w,lang);return `<li><b>${x.w}</b>${x.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${x.r}</span>`:""}: ${w.vi}</li>`;}).join("");
   $("qres").innerHTML=`<div class="qend"><h3>Kết quả: đúng ${QZ.ok}/${n} câu</h3><p>${QZ.ok===n?"Tuyệt vời, bạn đã nhớ hết các từ trong bài này!":QZ.ok>=n*.8?"Rất tốt! Ôn lại vài từ dưới đây nhé.":"Hãy ôn lại các từ dưới đây rồi làm lại các câu sai."}</p>
     ${wl?`<h4>Từ cần ôn (${QZ.wrong.length})</h4><ul class="wl">${wl}</ul>`:""}
-    <div class="qact">${QZ.wrong.length?`<button type="button" class="qnext" id="redoWrong">Làm lại các câu sai</button>`:""}<button type="button" class="qnext alt" id="redoAll">Làm lại cả bài</button><button type="button" class="qnext alt" id="toMenu">Chọn bài khác</button></div></div>`;
-  const wr=QZ.wrong.slice(),qi=QZ.qi;
+    <div class="qact">${QZ.wrong.length?`<button type="button" class="qnext" id="redoWrong">Làm lại ${QZ.wrong.length} câu sai</button>`:""}${qi<2?`<button type="button" class="qnext${QZ.wrong.length?" alt":""}" id="goNext">Sang bài ${qi+2}: ${QT[qi+1].t} →</button>`:`${D.meta.num<64?`<a class="qnext${QZ.wrong.length?" alt":""}" href="${f(D.meta.num+1)}">Sang Bài ${D.meta.num+1} →</a>`:""}`}<button type="button" class="qnext alt" id="redoAll">Làm lại cả bài</button></div></div>`;
+  const wr=QZ.wrong.slice();
   if($("redoWrong"))$("redoWrong").onclick=()=>startQuiz(qi,wr);
-  $("redoAll").onclick=()=>startQuiz(qi);$("toMenu").onclick=renderEx;}
+  if($("goNext"))$("goNext").onclick=()=>startQuiz(qi+1);
+  $("redoAll").onclick=()=>startQuiz(qi);
+  $("qres").scrollIntoView({block:"center",behavior:"smooth"});}
+const f=n=>`bai-${String(n).padStart(3,"0")}.html`;
 function renderTabs(){
   $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
@@ -448,10 +470,11 @@ $("title").textContent=D.meta.title;$("entitle").textContent=D.meta.en_title.rep
 $("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ vựng</span><span class="pill">4 ngôn ngữ</span>${D.meta.subtitle?`<span class="pill">Gồm: ${D.meta.subtitle.split(" · ").join(", ")}</span>`:""}`;
 $("foot").textContent="";
 $("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
-const f=n=>`bai-${String(n).padStart(3,"0")}.html`;const k=D.meta.num;
+const k=D.meta.num;
 $("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<64?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
 $("voiceSel").onchange=e=>{try{const k="luna-voice-"+vcode(lang);e.target.value?localStorage.setItem(k,e.target.value):localStorage.removeItem(k);}catch(err){}};
 renderNav();render();
+const setBarH=()=>{const b=document.querySelector(".bar");document.documentElement.style.setProperty("--barh",(getComputedStyle(b).position==="sticky"?b.offsetHeight:62)+"px");};setBarH();addEventListener("resize",setBarH);
 }
 </script>
 </body>
