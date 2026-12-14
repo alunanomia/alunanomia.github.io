@@ -155,6 +155,8 @@ table.g th:first-child{border-radius:8px 0 0 8px}table.g th:last-child{border-ra
 .fb ul,.wl{margin:6px 0;padding-left:20px}.fb li,.wl li{margin:3px 0}
 .rom-i{color:var(--muted);font-size:13.5px}
 .fbcf{font-size:14.5px;background:var(--leaf2);border-radius:10px;padding:8px 12px;margin:8px 0 0}
+.hv{font-size:12.5px;font-weight:500;color:var(--zh,#b4503a);border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-left:8px;opacity:.85;white-space:nowrap}
+.hv::before{content:"HV ";font-size:10.5px;opacity:.75}
 /* quiz v4 */
 .qtag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:4px}
 .qlisten .say{width:46px;height:46px}.qlisten .say svg{width:22px;height:22px}
@@ -275,7 +277,7 @@ html[data-mode=night] .flowers{display:none}
 <circle cx="100" cy="100" r="98" fill="url(#sglow)"/>
 <g stroke="#f7c95a" stroke-width="7" stroke-linecap="round" opacity=".85"><line x1="164.0" y1="100.0" x2="182.0" y2="100.0"/><line x1="155.4" y1="132.0" x2="171.0" y2="141.0"/><line x1="132.0" y1="155.4" x2="141.0" y2="171.0"/><line x1="100.0" y1="164.0" x2="100.0" y2="182.0"/><line x1="68.0" y1="155.4" x2="59.0" y2="171.0"/><line x1="44.6" y1="132.0" x2="29.0" y2="141.0"/><line x1="36.0" y1="100.0" x2="18.0" y2="100.0"/><line x1="44.6" y1="68.0" x2="29.0" y2="59.0"/><line x1="68.0" y1="44.6" x2="59.0" y2="29.0"/><line x1="100.0" y1="36.0" x2="100.0" y2="18.0"/><line x1="132.0" y1="44.6" x2="141.0" y2="29.0"/><line x1="155.4" y1="68.0" x2="171.0" y2="59.0"/></g>
 <circle cx="100" cy="100" r="50" fill="url(#sg)"/></svg><div class="wrap">
-  <div class="kicker"><a href="index.html" id="home">← Tất cả 64 bài</a><span id="kicker"></span></div>
+  <div class="kicker"><a href="index.html" id="home">← Tất cả 65 bài</a><span id="kicker"></span></div>
   <h1 id="title"></h1>
   <p class="entitle" id="entitle"></p>
   <div class="meta" id="meta"></div>
@@ -360,7 +362,7 @@ function head(w){
   if(lang==="de"){const g=gender(x.w);
     if(g){const t=`<span class="tags"><span class="gen ${g.c}">${g.l}</span><span class="pos">${w.pos}</span>${w.lv?`<span class="lv lv${w.lv[0]}" title="Cấp độ CEFR của từ tiếng Anh">${w.lv}</span>`:""}</span>`;
       return `<div class="head"><span class="gw ${g.c}">${x.w}</span>${sayBtn(x.w,lang)}<span class="en">${w.en}</span>${t}</div>`;}}
-  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span>${tags}</div>`;
+  return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}${x.hv?`<span class="hv" title="Âm Hán Việt">${x.hv}</span>`:""}<span class="en">${w.en}</span>${tags}</div>`;
 }
 function body(w){
   const x=lang==="en"?w.enx:w[lang];
@@ -479,7 +481,7 @@ function answer(li,m){const W=ALLW(),q=QZ.qs[+li.dataset.j],w=W[q.w],good=q.o[m]
   QZ.done++;if(good)QZ.ok++;else QZ.wrong.push(q);li.classList.add(good?"ok":"no","done");
   li.querySelectorAll(".opt").forEach((b,x)=>{b.disabled=true;if(q.o[x].ok)b.classList.add("right");else if(x===m)b.classList.add("bad");});
   const rom=qw.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${qw.r}</span>`:"";
-  const head=q.k==="gender"?`<b>${w.de.w}</b>: ${w.vi}`:`<b>${qw.w}</b>${rom}: ${w.vi}`;
+  const hv=lang==="zh"&&w.zh.hv?` <span class="hv">${w.zh.hv}</span>`:"";const head=q.k==="gender"?`<b>${w.de.w}</b>: ${w.vi}`:`<b>${qw.w}</b>${rom}${hv}: ${w.vi}`;
   const others=q.o.filter(o=>!o.ok&&o.i!==undefined).map(o=>`<li><b>${qWord(W[o.i],lang).w}</b>${W[o.i][lang]&&W[o.i][lang].r&&lang!=="de"?` <span class="rom-i">${W[o.i][lang].r}</span>`:""}: ${W[o.i].vi}</li>`).join("");
   const cf=(D.confuse||[]).find(c=>c.words.includes(w.en)&&q.o.some(o=>!o.ok&&o.i!==undefined&&c.words.includes(W[o.i].en)))||(D.confuse||[]).find(c=>c.words.includes(w.en));
   li.querySelector(".qfb").innerHTML=`<details class="fb ${good?"ok":"no"}"><summary>Xem đáp án, ví dụ và giải thích</summary>
@@ -490,7 +492,7 @@ function answer(li,m){const W=ALLW(),q=QZ.qs[+li.dataset.j],w=W[q.w],good=q.o[m]
   if(QZ.done===n)finish();}
 function finish(){const W=ALLW(),n=QZ.qs.length,qi=QZ.qi,L=QTL();
   const seen=new Set(),wl=QZ.wrong.filter(q=>!seen.has(q.w)&&seen.add(q.w)).map(q=>{const w=W[q.w],x=qWord(w,lang);return `<li><b>${lang==="de"?w.de.w:x.w}</b>${x.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${x.r}</span>`:""}: ${w.vi}</li>`;}).join("");
-  const nx=qi+1<L.length?`<button type="button" class="qnext${QZ.wrong.length?" alt":""}" id="goNext">Sang dạng tiếp: ${L[qi+1].t} →</button>`:(D.meta.num<64?`<a class="qnext${QZ.wrong.length?" alt":""}" href="${f(D.meta.num+1)}">Sang Bài ${D.meta.num+1} →</a>`:"");
+  const nx=qi+1<L.length?`<button type="button" class="qnext${QZ.wrong.length?" alt":""}" id="goNext">Sang dạng tiếp: ${L[qi+1].t} →</button>`:(D.meta.num<65?`<a class="qnext${QZ.wrong.length?" alt":""}" href="${f(D.meta.num+1)}">Sang Bài ${D.meta.num+1} →</a>`:"");
   $("qres").innerHTML=`<div class="qend"><h3>Kết quả: đúng ${QZ.ok}/${n} câu</h3><p>${QZ.ok===n?"Tuyệt vời, bạn làm đúng hết!":QZ.ok>=n*.8?"Rất tốt! Ôn lại vài từ dưới đây nhé.":"Hãy ôn lại các từ dưới đây rồi làm lại các câu sai."}</p>
     ${wl?`<h4>Từ cần ôn</h4><ul class="wl">${wl}</ul>`:""}
     <div class="qact">${QZ.wrong.length?`<button type="button" class="qnext" id="redoWrong">Làm lại ${QZ.wrong.length} câu sai</button>`:""}${nx}<button type="button" class="qnext alt" id="redoAll">Làm đề mới</button></div></div>`;
@@ -512,7 +514,7 @@ $("meta").innerHTML=`<span class="pill">${D.sections.reduce((a,s)=>a+s.words.len
 $("foot").textContent="";
 $("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);document.querySelectorAll(".w.show").forEach(w=>w.classList.remove("show"));};
 const k=D.meta.num;
-$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<64?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
+$("pn").innerHTML=(k>1?`<a href="${f(k-1)}">← Bài ${k-1}</a>`:"<span></span>")+`<a href="index.html">Lộ trình</a>`+(k<65?`<a href="${f(k+1)}">Bài ${k+1} →</a>`:"<span></span>");
 $("voiceSel").onchange=e=>{try{const k="luna-voice-"+vcode(lang);e.target.value?localStorage.setItem(k,e.target.value):localStorage.removeItem(k);}catch(err){}};
 renderNav();render();
 const setBarH=()=>{const b=document.querySelector(".bar");document.documentElement.style.setProperty("--barh",(getComputedStyle(b).position==="sticky"?b.offsetHeight:62)+"px");};setBarH();addEventListener("resize",setBarH);
