@@ -421,7 +421,11 @@ const qkey=(qi,l)=>`luna-quiz-${D.meta.num}-${l}-${qi}`;
 function best(qi,l){try{return +localStorage.getItem(qkey(qi,l))||0;}catch(e){return 0;}}
 let QLAST=0;
 function renderEx(){startQuiz(QZ?QZ.qi:QLAST,null,true);}
-function startQuiz(qi,only,noScroll){QLAST=qi;const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,ok:0,done:0,wrong:[],full:!only};showAll();if(!noScroll)$("quiz").scrollIntoView({block:"start"});}
+function startQuiz(qi,only,noScroll){QLAST=qi;const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,ok:0,done:0,wrong:[],full:!only};
+  const box=$("quiz"),bh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh"))||0,before=box.getBoundingClientRect().top;
+  showAll();if(noScroll)return;
+  const y=box.getBoundingClientRect().top+scrollY-bh;
+  if(before<bh)window.scrollTo({top:y,behavior:"instant"});}
 function optLabel(w){const q=qWord(w,lang);return `<span class="ow">${q.w}</span>${q.r&&lang!=="en"&&lang!=="de"?`<span class="or">${q.r}</span>`:""}`;}
 function qPrompt(q){const W=ALLW(),w=W[q.w],k=QT[QZ.qi].k,qw=qWord(w,lang),ex=exOf(w,lang);
   if(k==="mean")return `<span class="qw">${qw.w}</span>${sayBtn(qw.w,lang)}${qw.r&&lang!=="en"?`<span class="rom">${qw.r}</span>`:""}`;
