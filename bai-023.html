@@ -47,6 +47,21 @@ h3{font-size:17px;margin:30px 0 6px;display:flex;gap:10px;align-items:baseline}
 .nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:thin}
 .nav a{flex:none;font-size:13px;color:var(--ink);text-decoration:none;border-radius:999px;padding:4px 11px;background:var(--paper);border:1px solid var(--line)}
 .nav a:hover{border-color:var(--acc);color:var(--acc)}
+.nav.filters{display:flex;flex-direction:column;gap:6px;overflow:visible}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flabel{font-size:13.5px;color:var(--muted);min-width:4.6em}
+.fchip{font:inherit;font-size:13.5px;cursor:pointer;border-radius:999px;padding:4px 11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);min-height:30px}
+.fchip .n{color:var(--muted);font-size:12px}
+.fchip:hover{border-color:var(--acc)}
+.fchip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--seltext)}
+.fchip[aria-pressed=true] .n{color:inherit;opacity:.8}
+.fchip.lvA[aria-pressed=false]{background:var(--lvAb);color:var(--lvAc);border-color:transparent}
+.fchip.lvB[aria-pressed=false]{background:var(--lvBb);color:var(--lvBc);border-color:transparent}
+.fchip.lvC[aria-pressed=false]{background:var(--lvCb);color:var(--lvCc);border-color:transparent}
+[hidden]{display:none!important}
+.nav .frow.jump a{font-size:13px;color:var(--acc);text-decoration:none;font-weight:600;padding:2px 4px;background:none;border:none}
+.frow.jump a:hover{text-decoration:underline}
+#vocab.filtered .w{border-top:1px solid var(--line);border-radius:14px;margin-top:8px}
 .warn{color:#c0392b}html[data-mode=night] .warn{color:#ffb4a8}
 @media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
 .sec{scroll-margin-top:160px}
@@ -194,10 +209,11 @@ html[data-mode=night] .flowers{display:none}
     <span id="voiceNote"></span>
   </div>
     <div class="legend" aria-label="Chú thích màu giống của danh từ tiếng Đức">Màu giống danh từ:<span class="gen g-m">der</span><span class="gen g-f">die</span><span class="gen g-n">das</span><span class="gen g-pl">die (số nhiều)</span></div>
-  <nav class="nav" id="nav"></nav>
+  <nav class="nav filters" id="nav" aria-label="Bộ lọc từ vựng"></nav>
 </div>
 
 <section id="vocab"></section>
+  <p id="fEmpty" class="hint" hidden>Không có từ nào khớp bộ lọc. Bấm “Tất cả” để bỏ lọc.</p>
 
 <section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
 
@@ -269,11 +285,32 @@ function renderVocab(){
   let n=0;
   $("vocab").innerHTML=`<h2 class="sec" id="v">Từ vựng <span class="count">${D.sections.reduce((a,s)=>a+s.words.length,0)} từ</span></h2>`+
    D.sections.map((s,i)=>`<h3 class="sec" id="s${i}">${s.title} <span class="count">${s.words.length} từ</span></h3>`+
-     s.words.map(w=>`<div class="w">${head(w)}${body(w)}</div>`).join("")).join("");
+     s.words.map(w=>`<div class="w" data-lv="${w.lv||""}" data-pos="${cats(w.pos).join("|")}">${head(w)}${body(w)}</div>`).join("")).join("");
+  applyFilter();
 }
+const LVS=["A1","A2","B1","B2","C1","C2"];
+const POSORD=["danh từ","động từ","tính từ","trạng từ","cụm danh từ","cụm động từ","thành ngữ","cụm từ khác","từ loại khác"];
+function cats(pos){return [...new Set(String(pos||"").split(/,\s*/).map(p=>{p=p.trim();
+  if(p.startsWith("danh từ"))return "danh từ";if(p==="động từ"||p==="tính từ"||p==="trạng từ"||p==="cụm danh từ"||p==="thành ngữ")return p;
+  if(p.startsWith("cụm động từ"))return "cụm động từ";if(p.startsWith("cụm")||p==="câu cố định")return "cụm từ khác";return "từ loại khác";}))];}
+const FL={lv:new Set(),pos:new Set()};
+function applyFilter(){const v=$("vocab");if(!v)return;const on=FL.lv.size||FL.pos.size;let shown=0,total=0;
+  v.classList.toggle("filtered",!!on);
+  v.querySelectorAll(".w").forEach(el=>{total++;const ok=(!FL.lv.size||FL.lv.has(el.dataset.lv))&&(!FL.pos.size||el.dataset.pos.split("|").some(p=>FL.pos.has(p)));
+    el.hidden=!ok;if(ok)shown++;});
+  v.querySelectorAll("h3.sec").forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.classList.contains("w")){if(!n.hidden){any=true;break;}n=n.nextElementSibling;}h.hidden=!any;});
+  const c=v.querySelector("h2 .count");if(c)c.textContent=on?`đang hiện ${shown}/${total} từ`:`${total} từ`;
+  const e=$("fEmpty");if(e)e.hidden=!(on&&!shown);}
 function renderNav(){
-  $("nav").innerHTML=D.sections.map((s,i)=>`<a href="#s${i}">${s.title}</a>`).join("")+
-   `<a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a>`;
+  const all=D.sections.flatMap(s=>s.words),cl={},cp={};
+  all.forEach(w=>{if(w.lv)cl[w.lv]=(cl[w.lv]||0)+1;cats(w.pos).forEach(p=>cp[p]=(cp[p]||0)+1);});
+  const row=(key,label,items,cnt)=>`<div class="frow" role="group" aria-label="Lọc theo ${label.toLowerCase()}"><span class="flabel">${label}:</span>`+
+    `<button type="button" class="fchip" data-k="${key}" data-v="" aria-pressed="${!FL[key].size}">Tất cả</button>`+
+    items.filter(x=>cnt[x]).map(x=>`<button type="button" class="fchip${key==="lv"?" lv"+x[0]:""}" data-k="${key}" data-v="${x}" aria-pressed="${FL[key].has(x)}">${x} <span class="n">${cnt[x]}</span></button>`).join("")+`</div>`;
+  $("nav").innerHTML=row("lv","Cấp độ",LVS,cl)+row("pos","Từ loại",POSORD,cp)+
+   `<div class="frow jump"><a href="#confuse">Từ dễ nhầm</a><a href="#grammar">Ngữ pháp</a><a href="#practice">Bài tập</a></div>`;
+  $("nav").querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
+    if(!v)FL[k].clear();else FL[k].has(v)?FL[k].delete(v):FL[k].add(v);renderNav();applyFilter();});
 }
 function renderConfuse(){
   const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
