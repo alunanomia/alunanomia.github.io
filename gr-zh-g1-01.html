@@ -292,6 +292,7 @@ body{--barh:62px}
 @media(max-width:640px){.gtab{font-size:13.5px}.gtab th,.gtab td{padding:7px 8px}.gtab td:first-child{white-space:normal}}
 body.nopy .rom{display:none}
 .qi .rom{display:block}
+body.sp .qs .seg{margin-right:.35em}
 .blank{display:inline-block;min-width:2.6em;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc);font-weight:700;margin:0 2px}
 .seg{display:inline}
 .qi .opts.segs{grid-template-columns:repeat(4,auto);justify-content:start}
@@ -342,6 +343,7 @@ body.nopy .tok small{display:none}
   <label><input type="radio" name="rate" value="0.9" checked> Bình thường</label>
   <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
   <label><input type="checkbox" id="py" checked> Hiện pinyin</label>
+  
   <span id="voiceNote"></span>
 </div>
 <div id="theory"></div>
@@ -358,7 +360,7 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const LG=D.meta.lang||"zh";document.documentElement.style.setProperty("--acc",`var(--${LG})`);
 /* âm thanh */
-const synth=window.speechSynthesis||null;let voices=[];const CODE=LG==="th"?"th-TH":"zh-TW";
+const synth=window.speechSynthesis||null;let voices=[];const CODE={th:"th-TH",de:"de-DE",en:"en-GB"}[LG]||"zh-TW";
 const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox)\b/i;
 function score(v){const n=v.name,l=v.lang.toLowerCase().replace("_","-");let s=0;if(/premium|cao cấp/i.test(n))s+=30;else if(/enhanced|nâng cao|neural|natural/i.test(n))s+=20;if(l==="zh-tw")s+=9;else if(l==="zh-hk")s+=2;if(/google/i.test(n))s+=3;return s;}
 function pick(){const c=voices.filter(v=>v.lang.toLowerCase().startsWith(LG)&&!NOVELTY.test(v.name));let saved=null;try{saved=localStorage.getItem("luna-voice-"+CODE);}catch(e){}
@@ -370,8 +372,10 @@ const say=t=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" d
 function speak(t,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=CODE;const v=pick();if(v)u.voice=v;
   u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
   if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
-document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b);}});
-$("py").addEventListener("change",e=>document.body.classList.toggle("nopy",!e.target.checked));
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();
+  if(b.classList.contains("sayl")){const li=b.closest(".qi"),o=document.getElementById("once");if(o&&o.checked&&li&&!li.classList.contains("done")){if(b.dataset.n)return;b.dataset.n=1;b.style.opacity=.4;}}
+  speak(b.dataset.say,b);}});
+if($("py"))$("py").addEventListener("change",e=>document.body.classList.toggle("nopy",!e.target.checked));
 
 /* lý thuyết */
 const slug=i=>"g"+(i+1);
@@ -403,9 +407,9 @@ function build(k){const t=T_(k);
 const LAB={c:"Chọn đáp án",e:"Tìm lỗi sai",o:"Sắp xếp",p:"Hiểu nghĩa",l:"Nghe",r:"Đọc"},LABV={c:"Điền từ",p:"Nghĩa của từ"};
 const ASK={c:"Chọn từ điền vào chỗ trống.",e:"Phần nào bị sai?",o:"Sắp xếp thành câu đúng.",p:"Câu này nghĩa là gì?"},ASKV={c:"Chọn từ điền vào chỗ trống.",p:"Từ này nghĩa là gì?"};
 function prompt(q){
-  if(q.k==="c")return `<span class="qs">${esc(q.q[0])}<span class="blank">?</span>${esc(q.q[1])}</span><span class="rom">${esc(q.qr[0])} ___ ${esc(q.qr[1])}</span>`;
+  if(q.k==="c")return `<span class="qs">${esc(q.q[0])}<span class="blank">?</span>${esc(q.q[1])}</span>${(q.qr[0]||q.qr[1])?`<span class="rom">${esc(q.qr[0])} ___ ${esc(q.qr[1])}</span>`:""}`;
   if(q.k==="e")return `<span class="qs">${q.o.map((o,i)=>`<span class="seg"><u>${esc(o.t)}</u></span>`).join("")}</span>`;
-  if(q.k==="p")return `<span class="qs">${esc(q.s)}${say(q.s)}</span><span class="rom">${esc(q.r)}</span>`;
+  if(q.k==="p")return `<span class="qs">${esc(q.s)}${say(q.say||q.s)}</span>${q.r?`<span class="rom">${esc(q.r)}</span>`:""}`;
   if(q.k==="l")return `<button class="say sayl" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(q.s)}">${ICON}</button>`;
   if(q.k==="r")return `<span class="qs qbigt">${esc(q.s)}</span>`;
   return "";}
