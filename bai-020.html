@@ -155,7 +155,12 @@ table.g th:first-child{border-radius:8px 0 0 8px}table.g th:last-child{border-ra
 .fb ul,.wl{margin:6px 0;padding-left:20px}.fb li,.wl li{margin:3px 0}
 .rom-i{color:var(--muted);font-size:13.5px}
 .fbcf{font-size:14.5px;background:var(--leaf2);border-radius:10px;padding:8px 12px;margin:8px 0 0}
-/* quiz v3 */
+/* quiz v4 */
+.qtag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:4px}
+.qlisten .say{width:46px;height:46px}.qlisten .say svg{width:22px;height:22px}
+.qi .opts.o3{grid-template-columns:repeat(3,1fr)}
+.fbh2{margin:6px 0 0}
+
 .qhead{position:sticky;top:var(--barh,72px);z-index:4;background:var(--barbg);backdrop-filter:blur(10px);margin:-16px -20px 0;padding:12px 20px 10px;border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}
 .qsw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.qsw::-webkit-scrollbar{display:none}
 .qsw button{flex:none;white-space:nowrap}
@@ -299,7 +304,7 @@ html[data-mode=night] .flowers{display:none}
 <section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
 
 
-<section class="sec" id="practice"><h2>Bài tập trắc nghiệm</h2><p class="hint">3 bài, mỗi bài 50 câu, theo ngôn ngữ đang chọn ở trên. Bấm tên bài để chuyển.</p><div id="quiz"></div></section>
+<section class="sec" id="practice"><h2>Bài tập trắc nghiệm</h2><p class="hint">Mỗi dạng bài rút ngẫu nhiên 50 câu từ toàn bộ từ của bài, nên mỗi lần làm là một đề mới. Câu hỏi theo ngôn ngữ đang chọn ở trên.</p><div id="quiz"></div></section>
 
 <div class="pn" id="pn"></div>
 <p class="foot" id="foot"></p>
@@ -397,66 +402,98 @@ function renderConfuse(){
   $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
 }
 /* ---------- trắc nghiệm ---------- */
-function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const QT=[{k:"mean",t:"Nhận nghĩa",d:"Cho từ, chọn nghĩa tiếng Việt đúng."},{k:"word",t:"Nhớ từ",d:"Cho nghĩa tiếng Việt, chọn từ đúng."},{k:"cloze",t:"Điền vào câu",d:"Chọn từ đúng cho chỗ trống trong câu ví dụ."}];
+const QTALL=[
+ {k:"mean",t:"Nhận nghĩa",d:"Cho từ, chọn nghĩa tiếng Việt đúng."},
+ {k:"word",t:"Nhớ từ",d:"Cho nghĩa tiếng Việt, chọn từ đúng."},
+ {k:"cloze",t:"Điền vào câu",d:"Chọn từ đúng cho chỗ trống trong câu ví dụ."},
+ {k:"listen",t:"Nghe chọn từ",d:"Bấm loa để nghe, rồi chọn từ vừa nghe."},
+ {k:"gender",t:"der / die / das",d:"Chọn mạo từ đúng cho danh từ.",l:"de"},
+ {k:"tone",t:"Thanh điệu",d:"Chọn pinyin có thanh điệu đúng.",l:"zh"},
+ {k:"tone",t:"Phiên âm",d:"Chọn phiên âm đúng (thanh điệu, độ dài nguyên âm).",l:"th"},
+ {k:"mix",t:"Trộn tất cả",d:"Trộn ngẫu nhiên tất cả các dạng bài."}];
+const QTL=()=>QTALL.filter(q=>!q.l||q.l===lang);
 const ALLW=()=>D.sections.flatMap(s=>s.words);
 const qclean=t=>String(t).replace(/\s*\((?!Pl\.)[^)]*\)/g,"").trim();
 function qWord(w,l){if(l==="en")return{w:w.en,r:w.ipa};const x=w[l];return{w:qclean(x.w),r:x.r};}
 function exOf(w,l){return l==="en"?w.enx:w[l];}
-function buildQuiz(qi,l){const W=ALLW(),N=W.length,lh={en:1,zh:2,th:3,de:4}[l];
-  const order=shuf(W.map((_,i)=>i),rng(D.meta.num*97+lh));const r=rng(D.meta.num*1000+qi*10+lh);const qs=[];
-  for(let k=0;k<Math.min(50,N);k++){const wi=order[(qi*50+k)%N],w=W[wi];
-    if(QT[qi].k==="cloze"&&!/<b>/.test(exOf(w,l).s))continue;
-    const same=W.map((x,i)=>i).filter(i=>i!==wi&&cats(W[i].pos)[0]===cats(w.pos)[0]);
-    const other=W.map((x,i)=>i).filter(i=>i!==wi&&!same.includes(i));
-    const seen=new Set([w.vi.toLowerCase(),qWord(w,l).w.toLowerCase()]);const ds=[];
-    for(const i of shuf(same,r).concat(shuf(other,r))){if(ds.length>=3)break;const a=W[i].vi.toLowerCase(),b=qWord(W[i],l).w.toLowerCase();
-      if(seen.has(a)||seen.has(b))continue;seen.add(a);seen.add(b);ds.push(i);}
-    qs.push({w:wi,o:shuf([wi,...ds],r)});}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rClean=r=>String(r||"").replace(/\s*\(.*?\)/g,"").trim();
+function deNoun(w){const m=qclean(w.de.w).match(/^(der|die|das)\s+([^,(]+)/);return m?{a:m[1],n:m[2].trim()}:null;}
+function toneVars(r,l){
+  const TM=/[\u0304\u0301\u030C\u0300\u0302]/,marks=l==="zh"?["\u0304","\u0301","\u030C","\u0300",""]:["\u0300","\u0302","\u0301","\u030C",""];
+  const s=r.normalize("NFD"),out=new Set(),V=l==="zh"?/[aeiouü]/i:/[aeiouəɛɔʉ]/i;
+  [...s].forEach((c,i)=>{if(TM.test(c))marks.forEach(m=>{if(m!==c)out.add(s.slice(0,i)+m+s.slice(i+1));});});
+  let st=0;for(const seg of s.split(/([\s\-'’]+)/)){if(!/[\s\-'’]/.test(seg)&&!TM.test(seg)){const k=seg.search(V);if(k>=0)marks.filter(m=>m).forEach(m=>out.add(s.slice(0,st+k+1)+m+s.slice(st+k+1)));}st+=seg.length;}
+  if(l==="th"){const m=s.match(/([aeiouəɛɔʉ])\1/);if(m)out.add(s.replace(m[0],m[1]));else{const k=s.search(V);if(k>=0)out.add(s.slice(0,k+1)+s[k]+s.slice(k+1));}}
+  const ok=r.normalize("NFC");return shuf([...out].map(x=>x.normalize("NFC")).filter(x=>x!==ok)).slice(0,3);}
+function kindsFor(w,l){const ks=["mean","word","listen"];if(/<b>/.test(exOf(w,l).s))ks.push("cloze");
+  if(l==="de"&&deNoun(w))ks.push("gender");
+  if((l==="zh"||l==="th")&&rClean(w[l].r)&&toneVars(rClean(w[l].r),l).length===3)ks.push("tone");return ks;}
+function distract(wi,l){const W=ALLW(),w=W[wi];
+  const cf=(D.confuse||[]).filter(c=>c.words.includes(w.en)).flatMap(c=>c.words);
+  const conf=W.map((x,i)=>i).filter(i=>i!==wi&&cf.includes(W[i].en));
+  const same=W.map((x,i)=>i).filter(i=>i!==wi&&!conf.includes(i)&&cats(W[i].pos)[0]===cats(w.pos)[0]);
+  const other=W.map((x,i)=>i).filter(i=>i!==wi&&!conf.includes(i)&&!same.includes(i));
+  const seen=new Set([w.vi.toLowerCase(),qWord(w,l).w.toLowerCase()]),ds=[];
+  for(const i of shuf(conf).slice(0,2).concat(shuf(same),shuf(other))){if(ds.length>=3)break;const a=W[i].vi.toLowerCase(),b=qWord(W[i],l).w.toLowerCase();
+    if(seen.has(a)||seen.has(b))continue;seen.add(a);seen.add(b);ds.push(i);}
+  return ds;}
+function makeQ(wi,k,l){const w=ALLW()[wi];
+  if(k==="gender"){const g=deNoun(w);return{k,w:wi,o:["der","die","das"].map(t=>({t,ok:t===g.a}))};}
+  if(k==="tone"){const r=rClean(w[l].r);return{k,w:wi,o:shuf([r,...toneVars(r,l)]).map(t=>({t,ok:t===r}))};}
+  return{k,w:wi,o:shuf([wi,...distract(wi,l)]).map(i=>({i,ok:i===wi}))};}
+function buildQuiz(k,l){const W=ALLW(),qs=[];
+  for(const wi of shuf(W.map((_,i)=>i))){if(qs.length>=50)break;const ks=kindsFor(W[wi],l);
+    const kk=k==="mix"?ks[Math.floor(Math.random()*ks.length)]:k;if(!ks.includes(kk))continue;qs.push(makeQ(wi,kk,l));}
   return qs;}
-let QZ=null;window.__bq=buildQuiz;
-const qkey=(qi,l)=>`luna-quiz-${D.meta.num}-${l}-${qi}`;
-function best(qi,l){try{return +localStorage.getItem(qkey(qi,l))||0;}catch(e){return 0;}}
-let QLAST=0;
-function renderEx(){startQuiz(QZ?QZ.qi:QLAST,null,true);}
-function startQuiz(qi,only,noScroll){QLAST=qi;const all=buildQuiz(qi,lang);const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  QZ={qi,qs:mix(only?only:all).map(q=>({...q,o:mix(q.o)})),ok:0,done:0,wrong:[],full:!only};
+let QZ=null,QLAST=0;window.__bq=buildQuiz;window.__QT=QTALL;
+function renderEx(){const L=QTL();startQuiz(Math.min(QZ?QZ.qi:QLAST,L.length-1),null,true);}
+function startQuiz(qi,only,noScroll){QLAST=qi;const T=QTL()[qi];
+  const qs=only?shuf(only).map(q=>({...q,o:shuf(q.o)})):buildQuiz(T.k,lang);
+  QZ={qi,qs,ok:0,done:0,wrong:[],full:!only};
   const box=$("quiz"),bh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh"))||0,before=box.getBoundingClientRect().top;
   showAll();if(noScroll)return;
   const y=box.getBoundingClientRect().top+scrollY-bh;
   if(before<bh)window.scrollTo({top:y,behavior:"instant"});}
 function optLabel(w){const q=qWord(w,lang);return `<span class="ow">${q.w}</span>${q.r&&lang!=="en"&&lang!=="de"?`<span class="or">${q.r}</span>`:""}`;}
-function qPrompt(q){const W=ALLW(),w=W[q.w],k=QT[QZ.qi].k,qw=qWord(w,lang),ex=exOf(w,lang);
-  if(k==="mean")return `<span class="qw">${qw.w}</span>${sayBtn(qw.w,lang)}${qw.r&&lang!=="en"?`<span class="rom">${qw.r}</span>`:""}`;
-  if(k==="word")return `<span class="qw">${w.vi}</span>`;
-  return `<span class="qs">${ex.s.replace(/<b>.*?<\/b>/g,'<span class="blank">＿＿＿</span>')}</span>${ex.srb?`<span class="qsr">${ex.srb.replace(/＿＿＿/,'<span class="blank">＿＿＿</span>')}</span>`:""}<span class="qt">${ex.t}</span>`;}
-function showAll(){const W=ALLW(),k=QT[QZ.qi].k,n=QZ.qs.length;
-  const sw=QT.map((q,i)=>{const bs=best(i,lang);return `<button type="button" data-q="${i}" aria-pressed="${i===QZ.qi}">${i+1}. ${q.t}${bs?`<small>${bs}/50</small>`:""}</button>`;}).join("");
+const KN={mean:"Nhận nghĩa",word:"Nhớ từ",cloze:"Điền vào câu",listen:"Nghe",gender:"der/die/das",tone:"Phiên âm"};
+function qPrompt(q){const W=ALLW(),w=W[q.w],k=q.k,qw=qWord(w,lang),ex=exOf(w,lang),tag=QTL()[QZ.qi].k==="mix"?`<span class="qtag">${KN[k]}</span>`:"";
+  if(k==="mean")return tag+`<span class="qw">${qw.w}</span>${sayBtn(qw.w,lang)}${qw.r&&lang!=="en"?`<span class="rom">${qw.r}</span>`:""}`;
+  if(k==="word")return tag+`<span class="qw">${w.vi}</span>`;
+  if(k==="listen")return tag+`<span class="qlisten">${sayBtn(qw.w,lang)}</span><span class="qt">Nghe và chọn từ đúng</span>`;
+  if(k==="gender"){const g=deNoun(w);return tag+`<span class="qw">___ ${g.n}</span><span class="rom">${w.vi}</span>`;}
+  if(k==="tone")return tag+`<span class="qw">${qw.w}</span>${sayBtn(qw.w,lang)}<span class="rom">${w.vi}</span>`;
+  return tag+`<span class="qs">${ex.s.replace(/<b>.*?<\/b>/g,'<span class="blank">＿＿＿</span>')}</span>${ex.srb?`<span class="qsr">${ex.srb.replace(/＿＿＿/,'<span class="blank">＿＿＿</span>')}</span>`:""}<span class="qt">${ex.t}</span>`;}
+function oLabel(q,o){const W=ALLW();if(o.i===undefined)return `<span class="ow">${o.t}</span>`;return q.k==="mean"?W[o.i].vi:optLabel(W[o.i]);}
+function showAll(){const L=QTL(),T=L[QZ.qi],n=QZ.qs.length;
+  const sw=L.map((q,i)=>`<button type="button" data-q="${i}" aria-pressed="${i===QZ.qi}">${q.t}</button>`).join("");
   const items=QZ.qs.map((q,j)=>`<li class="qi" data-j="${j}"><div class="qh"><span class="qn">${j+1}.</span><div class="qpr">${qPrompt(q)}</div></div>
-    <div class="opts">${q.o.map(i=>`<button type="button" class="opt" data-i="${i}">${k==="mean"?W[i].vi:optLabel(W[i])}</button>`).join("")}</div><div class="qfb"></div></li>`).join("");
+    <div class="opts${q.o.length===3?" o3":""}">${q.o.map((o,m)=>`<button type="button" class="opt" data-m="${m}">${oLabel(q,o)}</button>`).join("")}</div><div class="qfb"></div></li>`).join("");
   $("quiz").innerHTML=`<div class="qbox"><div class="qhead"><div class="qsw">${sw}</div>
-    <div class="qstat"><span id="qsc">${QZ.full?"":"Làm lại câu sai · "}Đã làm <b>0</b>/${n} · Đúng <b>0</b></span><span class="qbar"><i id="qbar" style="width:0"></i></span><button type="button" class="qredo">Làm lại</button></div></div>
-    <p class="qask">${QT[QZ.qi].d}</p><ol class="qlist">${items}</ol><div id="qres"></div></div>`;
+    <div class="qstat"><span id="qsc">${QZ.full?"":"Làm lại câu sai · "}Đã làm <b>0</b>/${n} · Đúng <b>0</b></span><span class="qbar"><i id="qbar" style="width:0"></i></span><button type="button" class="qredo">Đề mới</button></div></div>
+    <p class="qask">${T.d}</p><ol class="qlist">${items}</ol><div id="qres"></div></div>`;
   $("quiz").querySelectorAll(".qsw button").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.q));
   $("quiz").querySelector(".qredo").onclick=()=>startQuiz(QZ.qi);
-  $("quiz").querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(li,+b.dataset.i)));}
-function answer(li,i){const W=ALLW(),q=QZ.qs[+li.dataset.j],w=W[q.w],good=i===q.w,ex=exOf(w,lang),qw=qWord(w,lang),n=QZ.qs.length;
+  $("quiz").querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(li,+b.dataset.m)));}
+function answer(li,m){const W=ALLW(),q=QZ.qs[+li.dataset.j],w=W[q.w],good=q.o[m].ok,ex=exOf(w,lang),qw=qWord(w,lang),n=QZ.qs.length;
   QZ.done++;if(good)QZ.ok++;else QZ.wrong.push(q);li.classList.add(good?"ok":"no","done");
-  li.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.i;if(v===q.w)b.classList.add("right");else if(v===i)b.classList.add("bad");});
-  const others=q.o.filter(x=>x!==q.w).map(x=>`<li><b>${qWord(W[x],lang).w}</b>${W[x][lang]&&W[x][lang].r&&lang!=="de"?` <span class="rom-i">${W[x][lang].r}</span>`:""}: ${W[x].vi}</li>`).join("");
-  const cf=D.confuse.find(c=>c.words.includes(w.en)&&q.o.some(x=>x!==q.w&&c.words.includes(W[x].en)))||D.confuse.find(c=>c.words.includes(w.en));
-  li.querySelector(".qfb").innerHTML=`<details class="fb ${good?"ok":"no"}"><summary>Xem ví dụ và giải thích</summary>
+  li.querySelectorAll(".opt").forEach((b,x)=>{b.disabled=true;if(q.o[x].ok)b.classList.add("right");else if(x===m)b.classList.add("bad");});
+  const rom=qw.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${qw.r}</span>`:"";
+  const head=q.k==="gender"?`<b>${w.de.w}</b>: ${w.vi}`:`<b>${qw.w}</b>${rom}: ${w.vi}`;
+  const others=q.o.filter(o=>!o.ok&&o.i!==undefined).map(o=>`<li><b>${qWord(W[o.i],lang).w}</b>${W[o.i][lang]&&W[o.i][lang].r&&lang!=="de"?` <span class="rom-i">${W[o.i][lang].r}</span>`:""}: ${W[o.i].vi}</li>`).join("");
+  const cf=(D.confuse||[]).find(c=>c.words.includes(w.en)&&q.o.some(o=>!o.ok&&o.i!==undefined&&c.words.includes(W[o.i].en)))||(D.confuse||[]).find(c=>c.words.includes(w.en));
+  li.querySelector(".qfb").innerHTML=`<details class="fb ${good?"ok":"no"}"><summary>Xem đáp án, ví dụ và giải thích</summary>
+   <p class="fbh2">${head}</p>
    <p class="fbex"><span>${ex.s}</span>${sayBtn(ex.s,lang)}${ex.sr?`<span class="rom">${ex.sr}</span>`:""}<span class="tr">${ex.t}</span></p>
-   <p class="fbo">Các lựa chọn khác:</p><ul>${others}</ul>${cf?`<p class="fbcf"><b>${cf.t}</b><br>${cf.x}</p>`:""}</details>`;
+   ${others?`<p class="fbo">Các lựa chọn khác:</p><ul>${others}</ul>`:""}${cf?`<p class="fbcf"><b>${cf.t}</b><br>${cf.x}</p>`:""}</details>`;
   $("qsc").innerHTML=`${QZ.full?"":"Làm lại câu sai · "}Đã làm <b>${QZ.done}</b>/${n} · Đúng <b>${QZ.ok}</b>`;$("qbar").style.width=QZ.done/n*100+"%";
   if(QZ.done===n)finish();}
-function finish(){const W=ALLW(),n=QZ.qs.length,qi=QZ.qi;
-  if(QZ.full){try{if(QZ.ok>best(QZ.qi,lang))localStorage.setItem(qkey(QZ.qi,lang),QZ.ok);}catch(e){}}
-  const wl=QZ.wrong.map(q=>{const w=W[q.w],x=qWord(w,lang);return `<li><b>${x.w}</b>${x.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${x.r}</span>`:""}: ${w.vi}</li>`;}).join("");
-  $("qres").innerHTML=`<div class="qend"><h3>Kết quả: đúng ${QZ.ok}/${n} câu</h3><p>${QZ.ok===n?"Tuyệt vời, bạn đã nhớ hết các từ trong bài này!":QZ.ok>=n*.8?"Rất tốt! Ôn lại vài từ dưới đây nhé.":"Hãy ôn lại các từ dưới đây rồi làm lại các câu sai."}</p>
-    ${wl?`<h4>Từ cần ôn (${QZ.wrong.length})</h4><ul class="wl">${wl}</ul>`:""}
-    <div class="qact">${QZ.wrong.length?`<button type="button" class="qnext" id="redoWrong">Làm lại ${QZ.wrong.length} câu sai</button>`:""}${qi<2?`<button type="button" class="qnext${QZ.wrong.length?" alt":""}" id="goNext">Sang bài ${qi+2}: ${QT[qi+1].t} →</button>`:`${D.meta.num<64?`<a class="qnext${QZ.wrong.length?" alt":""}" href="${f(D.meta.num+1)}">Sang Bài ${D.meta.num+1} →</a>`:""}`}<button type="button" class="qnext alt" id="redoAll">Làm lại cả bài</button></div></div>`;
+function finish(){const W=ALLW(),n=QZ.qs.length,qi=QZ.qi,L=QTL();
+  const seen=new Set(),wl=QZ.wrong.filter(q=>!seen.has(q.w)&&seen.add(q.w)).map(q=>{const w=W[q.w],x=qWord(w,lang);return `<li><b>${lang==="de"?w.de.w:x.w}</b>${x.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${x.r}</span>`:""}: ${w.vi}</li>`;}).join("");
+  const nx=qi+1<L.length?`<button type="button" class="qnext${QZ.wrong.length?" alt":""}" id="goNext">Sang dạng tiếp: ${L[qi+1].t} →</button>`:(D.meta.num<64?`<a class="qnext${QZ.wrong.length?" alt":""}" href="${f(D.meta.num+1)}">Sang Bài ${D.meta.num+1} →</a>`:"");
+  $("qres").innerHTML=`<div class="qend"><h3>Kết quả: đúng ${QZ.ok}/${n} câu</h3><p>${QZ.ok===n?"Tuyệt vời, bạn làm đúng hết!":QZ.ok>=n*.8?"Rất tốt! Ôn lại vài từ dưới đây nhé.":"Hãy ôn lại các từ dưới đây rồi làm lại các câu sai."}</p>
+    ${wl?`<h4>Từ cần ôn</h4><ul class="wl">${wl}</ul>`:""}
+    <div class="qact">${QZ.wrong.length?`<button type="button" class="qnext" id="redoWrong">Làm lại ${QZ.wrong.length} câu sai</button>`:""}${nx}<button type="button" class="qnext alt" id="redoAll">Làm đề mới</button></div></div>`;
   const wr=QZ.wrong.slice();
   if($("redoWrong"))$("redoWrong").onclick=()=>startQuiz(qi,wr);
   if($("goNext"))$("goNext").onclick=()=>startQuiz(qi+1);
