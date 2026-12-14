@@ -421,7 +421,8 @@ const qkey=(qi,l)=>`luna-quiz-${D.meta.num}-${l}-${qi}`;
 function best(qi,l){try{return +localStorage.getItem(qkey(qi,l))||0;}catch(e){return 0;}}
 let QLAST=0;
 function renderEx(){startQuiz(QZ?QZ.qi:QLAST,null,true);}
-function startQuiz(qi,only,noScroll){QLAST=qi;const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,ok:0,done:0,wrong:[],full:!only};
+function startQuiz(qi,only,noScroll){QLAST=qi;const all=buildQuiz(qi,lang);const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  QZ={qi,qs:mix(only?only:all).map(q=>({...q,o:mix(q.o)})),ok:0,done:0,wrong:[],full:!only};
   const box=$("quiz"),bh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh"))||0,before=box.getBoundingClientRect().top;
   showAll();if(noScroll)return;
   const y=box.getBoundingClientRect().top+scrollY-bh;
