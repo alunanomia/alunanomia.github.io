@@ -64,6 +64,14 @@ h3+.w:has(+h3),h3+.w:last-child{border-radius:14px}
 .tags .pos{background:var(--leaf2);color:var(--muted);font-weight:500}
 .lvA{background:var(--lvAb);color:var(--lvAc)}.lvB{background:var(--lvBb);color:var(--lvBc)}.lvC{background:var(--lvCb);color:var(--lvCc)}
 .mean{font-weight:600;font-size:16.5px}
+:root{--gm:#1f5fbf;--gmb:#e2ecfb;--gf:#c0392b;--gfb:#fbe5e2;--gn:#23833a;--gnb:#e0f3e4;--gp:#a9620a;--gpb:#fbecd7;--gx:#6a4fb0;--gxb:#ece6fb}
+html[data-mode=night]{--gm:#9cc2ff;--gmb:rgba(120,170,255,.18);--gf:#ff9e90;--gfb:rgba(255,130,110,.18);--gn:#93e3a6;--gnb:rgba(130,225,150,.16);--gp:#ffc677;--gpb:rgba(255,190,100,.18);--gx:#cbb8ff;--gxb:rgba(190,170,255,.18)}
+.gw.g-m{color:var(--gm)}.gw.g-f{color:var(--gf)}.gw.g-n{color:var(--gn)}.gw.g-pl{color:var(--gp)}.gw.g-x{color:var(--gx)}
+.tags .gen{font-weight:700}
+.gen.g-m{background:var(--gmb);color:var(--gm)}.gen.g-f{background:var(--gfb);color:var(--gf)}.gen.g-n{background:var(--gnb);color:var(--gn)}.gen.g-pl{background:var(--gpb);color:var(--gp)}.gen.g-x{background:var(--gxb);color:var(--gx)}
+.legend{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13.5px;color:var(--muted)}
+body.de .legend{display:flex}
+.legend span{font-weight:700;border-radius:999px;padding:3px 10px}
 .ex{margin-top:4px}
 .ex .s{font-size:15.5px}
 .ex .s b{color:var(--acc)}
@@ -185,6 +193,7 @@ html[data-mode=night] .flowers{display:none}
     <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
     <span id="voiceNote"></span>
   </div>
+    <div class="legend" aria-label="Chú thích màu giống của danh từ tiếng Đức">Màu giống danh từ:<span class="gen g-m">der</span><span class="gen g-f">die</span><span class="gen g-n">das</span><span class="gen g-pl">die (số nhiều)</span></div>
   <nav class="nav" id="nav"></nav>
 </div>
 
@@ -213,6 +222,10 @@ const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const synth=window.speechSynthesis||null;let voices=[];
 const vcode=l=>LANGS.find(x=>x.id===l).v;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function gender(t){const m=t.match(/^(der|die|das)(\/(der|die|das))?\s/);if(!m)return null;
+  if(m[1]==="die"&&/\(Pl\.\)/.test(t))return{c:"g-pl",l:"số nhiều"};
+  if(m[2])return{c:"g-x",l:"hai giống"};
+  return{der:{c:"g-m",l:"giống đực"},die:{c:"g-f",l:"giống cái"},das:{c:"g-n",l:"giống trung"}}[m[1]];}
 const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed)\b/i;
 function cands(code){const w=code.toLowerCase(),b=w.split("-")[0];
   return voices.filter(v=>v.lang.toLowerCase().replace("_","-").startsWith(b)&&!NOVELTY.test(v.name));}
@@ -243,6 +256,9 @@ function head(w){
   const tags=`<span class="tags"><span class="pos">${w.pos}</span>${w.lv?`<span class="lv lv${w.lv[0]}" title="Cấp độ CEFR của từ tiếng Anh">${w.lv}</span>`:""}</span>`;
   if(lang==="en") return `<div class="head">${w.en}${sayBtn(w.en,"en")}<span class="rom">${w.ipa}</span>${tags}</div>`;
   const x=w[lang];
+  if(lang==="de"){const g=gender(x.w);
+    if(g){const t=`<span class="tags"><span class="gen ${g.c}">${g.l}</span><span class="pos">${w.pos}</span>${w.lv?`<span class="lv lv${w.lv[0]}" title="Cấp độ CEFR của từ tiếng Anh">${w.lv}</span>`:""}</span>`;
+      return `<div class="head"><span class="gw ${g.c}">${x.w}</span>${sayBtn(x.w,lang)}<span class="en">${w.en}</span>${t}</div>`;}}
   return `<div class="head">${x.w}${sayBtn(x.w,lang)}${x.r?`<span class="rom">${x.r}</span>`:""}<span class="en">${w.en}</span>${tags}</div>`;
 }
 function body(w){
@@ -272,7 +288,7 @@ function renderTabs(){
   $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
 }
-function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);note();fillVoices();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);document.body.classList.toggle("de",lang==="de");note();fillVoices();renderTabs();renderVocab();renderConfuse();renderGrammar();renderEx();}
 
 $("kicker").textContent=`Bài ${D.meta.num}, chủ đề ${D.meta.topic||""}`;
 $("title").textContent=D.meta.title;$("entitle").textContent=D.meta.en_title.replace(/ · \d+\/\d+$/,"");
