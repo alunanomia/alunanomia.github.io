@@ -35,6 +35,7 @@ h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(
 main{padding-bottom:90px}
 h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:28px;letter-spacing:-.01em;margin:48px 0 14px}
 h3{font-size:17px;margin:30px 0 6px;display:flex;gap:10px;align-items:baseline}
+.opts-area{padding:4px 0 12px;border-bottom:1px solid var(--line)}
 .bar{position:sticky;top:0;z-index:5;background:var(--barbg);box-shadow:0 0 0 100vmax var(--barbg);clip-path:inset(0 -100vmax);backdrop-filter:blur(8px);padding:12px 0 10px;border-bottom:1px solid var(--line)}
 .tabs{display:inline-flex;gap:4px;background:var(--leaf2);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
 .tab{min-height:40px;border:0;background:transparent;color:var(--muted);padding:0 18px;border-radius:999px;font:600 15.5px/1 inherit;cursor:pointer}
@@ -64,7 +65,7 @@ h3{font-size:17px;margin:30px 0 6px;display:flex;gap:10px;align-items:baseline}
 #vocab.filtered .w{border-top:1px solid var(--line);border-radius:14px;margin-top:8px}
 .warn{color:#c0392b}html[data-mode=night] .warn{color:#ffb4a8}
 @media(max-width:640px){.bar{position:static}.sec{scroll-margin-top:10px}}
-.sec{scroll-margin-top:160px}
+.sec{scroll-margin-top:80px}
 #vocab>h2{margin-top:36px}
 #vocab h3.sec{padding-left:12px;border-left:4px solid var(--acc)}
 .w{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:6px 22px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-top:none}
@@ -120,6 +121,45 @@ table.g th:first-child{border-radius:8px 0 0 8px}table.g th:last-child{border-ra
 .pn a{color:var(--moss);text-decoration:none;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 18px}
 .pn a:hover{background:var(--leaf2)}
 .foot:empty{display:none}
+.qmenu{display:grid;gap:10px}
+.qcard{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qcard:hover{border-color:var(--acc)}
+.qcard b{display:block;font-size:17px}
+.qd{display:block;color:var(--muted);font-size:14px}
+.qn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accsoft);color:var(--acc);font-weight:700;font-size:18px}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px 20px}
+.qtop{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
+.qback{font:inherit;font-size:14px;background:none;border:0;color:var(--acc);cursor:pointer;font-weight:600;padding:4px 0}
+.qscore{font-weight:600;color:var(--acc)}
+.qbar{height:6px;border-radius:9px;background:var(--leaf2);margin:10px 0 16px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--acc)}
+.qp{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.qbig{font-size:28px;font-weight:700;line-height:1.25}
+.qp .rom{flex-basis:100%;font-size:15px}
+.qsent{font-size:19px;line-height:1.5}
+.blank{display:inline-block;color:var(--acc);font-weight:700;letter-spacing:2px}
+.qask{color:var(--muted);margin:6px 0 14px;font-size:15px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}.qbig{font-size:24px}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.ol{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--leaf2);color:var(--muted)}
+.ow{display:block;font-weight:600}.or{display:block;font-size:13.5px;color:var(--muted)}
+.opt.right{border-color:#2e9b55;background:rgba(46,155,85,.12)}.opt.right .ol{background:#2e9b55;color:#fff}
+.opt.bad{border-color:#d0483a;background:rgba(208,72,58,.10)}.opt.bad .ol{background:#d0483a;color:#fff}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--paper);border-left:4px solid #2e9b55}
+.fb.no{border-left-color:#d0483a}
+.fbh{margin:0 0 6px;font-weight:600}
+.fbex{margin:0 0 6px}.fbex .tr{display:block}
+.fb details{margin:6px 0}.fb summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14.5px}
+.fb ul,.wl{margin:6px 0;padding-left:20px}.fb li,.wl li{margin:3px 0}
+.rom-i{color:var(--muted);font-size:13.5px}
+.fbcf{font-size:14.5px;background:var(--leaf2);border-radius:10px;padding:8px 12px;margin:8px 0 0}
+.qnext{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:999px;padding:10px 20px;margin-top:10px;background:var(--acc);color:var(--seltext)}
+.qnext.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.qact{display:flex;flex-wrap:wrap;gap:8px}
+.qend h3{margin-top:4px}
+
 
 html[data-mode=night] body{background:#0b1230 linear-gradient(180deg,#070d24 0%,#101a42 55%,#16234f 100%) fixed}
 html[data-mode=night] body::before,html[data-mode=night] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
@@ -200,6 +240,8 @@ html[data-mode=night] .flowers{display:none}
 
 <div class="bar">
   <div class="tabs" role="tablist" id="tabs"></div>
+</div>
+<div class="opts-area">
   <div class="tools">
     <span>Âm thanh:</span>
     <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
@@ -219,7 +261,7 @@ html[data-mode=night] .flowers{display:none}
 
 <section class="sec" id="grammar"><h2>Ngữ pháp</h2><div class="gram" id="gram"></div></section>
 
-<section class="sec" id="practice"><h2>Bài tập: dịch sang tiếng Việt</h2><p class="hint">Dịch trong đầu hoặc ra giấy trước, rồi bấm “Xem đáp án”.</p><div id="exList"></div></section>
+<section class="sec" id="practice"><h2>Bài tập trắc nghiệm</h2><p class="hint">Ôn từ vựng trong bài bằng 3 bài trắc nghiệm, mỗi bài 50 câu. Câu hỏi theo ngôn ngữ đang chọn ở trên.</p><div id="quiz"></div></section>
 
 <div class="pn" id="pn"></div>
 <p class="foot" id="foot"></p>
@@ -317,10 +359,62 @@ function renderConfuse(){
   $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
 }
 function renderGrammar(){const g=D.grammar[lang];const L=Array.isArray(g)?g:[g];$("gram").innerHTML=L.map((x,i)=>`<h3>${L.length>1?(i+1)+". ":""}${x.t} <span class="count">${x.lvl}</span></h3>${x.html}`).join("");}
-function renderEx(){
-  $("exList").innerHTML=D.exercises[lang].map((e,i)=>{const [s,r]=e[0].split("|");
-    return `<div class="ex2"><span class="n">${i+1}.</span><span class="s">${s}</span>${sayBtn(s,lang)}${r?`<span class="rom">${r}</span>`:""}<details><summary>Xem đáp án</summary><div class="ans">${e[1]}</div></details></div>`;}).join("");
-}
+/* ---------- trắc nghiệm ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const QT=[{k:"mean",t:"Nhận nghĩa",d:"Cho từ, chọn nghĩa tiếng Việt đúng."},{k:"word",t:"Nhớ từ",d:"Cho nghĩa tiếng Việt, chọn từ đúng."},{k:"cloze",t:"Điền vào câu",d:"Chọn từ đúng cho chỗ trống trong câu ví dụ."}];
+const ALLW=()=>D.sections.flatMap(s=>s.words);
+const qclean=t=>String(t).replace(/\s*\((?!Pl\.)[^)]*\)/g,"").trim();
+function qWord(w,l){if(l==="en")return{w:w.en,r:w.ipa};const x=w[l];return{w:qclean(x.w),r:x.r};}
+function exOf(w,l){return l==="en"?w.enx:w[l];}
+function buildQuiz(qi,l){const W=ALLW(),N=W.length,lh={en:1,zh:2,th:3,de:4}[l];
+  const order=shuf(W.map((_,i)=>i),rng(D.meta.num*97+lh));const r=rng(D.meta.num*1000+qi*10+lh);const qs=[];
+  for(let k=0;k<Math.min(50,N);k++){const wi=order[(qi*50+k)%N],w=W[wi];
+    if(QT[qi].k==="cloze"&&!/<b>/.test(exOf(w,l).s))continue;
+    const same=W.map((x,i)=>i).filter(i=>i!==wi&&cats(W[i].pos)[0]===cats(w.pos)[0]);
+    const other=W.map((x,i)=>i).filter(i=>i!==wi&&!same.includes(i));
+    const seen=new Set([w.vi.toLowerCase(),qWord(w,l).w.toLowerCase()]);const ds=[];
+    for(const i of shuf(same,r).concat(shuf(other,r))){if(ds.length>=3)break;const a=W[i].vi.toLowerCase(),b=qWord(W[i],l).w.toLowerCase();
+      if(seen.has(a)||seen.has(b))continue;seen.add(a);seen.add(b);ds.push(i);}
+    qs.push({w:wi,o:shuf([wi,...ds],r)});}
+  return qs;}
+let QZ=null;window.__bq=buildQuiz;
+const qkey=(qi,l)=>`luna-quiz-${D.meta.num}-${l}-${qi}`;
+function best(qi,l){try{return +localStorage.getItem(qkey(qi,l))||0;}catch(e){return 0;}}
+function renderEx(){QZ=null;
+  $("quiz").innerHTML=`<div class="qmenu">`+QT.map((q,i)=>{const b=best(i,lang);
+    return `<button type="button" class="qcard" data-q="${i}"><span class="qn">${i+1}</span><span><b>${q.t}</b><span class="qd">${q.d}</span><span class="qd">${buildQuiz(i,lang).length} câu${b?`. Điểm cao nhất: ${b}`:""}</span></span></button>`;}).join("")+`</div>`;
+  $("quiz").querySelectorAll(".qcard").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.q));}
+function startQuiz(qi,only){const all=buildQuiz(qi,lang);QZ={qi,qs:only?only:all,i:0,ok:0,wrong:[],full:!only};showQ();$("quiz").scrollIntoView({block:"start"});}
+function optLabel(w){const q=qWord(w,lang);return `<span class="ow">${q.w}</span>${q.r&&lang!=="en"&&lang!=="de"?`<span class="or">${q.r}</span>`:""}`;}
+function showQ(){const W=ALLW(),q=QZ.qs[QZ.i],w=W[q.w],k=QT[QZ.qi].k,qw=qWord(w,lang),ex=exOf(w,lang);let prompt;
+  if(k==="mean")prompt=`<div class="qp"><span class="qbig">${qw.w}</span>${sayBtn(qw.w,lang)}${qw.r?`<span class="rom">${qw.r}</span>`:""}</div><p class="qask">Từ này nghĩa là gì?</p>`;
+  else if(k==="word")prompt=`<div class="qp"><span class="qbig">${w.vi}</span></div><p class="qask">Chọn từ có nghĩa này.</p>`;
+  else prompt=`<div class="qp"><span class="qsent">${ex.s.replace(/<b>.*?<\/b>/g,'<span class="blank">＿＿＿</span>')}</span></div><p class="qask">${ex.t}</p>`;
+  const opts=q.o.map((i,n)=>`<button type="button" class="opt" data-i="${i}"><span class="ol">${"ABCD"[n]}</span><span>${k==="mean"?W[i].vi:optLabel(W[i])}</span></button>`).join("");
+  $("quiz").innerHTML=`<div class="qbox"><div class="qtop"><button type="button" class="qback">← Chọn bài khác</button><span>${QT[QZ.qi].t}: câu ${QZ.i+1}/${QZ.qs.length}</span><span class="qscore">Đúng ${QZ.ok}</span></div>
+    <div class="qbar"><i style="width:${QZ.i/QZ.qs.length*100}%"></i></div>${prompt}<div class="opts">${opts}</div><div class="qfb" id="qfb" aria-live="polite"></div></div>`;
+  $("quiz").querySelector(".qback").onclick=renderEx;
+  $("quiz").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));}
+function answer(i){const W=ALLW(),q=QZ.qs[QZ.i],w=W[q.w],k=QT[QZ.qi].k,good=i===q.w,ex=exOf(w,lang),qw=qWord(w,lang);
+  if(good)QZ.ok++;else QZ.wrong.push(q);
+  $("quiz").querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.i;if(v===q.w)b.classList.add("right");else if(v===i)b.classList.add("bad");});
+  const others=q.o.filter(x=>x!==q.w).map(x=>`<li><b>${qWord(W[x],lang).w}</b>${W[x][lang]&&W[x][lang].r&&lang!=="de"?` <span class="rom-i">${W[x][lang].r}</span>`:""}: ${W[x].vi}</li>`).join("");
+  const cf=D.confuse.find(c=>c.words.includes(w.en)&&q.o.some(x=>x!==q.w&&c.words.includes(W[x].en)))||D.confuse.find(c=>c.words.includes(w.en));
+  $("qfb").innerHTML=`<div class="fb ${good?"ok":"no"}"><p class="fbh">${good?"Chính xác!":"Chưa đúng."} Đáp án: <b>${qw.w}</b>${qw.r&&lang!=="de"?` (${qw.r})`:""}, nghĩa là “${w.vi}”.</p>
+   <p class="fbex"><span>${ex.s}</span>${sayBtn(ex.s,lang)}${ex.sr?`<span class="rom">${ex.sr}</span>`:""}<span class="tr">${ex.t}</span></p>
+   <details${good?"":" open"}><summary>Giải thích các lựa chọn khác</summary><ul>${others}</ul>${cf?`<p class="fbcf"><b>${cf.t}</b><br>${cf.x}</p>`:""}</details>
+   <button type="button" class="qnext">${QZ.i+1<QZ.qs.length?"Câu tiếp theo":"Xem kết quả"}</button></div>`;
+  const nb=$("quiz").querySelector(".qnext");nb.onclick=()=>{QZ.i++;QZ.i<QZ.qs.length?showQ():finish();};nb.focus({preventScroll:true});}
+function finish(){const W=ALLW(),n=QZ.qs.length;
+  if(QZ.full){try{if(QZ.ok>best(QZ.qi,lang))localStorage.setItem(qkey(QZ.qi,lang),QZ.ok);}catch(e){}}
+  const wl=QZ.wrong.map(q=>{const w=W[q.w],x=qWord(w,lang);return `<li><b>${x.w}</b>${x.r&&lang!=="en"&&lang!=="de"?` <span class="rom-i">${x.r}</span>`:""}: ${w.vi}</li>`;}).join("");
+  $("quiz").innerHTML=`<div class="qbox qend"><h3>${QT[QZ.qi].t}: đúng ${QZ.ok}/${n} câu</h3><p>${QZ.ok===n?"Tuyệt vời, bạn đã nhớ hết các từ trong bài này!":QZ.ok>=n*.8?"Rất tốt! Ôn lại vài từ dưới đây là thuộc hết.":"Hãy ôn lại các từ dưới đây rồi làm lại nhé."}</p>
+    ${wl?`<h4>Từ cần ôn (${QZ.wrong.length})</h4><ul class="wl">${wl}</ul>`:""}
+    <div class="qact">${QZ.wrong.length?`<button type="button" class="qnext" id="redoWrong">Làm lại các câu sai</button>`:""}<button type="button" class="qnext alt" id="redoAll">Làm lại cả bài</button><button type="button" class="qnext alt" id="toMenu">Chọn bài khác</button></div></div>`;
+  const wr=QZ.wrong.slice(),qi=QZ.qi;
+  if($("redoWrong"))$("redoWrong").onclick=()=>startQuiz(qi,wr);
+  $("redoAll").onclick=()=>startQuiz(qi);$("toMenu").onclick=renderEx;}
 function renderTabs(){
   $("tabs").innerHTML=LANGS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("vocab-lang",lang);}catch(e){}render();});
