@@ -357,7 +357,9 @@ const THV=(()=>{
     let r,mi=0,star=false;
     if(nu==="ia"||nu==="ʉa"||nu==="ua"){const o={ia:["ia","iê"],"ʉa":["ưa","ươ"],ua:["ua","uô"]}[nu];
       if(!F&&!G)r=o[0];else{r=o[1];mi=1;}}
-    else if(long)r=LONG[nu];
+    else if(long){r=LONG[nu];
+      /* tiếng Việt đọc "ong/ông/oc/ôc" ngắn và tròn môi, nên âm dài trước -ng, -k viết đôi: noóng, môông, boọc, luuc */
+      if((nu==="ɔɔ"||nu==="oo"||nu==="uu")&&(F==="ng"||F==="k")&&!G){r=r+r;mi=1;}}
     else if(nu==="a"){if(G==="Y"){r="ay";}else if(G==="W"){r="au";}else if(F)r="ă";else{r="a";star=true;}}
     else if(nu==="ə"){if(F)r="â";else{r="ơ";star=true;}}
     else{r=SHORT[nu];star=true;}
