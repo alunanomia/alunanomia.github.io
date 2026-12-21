@@ -498,7 +498,7 @@ const ASK={c:"Chọn từ điền vào chỗ trống.",e:"Phần nào bị sai?"
 function prompt(q){
   if(q.k==="c")return `<span class="qs">${esc(q.q[0])}<span class="blank">?</span>${esc(q.q[1])}</span>${(q.qr[0]||q.qr[1])?`<span class="rom">${esc(q.qr[0])} ___ ${esc(q.qr[1])}</span>`:""}`;
   if(q.k==="e")return `<span class="qs">${q.o.map((o,i)=>`<span class="seg"><u>${esc(o.t)}</u></span>`).join("")}</span>`;
-  if(q.k==="p")return `<span class="qs">${esc(q.s)}${say(q.say||q.s)}</span>${q.r?`<span class="rom">${esc(q.r)}</span>`:""}`;
+  if(q.k==="p")return `<span class="qs">${esc(q.s)}${q.nosay?"":say(q.say||q.s)}</span>${q.r?`<span class="rom">${esc(q.r)}</span>`:""}`;
   if(q.k==="l")return `<button class="say sayl" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(q.s)}">${ICON}</button>`;
   if(q.k==="r")return `<span class="qs qbigt">${esc(q.s)}</span>`;
   return "";}
