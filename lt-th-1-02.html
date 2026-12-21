@@ -87,6 +87,7 @@ h3+.w:has(+h3),h3+.w:last-child{border-radius:14px}
 .tags .pos{background:var(--leaf2);color:var(--muted);font-weight:500}
 .lvA{background:var(--lvAb);color:var(--lvAc)}.lvB{background:var(--lvBb);color:var(--lvBc)}.lvC{background:var(--lvCb);color:var(--lvCc)}
 .mean{font-weight:600;font-size:16.5px}
+.clf{font-size:14.5px;color:var(--muted);margin-top:2px}.clf .clw{color:var(--ink,inherit);font-weight:600}.clf .rom{display:inline;margin-left:6px}.clf .say{vertical-align:middle}
 :root{--gm:#1f5fbf;--gmb:#e2ecfb;--gf:#c0392b;--gfb:#fbe5e2;--gn:#23833a;--gnb:#e0f3e4;--gp:#a9620a;--gpb:#fbecd7;--gx:#6a4fb0;--gxb:#ece6fb}
 html[data-mode=night]{--gm:#9cc2ff;--gmb:rgba(120,170,255,.18);--gf:#ff9e90;--gfb:rgba(255,130,110,.18);--gn:#93e3a6;--gnb:rgba(130,225,150,.16);--gp:#ffc677;--gpb:rgba(255,190,100,.18);--gx:#cbb8ff;--gxb:rgba(190,170,255,.18)}
 .gw.g-m{color:var(--gm)}.gw.g-f{color:var(--gf)}.gw.g-n{color:var(--gn)}.gw.g-pl{color:var(--gp)}.gw.g-x{color:var(--gx)}
@@ -102,7 +103,7 @@ body.de .legend{display:flex}
 .say{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;width:30px;height:30px;padding:0;margin-left:6px;cursor:pointer;vertical-align:-7px;display:inline-grid;place-items:center;color:var(--acc)}
 .say:hover,.say.on{background:var(--accsoft);border-color:var(--acc)}
 .say svg{width:15px;height:15px}
-body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr,body.hide .w:not(.show) .gl{filter:blur(6px);user-select:none}
+body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr,body.hide .w:not(.show) .gl,body.hide .w:not(.show) .clf{filter:blur(6px);user-select:none}
 body.hide .w{cursor:pointer}
 @media(max-width:640px){.w{grid-template-columns:1fr;padding:14px}.head{font-size:18px}}
 .cf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
@@ -390,7 +391,7 @@ function thRomBind(){const s=document.getElementById("romSel");if(!s)return;s.va
 
 if(ONLY==="th"){$("romSlot").innerHTML=thRomSel();thRomBind();
   if(TH_ROM==="vi")(D.culture||[]).forEach(c=>(c.ex||[]).forEach(e=>e[1]=THV.conv(e[1])));
-  if(TH_ROM==="vi")D.sections.forEach(sec=>sec.words.forEach(w=>{const x=w.th;if(!x)return;x.r=THV.conv(x.r);x.sr=THV.conv(x.sr);if(x.srb)x.srb=THV.conv(x.srb);}));}
+  if(TH_ROM==="vi")D.sections.forEach(sec=>sec.words.forEach(w=>{const x=w.th;if(!x)return;x.r=THV.conv(x.r);x.sr=THV.conv(x.sr);if(x.srb)x.srb=THV.conv(x.srb);if(x.cl)x.cl=[x.cl[0],THV.conv(x.cl[1])];}));}
 
 /* ---- âm thanh ---- */
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -438,7 +439,7 @@ function head(w){
 }
 function body(w){
   const x=lang==="en"?w.enx:w[lang];
-  return `<div><div class="mean">${w.vi}</div><div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+  return `<div><div class="mean">${w.vi}</div>${x.cl?`<div class="clf">Lượng từ: <span class="clw">${x.cl[0]}</span>${sayBtn(x.cl[0],lang)}<span class="rom">${x.cl[1]}</span></div>`:""}<div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
 }
 function renderVocab(){
   let n=0;
