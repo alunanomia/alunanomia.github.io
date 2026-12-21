@@ -97,6 +97,7 @@ html[data-mode=night]{--gm:#9cc2ff;--gmb:rgba(120,170,255,.18);--gf:#ff9e90;--gf
 body.de .legend{display:flex}
 .legend span{font-weight:700;border-radius:999px;padding:3px 10px}
 .ex{margin-top:4px}
+.ex2{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}
 .ex .s{font-size:15.5px}
 .ex .s b{color:var(--acc)}
 .tr{font-size:14px;color:var(--muted)}
@@ -391,7 +392,7 @@ function thRomBind(){const s=document.getElementById("romSel");if(!s)return;s.va
 
 if(ONLY==="th"){$("romSlot").innerHTML=thRomSel();thRomBind();
   if(TH_ROM==="vi")(D.culture||[]).forEach(c=>(c.ex||[]).forEach(e=>e[1]=THV.conv(e[1])));
-  if(TH_ROM==="vi")D.sections.forEach(sec=>sec.words.forEach(w=>{const x=w.th;if(!x)return;x.r=THV.conv(x.r);x.sr=THV.conv(x.sr);if(x.srb)x.srb=THV.conv(x.srb);if(x.cl)x.cl=[x.cl[0],THV.conv(x.cl[1])];}));}
+  if(TH_ROM==="vi")D.sections.forEach(sec=>sec.words.forEach(w=>{const x=w.th;if(!x)return;x.r=THV.conv(x.r);x.sr=THV.conv(x.sr);if(x.srb)x.srb=THV.conv(x.srb);if(x.cl)x.cl=[x.cl[0],THV.conv(x.cl[1])];if(x.x2)x.x2.sr=THV.conv(x.x2.sr);}));}
 
 /* ---- âm thanh ---- */
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -439,7 +440,7 @@ function head(w){
 }
 function body(w){
   const x=lang==="en"?w.enx:w[lang];
-  return `<div><div class="mean">${w.vi}</div>${x.cl?`<div class="clf">Lượng từ: <span class="clw">${x.cl[0]}</span>${sayBtn(x.cl[0],lang)}<span class="rom">${x.cl[1]}</span></div>`:""}<div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div></div>`;
+  return `<div><div class="mean">${w.vi}</div>${x.cl?`<div class="clf">Lượng từ: <span class="clw">${x.cl[0]}</span>${sayBtn(x.cl[0],lang)}<span class="rom">${x.cl[1]}</span></div>`:""}<div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div>${x.x2?`<div class="ex ex2"><span class="s">${x.x2.s}</span>${sayBtn(x.x2.s,lang)}<span class="rom">${x.x2.sr}</span><div class="tr">${x.x2.t}</div></div>`:""}</div>`;
 }
 function renderVocab(){
   let n=0;
