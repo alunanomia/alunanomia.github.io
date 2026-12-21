@@ -196,12 +196,12 @@ html[data-mode=night] .qnext{color:#0b1230}
 </ul>
 <h2>Khi nào chuyển sang chặng mới</h2>
 <ul>
-<li>Làm <b>Ôn tập chặng (200 câu)</b>. Đạt <b>từ 80% trở lên</b> thì chuyển chặng.</li>
+<li>Làm <b>Ôn tập chặng (50 câu)</b>. Đạt <b>từ 80% trở lên</b> thì chuyển chặng.</li>
 <li>Dưới 80%: xem lại danh sách "Từ cần ôn" ở cuối bài, học lại các bài có nhiều câu sai, rồi làm đề mới (đề rút ngẫu nhiên nên lần nào cũng khác).</li>
 <li>Không cần học hết các bài từ vựng chủ đề trước khi chuyển chặng. Bài chủ đề là phần học thêm, học song song lúc nào cũng được.</li>
 </ul>
 <h2>Bắt đầu từ đâu</h2>
-<p>Làm <b>Kiểm tra xếp chặng</b> một lần. Trang sẽ gợi ý chặng nên bắt đầu. Kết quả chỉ để tham khảo: thấy chặng đó quá dễ thì cứ làm Ôn tập chặng 200 câu để kiểm tra, đạt 80% thì đi tiếp.</p>
+<p>Làm <b>Kiểm tra xếp chặng</b> một lần. Trang sẽ gợi ý chặng nên bắt đầu. Kết quả chỉ để tham khảo: thấy chặng đó quá dễ thì cứ làm Ôn tập chặng 50 câu để kiểm tra, đạt 80% thì đi tiếp.</p>
 
 <h2>Nhờ Claude chấm và chữa bài</h2>
 <p>Trang web không chấm được bài viết và bài nói. Bạn gửi bài vào cuộc trò chuyện với Claude, kèm thông tin để chấm đúng tiêu chí. Ví dụ:</p>
@@ -239,8 +239,8 @@ box.querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b
 function result(){const st=[...new Set(Q.map(q=>q.s))].sort();let start=null;
   const rows=st.map(s=>{const tot=Q.filter(q=>q.s===s).length,[r]=per[s]||[0];const pass=r/tot>=0.75;if(!pass&&start===null)start=s;
     return `<tr><td>Chặng ${s}</td><td>${r}/${tot}</td><td>${pass?"✓ Vững":"Cần học"}</td></tr>`;}).join("");
-  const msg=start===null?`Bạn làm tốt tất cả các phần. Hãy bắt đầu từ <b>Chặng ${st[st.length-1]}</b> và làm thử Ôn tập chặng 200 câu.`:`Gợi ý: bắt đầu từ <b>Chặng ${start}</b>.`;
-  document.getElementById("gres").innerHTML=`<h2>Kết quả</h2><table class="pt"><tr><th>Phần</th><th>Đúng</th><th>Đánh giá</th></tr>${rows}</table><p class="big">${msg}</p><p class="note">Một chặng được coi là vững khi đúng từ 75% trở lên. Đây chỉ là gợi ý: nếu thấy chặng được gợi ý quá dễ, hãy làm Ôn tập chặng 200 câu của chặng đó, đạt 80% thì đi tiếp.</p><p><a class="qnext" href="${location.pathname.split("/").pop().replace("-xep-chang","")}">Về lộ trình →</a></p>`;
+  const msg=start===null?`Bạn làm tốt tất cả các phần. Hãy bắt đầu từ <b>Chặng ${st[st.length-1]}</b> và làm thử Ôn tập chặng 50 câu.`:`Gợi ý: bắt đầu từ <b>Chặng ${start}</b>.`;
+  document.getElementById("gres").innerHTML=`<h2>Kết quả</h2><table class="pt"><tr><th>Phần</th><th>Đúng</th><th>Đánh giá</th></tr>${rows}</table><p class="big">${msg}</p><p class="note">Một chặng được coi là vững khi đúng từ 75% trở lên. Đây chỉ là gợi ý: nếu thấy chặng được gợi ý quá dễ, hãy làm Ôn tập chặng 50 câu của chặng đó, đạt 80% thì đi tiếp.</p><p><a class="qnext" href="${location.pathname.split("/").pop().replace("-xep-chang","")}">Về lộ trình →</a></p>`;
   document.getElementById("gres").scrollIntoView({behavior:"smooth",block:"start"});}
 })();
 </script></body></html>

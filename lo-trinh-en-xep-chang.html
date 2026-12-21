@@ -192,8 +192,8 @@ box.querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b
 function result(){const st=[...new Set(Q.map(q=>q.s))].sort();let start=null;
   const rows=st.map(s=>{const tot=Q.filter(q=>q.s===s).length,[r]=per[s]||[0];const pass=r/tot>=0.75;if(!pass&&start===null)start=s;
     return `<tr><td>Chặng ${s}</td><td>${r}/${tot}</td><td>${pass?"✓ Vững":"Cần học"}</td></tr>`;}).join("");
-  const msg=start===null?`Bạn làm tốt tất cả các phần. Hãy bắt đầu từ <b>Chặng ${st[st.length-1]}</b> và làm thử Ôn tập chặng 200 câu.`:`Gợi ý: bắt đầu từ <b>Chặng ${start}</b>.`;
-  document.getElementById("gres").innerHTML=`<h2>Kết quả</h2><table class="pt"><tr><th>Phần</th><th>Đúng</th><th>Đánh giá</th></tr>${rows}</table><p class="big">${msg}</p><p class="note">Một chặng được coi là vững khi đúng từ 75% trở lên. Đây chỉ là gợi ý: nếu thấy chặng được gợi ý quá dễ, hãy làm Ôn tập chặng 200 câu của chặng đó, đạt 80% thì đi tiếp.</p><p><a class="qnext" href="${location.pathname.split("/").pop().replace("-xep-chang","")}">Về lộ trình →</a></p>`;
+  const msg=start===null?`Bạn làm tốt tất cả các phần. Hãy bắt đầu từ <b>Chặng ${st[st.length-1]}</b> và làm thử Ôn tập chặng 50 câu.`:`Gợi ý: bắt đầu từ <b>Chặng ${start}</b>.`;
+  document.getElementById("gres").innerHTML=`<h2>Kết quả</h2><table class="pt"><tr><th>Phần</th><th>Đúng</th><th>Đánh giá</th></tr>${rows}</table><p class="big">${msg}</p><p class="note">Một chặng được coi là vững khi đúng từ 75% trở lên. Đây chỉ là gợi ý: nếu thấy chặng được gợi ý quá dễ, hãy làm Ôn tập chặng 50 câu của chặng đó, đạt 80% thì đi tiếp.</p><p><a class="qnext" href="${location.pathname.split("/").pop().replace("-xep-chang","")}">Về lộ trình →</a></p>`;
   document.getElementById("gres").scrollIntoView({behavior:"smooth",block:"start"});}
 })();
 </script></body></html>
