@@ -303,6 +303,7 @@ body.nopy .rom{display:none}
 .gsec .say.sayt::after{content:"";display:inline-block;width:.72em;height:.72em;margin-left:.18em;vertical-align:-.04em;background:var(--acc);opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat}
 .gsec .say.sayt:hover,.gsec .say.sayt.on{color:var(--acc);background:none}
 .gsec .say.sayt.on::after{opacity:1}
+.gsec .romt{display:inline;font-size:.82em;color:var(--muted);margin:0 .3em 0 .2em;font-weight:400}
 .gsec .say.sayt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 body.sp .qs .seg{margin-right:.35em}
 .blank{display:inline-block;min-width:2.6em;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc);font-weight:700;margin:0 2px}
@@ -428,7 +429,8 @@ function thRomBind(){const s=document.getElementById("romSel");if(!s)return;s.va
  const ROMOPT=new Set(["Phiên âm nào đúng?","Từ này đọc thế nào?"]),MIX=new Set(["Bạn nghe thấy từ nào?"]),SYM=new Set(["Ký hiệu nguyên âm này đọc là gì?","Phụ âm này ở đầu âm tiết đọc là gì?","Phụ âm này đứng cuối âm tiết đọc là gì?"]);
  {const sl=document.getElementById("romSlot");if(sl){sl.innerHTML=thRomSel();thRomBind();}}
  if(TH_ROM==="vi"){
-  D.secs.forEach(sc=>sc.b.forEach(b=>{if(b.r)b.r=C(b.r);}));
+  const CS=h=>h.replace(/(<span class="rom romt">)(.*?)(<\/span>)/g,(m,a,x,z)=>a+C(x)+z);
+  D.secs.forEach(sc=>sc.b.forEach(b=>{if(b.r)b.r=C(b.r);if(b.h)b.h=CS(b.h);if(b.rows)b.rows=b.rows.map(r=>r.map(CS));}));
   D.items.forEach(q=>{
    if(q.r)q.r=C(q.r);if(q.qr)q.qr=q.qr.map(C);(q.toks||[]).forEach(t=>{if(t.r)t.r=C(t.r);});
    (q.o||[]).forEach(o=>{if(o.r)o.r=C(o.r);});
