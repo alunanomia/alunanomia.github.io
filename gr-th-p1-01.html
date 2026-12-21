@@ -292,6 +292,11 @@ body{--barh:62px}
 @media(max-width:640px){.gtab{font-size:13.5px}.gtab th,.gtab td{padding:7px 8px}.gtab td:first-child{white-space:normal}}
 body.nopy .rom{display:none}
 .qi .rom{display:block}
+.gsec .say.sayt{all:unset;cursor:pointer;border-bottom:1.5px dotted color-mix(in srgb,var(--acc) 70%,transparent);border-radius:0;transition:color .15s}
+.gsec .say.sayt::after{content:"";display:inline-block;width:.72em;height:.72em;margin-left:.18em;vertical-align:-.04em;background:var(--acc);opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.gsec .say.sayt:hover,.gsec .say.sayt.on{color:var(--acc);background:none}
+.gsec .say.sayt.on::after{opacity:1}
+.gsec .say.sayt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 body.sp .qs .seg{margin-right:.35em}
 .blank{display:inline-block;min-width:2.6em;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc);font-weight:700;margin:0 2px}
 .seg{display:inline}
@@ -385,7 +390,7 @@ function rb(b){
   if(b.k==="tip")return `<div class="gtip">${b.h}</div>`;
   if(b.k==="ex")return `<div class="gex"><div class="zh">${esc(b.s)}${say(b.s)}</div><span class="rom">${esc(b.r)}</span><div class="tr">${esc(b.t)}</div></div>`;
   if(b.k==="bad")return `<div class="gbad"><span class="w">${esc(b.w)}</span><span class="ok">${esc(b.s)}${say(b.s)}</span><span class="rom">${esc(b.r)}</span>${b.t?`<div class="tr">${esc(b.t)}</div>`:""}</div>`;
-  if(b.k==="table")return `<table class="gtab"><thead><tr>${b.rows[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  if(b.k==="table")return `<table class="gtab"><thead><tr>${b.rows[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   return "";}
 $("theory").innerHTML=D.secs.map((s,i)=>`<section class="gsec" id="${slug(i)}"><h2>${esc(s.h)}</h2>${s.b.map(rb).join("")}</section>`).join("");
 
