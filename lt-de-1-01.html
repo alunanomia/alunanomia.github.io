@@ -296,6 +296,7 @@ html[data-mode=night] .flowers{display:none}
     <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
     <label class="vsel">Giọng: <select id="voiceSel" aria-label="Chọn giọng đọc"></select></label>
     <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <span id="romSlot"></span>
     <span id="voiceNote"></span>
   </div>
     <div class="legend" aria-label="Chú thích màu giống của danh từ tiếng Đức">Màu giống danh từ:<span class="gen g-m">der</span><span class="gen g-f">die</span><span class="gen g-n">das</span><span class="gen g-pl">die (số nhiều)</span></div>
@@ -322,6 +323,63 @@ const $=id=>document.getElementById(id);
 let lang="en";
 try{const s=localStorage.getItem("vocab-lang");if(LANGS.some(l=>l.id===s))lang=s;}catch(e){}
 const ONLY=(D.meta&&D.meta.only)||null;if(ONLY)lang=ONLY;
+/* Phiên âm tiếng Thái kiểu Việt, tạo tự động từ phiên âm Latinh của trang.
+   Quy ước: ' = bật hơi (p', t'h viết th, k', ch'), - = phụ âm kép (k-r), * = nguyên âm ngắn,
+   ^ = thanh xuống (โท), sắc = thanh cao, hỏi = thanh lên, nặng/huyền = thanh thấp, không dấu = thanh ngang. */
+const THV=(()=>{
+  const INI=[["khr","k'-r"],["khl","k'-l"],["khw","k'-w"],["phr","p'-r"],["phl","p'-l"],["pr","p-r"],["pl","p-l"],["tr","t-r"],
+    ["kr","k-r"],["kl","k-l"],["kw","k-w"],["gr","k-r"],["gl","k-l"],["gw","k-w"],["br","b-r"],["bl","b-l"],["fr","ph-r"],["fl","ph-l"],["dr","đ-r"],
+    ["ch","ch'"],["kh","k'"],["ph","p'"],["th","th"],["ng","NG"],["bp","p"],["dt","t"],["b","b"],["p","p"],["t","t"],["d","đ"],["k","C"],["g","C"],
+    ["j","ch"],["s","x"],["h","h"],["m","m"],["n","n"],["l","l"],["r","r"],["w","w"],["y","y"],["f","ph"]];
+  const NUC=["ia","ʉa","ua","aa","ii","ʉʉ","uu","ee","ɛɛ","oo","ɔɔ","əə","a","i","ʉ","u","e","ɛ","o","ɔ","ə"];
+  const LONG={aa:"a",ii:"i","ʉʉ":"ư",uu:"u",ee:"ê","ɛɛ":"e",oo:"ô","ɔɔ":"o","əə":"ơ"};
+  const SHORT={a:"a",i:"i","ʉ":"ư",u:"u",e:"ê","ɛ":"e",o:"ô","ɔ":"o","ə":"ơ"};
+  const MARK={"\u0300":"low","\u0301":"high","\u0302":"fall","\u030c":"rise"};
+  function syl(tok){
+    const n=tok.normalize("NFD");let tone="mid",b="";
+    for(const c of n){if(MARK[c])tone=MARK[c];else b+=c;}
+    const cap=/^[A-Z]/.test(b);b=b.toLowerCase();
+    if(!/^[a-zɛɔəʉ]+$/.test(b))return tok;
+    let ini="",iv="";for(const [k,v] of INI)if(b.startsWith(k)){ini=k;iv=v;break;}
+    const m=b.slice(ini.length).match(/^([aiueoɛɔəʉ]+?)(ng|m|n|p|t|k)?$/);if(!m)return tok;
+    let V=m[1],F=m[2]||"";const nu=NUC.find(x=>V.startsWith(x));if(!nu)return tok;
+    const gl=V.slice(nu.length);if(gl&&!["i","o","u"].includes(gl))return tok;
+    const G=gl==="i"?"Y":gl?"W":"";const long=nu.length===2;
+    const dead=["p","t","k"].includes(F)||(!long&&!F&&!G);
+    let r,mi=0,star=false;
+    if(nu==="ia"||nu==="ʉa"||nu==="ua"){const o={ia:["ia","iê"],"ʉa":["ưa","ươ"],ua:["ua","uô"]}[nu];
+      if(!F&&!G)r=o[0];else{r=o[1];mi=1;}}
+    else if(long)r=LONG[nu];
+    else if(nu==="a"){if(G==="Y"){r="ay";}else if(G==="W"){r="au";}else if(F)r="ă";else{r="a";star=true;}}
+    else if(nu==="ə"){if(F)r="â";else{r="ơ";star=true;}}
+    else{r=SHORT[nu];star=true;}
+    if(G&&!(nu==="a"&&!long)){const last=r[r.length-1];
+      r+=G==="Y"?"i":((last==="a"&&long)||last==="e")?"o":"u";}
+    r+=F==="k"?"c":F;
+    const tm={mid:"",low:dead?"\u0323":"\u0300",high:"\u0301",rise:"\u0309",fall:""}[tone];
+    r=(r.slice(0,mi+1)+tm+r.slice(mi+1)).normalize("NFC");
+    const front=/^[ieêy]/.test(r.normalize("NFD"));
+    iv=iv.replace("C",front?"k":"c").replace("NG",front?"ngh":"ng");
+    let out=iv+r+(star?"*":"")+(tone==="fall"?"^":"");
+    if(cap)out=out[0].toUpperCase()+out.slice(1);
+    return out;}
+  function conv(s){if(!s)return s;
+    return s.normalize("NFD").replace(/[A-Za-zɛɔəʉ\u0300\u0301\u0302\u030c]+(?:-[A-Za-zɛɔəʉ\u0300\u0301\u0302\u030c]+)*/g,w=>w.split("-").map(t=>syl(t.normalize("NFC"))).join(" ")).normalize("NFC");}
+  /* chuỗi có chữ Thái đứng trước rồi đến phiên âm, có thể kèm " · nghĩa" */
+  function mixed(s){const m=s.match(/^([\u0E00-\u0E7F\s]+?\s+)([^·]+?)(\s·\s.*)?$/);return m?m[1]+conv(m[2])+(m[3]||""):s;}
+  const VS={a:"a",aa:"a",i:"i",ii:"i","ʉ":"ư","ʉʉ":"ư",u:"u",uu:"u",e:"ê",ee:"ê","ɛ":"e","ɛɛ":"e",o:"ô",oo:"ô","ɔ":"o","ɔɔ":"o","ə":"ơ","əə":"ơ",ia:"ia","ʉa":"ưa",ua:"ua",am:"ăm",ai:"ay",ao:"au"};
+  function sym(s){let m=s.match(/^([aiueoɛɔəʉ]+)( \(.+\))$/);if(m&&VS[m[1]])return VS[m[1]]+m[2];
+    m=s.match(/^-([a-z]+)(.*)$/);if(m)return "-"+(m[1]==="k"?"c":m[1])+m[2];
+    const ini=INI.find(([k])=>k===s);if(ini)return ini[1].replace("C","c/k").replace("NG","ng");return s;}
+  return {syl,conv,mixed,sym};
+})();
+const TH_ROM=(()=>{try{return localStorage.getItem("th-rom")||"lat";}catch(e){return "lat";}})();
+function thRomSel(){return `<label>Phiên âm: <select id="romSel" aria-label="Kiểu phiên âm tiếng Thái"><option value="lat">Latinh</option><option value="vi">Kiểu Việt</option></select></label>`;}
+function thRomBind(){const s=document.getElementById("romSel");if(!s)return;s.value=TH_ROM;
+  s.addEventListener("change",()=>{try{localStorage.setItem("th-rom",s.value);}catch(e){}location.reload();});}
+
+if(ONLY==="th"){$("romSlot").innerHTML=thRomSel();thRomBind();
+  if(TH_ROM==="vi")D.sections.forEach(sec=>sec.words.forEach(w=>{const x=w.th;if(!x)return;x.r=THV.conv(x.r);x.sr=THV.conv(x.sr);if(x.srb)x.srb=THV.conv(x.srb);}));}
 
 /* ---- âm thanh ---- */
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
