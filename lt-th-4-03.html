@@ -81,7 +81,7 @@ h3+.w:has(+h3),h3+.w:last-child{border-radius:14px}
 .cuex li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;border-top:1px dashed var(--line);padding-top:6px}
 .cuex .cuw{font-size:19px;font-weight:600}.cuex .rom{display:inline;font-size:14px}.cuex .cuvi{color:var(--muted);font-size:14.5px}
 #notes .nt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0;backdrop-filter:blur(3px)}
-#notes .trm,#culture .trm{font-weight:400;font-style:normal;font-size:.86em;color:var(--muted);margin-left:2px}#notes .trm::before,#culture .trm::before{content:"("}#notes .trm::after,#culture .trm::after{content:")"}
+#notes .trm,#culture .trm,#confuse .trm{font-weight:400;font-style:normal;font-size:.86em;color:var(--muted);margin-left:2px}#notes .trm::before,#culture .trm::before,#confuse .trm::before{content:"("}#notes .trm::after,#culture .trm::after,#confuse .trm::after{content:")"}#confuse .chip .trm{color:inherit;opacity:.75}
 #notes .nt h4{margin:0 0 6px;font-size:17px}#notes .nt p{margin:6px 0;max-width:72ch;line-height:1.65}
 #notes .ntt{overflow-x:auto;margin:8px 0}#notes table{border-collapse:collapse;font-size:15px;min-width:100%}
 #notes th,#notes td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}#notes th{background:rgba(127,127,127,.08)}
@@ -324,7 +324,7 @@ html[data-mode=night] .flowers{display:none}
 
 <section class="sec" id="culture" hidden><h2>Bạn có biết?</h2><p class="hint">Một chút văn hóa và lịch sử liên quan đến từ vựng của bài.</p><div id="cuList"></div></section>
 
-<section class="sec" id="confuse"><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
+<section class="sec" id="confuse" hidden><h2>Nhóm từ dễ nhầm</h2><div id="cfList"></div></section>
 
 
 <section class="sec" id="practice"><h2>Bài tập trắc nghiệm</h2><p class="hint">Mỗi dạng bài rút ngẫu nhiên 50 câu từ toàn bộ từ của bài, nên mỗi lần làm là một đề mới. Câu hỏi theo ngôn ngữ đang chọn ở trên.</p><div id="quiz"></div></section>
@@ -402,6 +402,7 @@ if(ONLY==="th"){$("romSlot").innerHTML=thRomSel();thRomBind();
   if(TH_ROM==="vi")(D.culture||[]).forEach(c=>(c.ex||[]).forEach(e=>e[1]=THV.conv(e[1])));
   if(TH_ROM==="vi"){const CV=x=>typeof x==="string"?x.replace(/(<span class="trm">)([^<]*)(<\/span>)/g,(m,a,r,b)=>a+THV.conv(r)+b):x;
     (D.culture||[]).forEach(c=>{c.t=CV(c.t);c.h=CV(c.h);});
+    (D.confuse||[]).forEach(c=>{c.t=CV(c.t);c.x=CV(c.x);});
     (D.notes||[]).forEach(b=>{b.t=CV(b.t);b.p=(b.p||[]).map(CV);b.tip=CV(b.tip);if(b.table)b.table=b.table.map((r,i)=>r.map((c,j)=>j===b.rc&&i>0?c:CV(c)));});}
   if(TH_ROM==="vi")(D.notes||[]).forEach(b=>{(b.ex||[]).forEach(e=>e[1]=THV.conv(e[1]));if(b.table&&b.rc!=null)b.table.slice(1).forEach(r=>{if(r[b.rc])r[b.rc]=THV.conv(r[b.rc]);});});
   if(TH_ROM==="vi")D.sections.forEach(sec=>sec.words.forEach(w=>{const x=w.th;if(!x)return;x.r=THV.conv(x.r);x.sr=THV.conv(x.sr);if(x.srb)x.srb=THV.conv(x.srb);if(x.cl)x.cl=[x.cl[0],THV.conv(x.cl[1])];if(x.x2)x.x2.sr=THV.conv(x.x2.sr);}));}
@@ -481,7 +482,7 @@ function renderNav(){
     `<button type="button" class="fchip" data-k="${key}" data-v="" aria-pressed="${!FL[key].size}">Tất cả</button>`+
     items.filter(x=>cnt[x]).map(x=>`<button type="button" class="fchip${key==="lv"?" lv"+x[0]:""}" data-k="${key}" data-v="${x}" aria-pressed="${FL[key].has(x)}">${x} <span class="n">${cnt[x]}</span></button>`).join("")+`</div>`;
   $("nav").innerHTML=row("lv","Cấp độ",LVS,cl)+row("pos","Từ loại",POSORD,cp)+
-   `<div class="frow jump">${(D.notes||[]).length?'<a href="#notes">Giải thích cách dùng</a>':""}${(D.culture||[]).length?'<a href="#culture">Bạn có biết?</a>':""}<a href="#confuse">Từ dễ nhầm</a><a href="#practice">Bài tập</a></div>`;
+   `<div class="frow jump">${(D.notes||[]).length?'<a href="#notes">Giải thích cách dùng</a>':""}${(D.culture||[]).length?'<a href="#culture">Bạn có biết?</a>':""}${(D.confuse||[]).length?'<a href="#confuse">Từ dễ nhầm</a>':""}<a href="#practice">Bài tập</a></div>`;
   $("nav").querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
     if(!v)FL[k].clear();else FL[k].has(v)?FL[k].delete(v):FL[k].add(v);renderNav();applyFilter();});
 }
@@ -492,7 +493,9 @@ function renderCulture(){const C=D.culture||[];if(!C.length)return;$("culture").
   $("cuList").innerHTML=C.map(c=>`<div class="cu"><h4>${c.t}</h4><p>${c.h}</p>${(c.ex||[]).length?`<ul class="cuex">${c.ex.map(e=>`<li><span class="cuw">${e[0]}</span>${sayBtn(e[0],lang)}<span class="rom">${e[1]}</span><span class="cuvi">${e[2]}</span></li>`).join("")}</ul>`:""}</div>`).join("");}
 function renderConfuse(){
   const idx={};D.sections.forEach(s=>s.words.forEach(w=>idx[w.en]=w));
-  $("cfList").innerHTML=D.confuse.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(k=>`<span class="chip">${wordOf(idx[k],lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`).join("")}</div><p>${c.x}</p></div>`).join("");
+  const C=D.confuse||[];if(!C.length)return;$("confuse").hidden=false;
+  const chip=k=>{const w=idx[k],x=lang!=="en"&&w[lang];if(x&&x.r&&lang==="th")return `<span class="chip">${x.w}<span class="trm">${x.r}</span></span>`;return `<span class="chip">${wordOf(w,lang)}${lang==="en"?"":" · "+k.replace(/\s*\(.*\)/,"")}</span>`;};
+  $("cfList").innerHTML=C.map(c=>`<div class="cf"><h4>${c.t}</h4><div class="chips">${c.words.filter(k=>idx[k]).map(chip).join("")}</div><p>${c.x}</p></div>`).join("");
 }
 /* ---------- trắc nghiệm ---------- */
 const QTALL=[

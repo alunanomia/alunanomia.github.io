@@ -81,7 +81,7 @@ h3+.w:has(+h3),h3+.w:last-child{border-radius:14px}
 .cuex li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;border-top:1px dashed var(--line);padding-top:6px}
 .cuex .cuw{font-size:19px;font-weight:600}.cuex .rom{display:inline;font-size:14px}.cuex .cuvi{color:var(--muted);font-size:14.5px}
 #notes .nt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0;backdrop-filter:blur(3px)}
-#notes .trm,#culture .trm{font-weight:400;font-style:normal;font-size:.86em;color:var(--muted);margin-left:2px}#notes .trm::before,#culture .trm::before{content:"("}#notes .trm::after,#culture .trm::after{content:")"}
+#notes .trm,#culture .trm,#confuse .trm{font-weight:400;font-style:normal;font-size:.86em;color:var(--muted);margin-left:2px}#notes .trm::before,#culture .trm::before,#confuse .trm::before{content:"("}#notes .trm::after,#culture .trm::after,#confuse .trm::after{content:")"}#confuse .chip .trm{color:inherit;opacity:.75}
 #notes .nt h4{margin:0 0 6px;font-size:17px}#notes .nt p{margin:6px 0;max-width:72ch;line-height:1.65}
 #notes .ntt{overflow-x:auto;margin:8px 0}#notes table{border-collapse:collapse;font-size:15px;min-width:100%}
 #notes th,#notes td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}#notes th{background:rgba(127,127,127,.08)}
@@ -503,7 +503,7 @@ const LAB={c:"Chọn đáp án",e:"Tìm lỗi sai",o:"Sắp xếp",p:"Hiểu ngh
 const ASK={c:"Chọn từ điền vào chỗ trống.",e:"Phần nào bị sai?",o:"Sắp xếp thành câu đúng.",p:"Câu này nghĩa là gì?"},ASKV={c:"Chọn từ điền vào chỗ trống.",p:"Từ này nghĩa là gì?"};
 function prompt(q){
   if(q.k==="c")return `<span class="qs">${esc(q.q[0])}<span class="blank">?</span>${esc(q.q[1])}</span>${(q.qr[0]||q.qr[1])?`<span class="rom">${esc(q.qr[0])} ___ ${esc(q.qr[1])}</span>`:""}`;
-  if(q.k==="e")return `<span class="qs">${q.o.map((o,i)=>`<span class="seg"><u>${esc(o.t)}</u></span>`).join("")}</span>`;
+  if(q.k==="e")return `<span class="qs">${q.o.map((o,i)=>`<span class="seg"><u>${esc(o.t)}</u></span>`).join("")}</span>${q.o.some(o=>o.r)?`<span class="rom">${q.o.filter(o=>o.r).map(o=>`<u>${esc(o.r)}</u>`).join(" ")}</span>`:""}`;
   if(q.k==="p")return `<span class="qs">${esc(q.s)}${q.nosay?"":say(q.say||q.s)}</span>${q.r?`<span class="rom">${esc(q.r)}</span>`:""}`;
   if(q.k==="l")return `<button class="say sayl" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(q.s)}">${ICON}</button>`;
   if(q.k==="r")return `<span class="qs qbigt">${esc(q.s)}</span>`;
