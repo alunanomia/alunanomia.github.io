@@ -306,8 +306,7 @@ html[data-mode=night] .flowers{display:none}
 <div class="opts-area">
   <div class="tools">
     <span>Âm thanh:</span>
-    <label><input type="radio" name="rate" value="0.95" checked> Bình thường</label>
-    <label><input type="radio" name="rate" value="0.6"> Đọc chậm</label>
+    <span class="rates" role="radiogroup" aria-label="Tốc độ đọc" style="display:inline-flex;flex-wrap:wrap;gap:2px 10px"><label><input type="radio" name="rate" value="0.5"> Rất chậm</label><label><input type="radio" name="rate" value="0.7"> Chậm</label><label><input type="radio" name="rate" value="0.95" checked> Bình thường</label><label><input type="radio" name="rate" value="1.15"> Nhanh</label></span>
     <label class="vsel">Giọng: <select id="voiceSel" aria-label="Chọn giọng đọc"></select></label>
     <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
     <span id="romSlot" style="display:contents"></span>
@@ -434,6 +433,8 @@ function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];
 if(synth){loadVoices();try{synth.onvoiceschanged=loadVoices;}catch(e){}}
 function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\([^)]*\)/g,"").split(/,\s*[¨-]/)[0].replace(/\s*–\s*/g," ").replace(/[；;]/g,"，").trim();}
 const sayBtn=(t,l)=>`<button class="say" type="button" title="Nghe" aria-label="Nghe" data-say="${esc(clean(t))}" data-lang="${l}">${ICON}</button>`;
+try{const r=localStorage.getItem("luna-rate-lt");const el=r&&document.querySelector('input[name="rate"][value="'+r+'"]');if(el)el.checked=true;}catch(e){}
+document.querySelectorAll('input[name="rate"]').forEach(x=>x.addEventListener("change",()=>{try{localStorage.setItem("luna-rate-lt",x.value);}catch(e){}}));
 function speak(t,l,b){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vcode(l);const v=pickVoice(u.lang);if(v)u.voice=v;
   u.rate=+document.querySelector('input[name="rate"]:checked').value;document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"));
   if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);}catch(e){}}
