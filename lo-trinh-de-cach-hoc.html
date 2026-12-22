@@ -135,6 +135,7 @@ html[data-mode=night] .flowers{display:none}
 .guide p,.guide li{font-size:16.5px}.guide ul,.guide ol{padding-left:22px}.guide li{margin:6px 0}
 .steps li{margin:10px 0}.note{color:var(--muted);font-size:15px!important;border-left:3px solid var(--c);padding:4px 12px;margin:14px 0}
 .prompt{background:var(--paper);border:1px dashed var(--c);border-radius:12px;padding:12px 16px;font-size:15px;margin:10px 0}
+.tq{display:block;font-size:19px;margin-top:4px}.qrom{display:block;color:var(--muted);font-size:14px;font-weight:400}.opt small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
 .pt{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:15.5px;background:var(--paper);border-radius:12px;overflow:hidden}
 .pt th,.pt td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.pt th{color:var(--c);font-weight:600;font-size:14px}
 .sw{white-space:nowrap;font-weight:600}.say{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--c);cursor:pointer;vertical-align:middle;margin-left:4px;padding:0}
@@ -222,8 +223,12 @@ window.say=function(t,b){if(!synth)return;synth.cancel();const u=new SpeechSynth
   if(b){b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");}synth.speak(u);};
 document.querySelectorAll("[data-say]").forEach(b=>{if(!b.innerHTML.trim())b.innerHTML=ICON;});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.preventDefault();say(b.dataset.say,b);}});
-const Q=window.GQ;if(!Q)return;
+const POOL=window.GQ;if(!POOL)return;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const PER=window.GPER||{};let Q=[];
+for(const st of Object.keys(PER).sort()){const n=PER[st],p=POOL.filter(q=>String(q.s)===st);
+  const v=shuf(p.filter(q=>q.t==="v")),g=shuf(p.filter(q=>q.t!=="v"));const nv=Math.min(v.length,Math.round(n*3/8));
+  Q=Q.concat(shuf(v.slice(0,nv).concat(g.slice(0,n-nv))).concat(v.slice(nv)).slice(0,n));}
 const box=document.getElementById("gq");let done=0,ok=0;const per={};
 box.innerHTML=Q.map((q,i)=>{const opts=shuf(q.o.map((t,k)=>({t,k})));
   return `<li class="qi" data-i="${i}"><div class="qh"><span class="qn">${i+1}.</span><div class="qpr">${q.say?`<button class="say big" type="button" data-say="${q.say}" aria-label="Nghe"></button>`:""}<span class="qs">${q.q}</span></div></div>
@@ -239,7 +244,7 @@ function result(){const st=[...new Set(Q.map(q=>q.s))].sort();let start=null;
   const rows=st.map(s=>{const tot=Q.filter(q=>q.s===s).length,[r]=per[s]||[0];const pass=r/tot>=0.75;if(!pass&&start===null)start=s;
     return `<tr><td>Chặng ${s}</td><td>${r}/${tot}</td><td>${pass?"✓ Vững":"Cần học"}</td></tr>`;}).join("");
   const msg=start===null?`Bạn làm tốt tất cả các phần. Hãy bắt đầu từ <b>Chặng ${st[st.length-1]}</b> và làm thử Ôn tập chặng 50 câu.`:`Gợi ý: bắt đầu từ <b>Chặng ${start}</b>.`;
-  document.getElementById("gres").innerHTML=`<h2>Kết quả</h2><table class="pt"><tr><th>Phần</th><th>Đúng</th><th>Đánh giá</th></tr>${rows}</table><p class="big">${msg}</p><p class="note">Một chặng được coi là vững khi đúng từ 75% trở lên. Đây chỉ là gợi ý: nếu thấy chặng được gợi ý quá dễ, hãy làm Ôn tập chặng 50 câu của chặng đó, đạt 80% thì đi tiếp.</p><p><a class="qnext" href="${location.pathname.split("/").pop().replace("-xep-chang","")}">Về lộ trình →</a></p>`;
+  document.getElementById("gres").innerHTML=`<h2>Kết quả</h2><table class="pt"><tr><th>Phần</th><th>Đúng</th><th>Đánh giá</th></tr>${rows}</table><p class="big">${msg}</p><p class="note">Một chặng được coi là vững khi đúng từ 75% trở lên. Đây chỉ là gợi ý: nếu thấy chặng được gợi ý quá dễ, hãy làm Ôn tập chặng 50 câu của chặng đó, đạt 80% thì đi tiếp.</p><p><a class="qnext" href="#" onclick="location.reload();return false">Làm đề mới</a> <a class="qnext" href="${location.pathname.split("/").pop().replace("-xep-chang","")}">Về lộ trình →</a></p>`;
   document.getElementById("gres").scrollIntoView({behavior:"smooth",block:"start"});}
 })();
 </script></body></html>
