@@ -36,6 +36,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 // Thêm trang phụ mới: thêm một dòng vào danh sách này.
 const SITES = [
   {name: "Lulela · Luna Learns Languages", path: "lulela/", desc: "Học từ vựng và ngữ pháp theo lộ trình thi: IELTS, TOCFL, TestDaF, CU-TFL."},
+  {name: "Luna's Ledger", path: "ledger/", desc: "Sổ chi tiêu: ghi khoản chi và thu, ngân sách tháng, xem tiền đi đâu theo ngày và theo danh mục."},
 ];
 document.getElementById("sites").innerHTML = SITES.map(s =>
   `<li><a href="${s.path}"><span class="name">${s.name}</span><span class="path">/${s.path.replace(/\/$/, "")}</span><span class="desc">${s.desc}</span></a></li>`).join("");
