@@ -82,7 +82,7 @@ article h1{font-size:clamp(34px,7vw,56px);line-height:1.08;text-wrap:balance}
 .pn .next{text-align:right;grid-column:2}
 
 /* hero: 雲開見明月 */
-.sky{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;overflow:hidden;margin-top:-74px;padding:90px 22px 40px}
+.sky{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;overflow:hidden;margin-top:0;padding:40px 22px 40px}
 .stage{position:relative;width:min(520px,86vw);aspect-ratio:1;display:grid;place-items:center}
 .pmove{position:absolute;inset:0;transform:translate(calc(var(--px,0)*var(--d,10px)),calc(var(--py,0)*var(--d,10px)));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .hmoon{position:absolute;inset:14%;opacity:.28;transform:scale(.94);animation:moonup 3.2s cubic-bezier(.4,0,.2,1) .5s forwards}
@@ -117,12 +117,12 @@ html[data-mode=day] .verse{color:#2d4a3a;text-shadow:0 0 14px rgba(255,255,255,.
 .scrollcue{display:block;margin:26px auto 0;width:26px;height:40px;border:2px solid var(--line);border-radius:14px;position:relative}
 .scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--muted);animation:cue 2s ease-in-out infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-@media(max-width:600px){.sky{min-height:auto;padding-top:96px}.verse{right:3%;top:2%}}
+@media(max-width:600px){.sky{min-height:auto;padding-top:40px}.verse{right:3%;top:2%}}
 @media(prefers-reduced-motion:reduce){.verse span{animation:none!important;opacity:1}.hmoon,.veil,.verse,.hname{animation:none!important;opacity:1;transform:none}.veil.l{transform:translateX(-58%)}.veil.r{transform:translateX(58%)}.puff,.wisp,.scrollcue::after{animation:none}.pmove{transition:none}}
 
 .bigveil{display:none}
 @media(min-width:900px){
- .sky{display:block;min-height:100vh;margin-top:-74px;padding:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+ .sky{display:block;min-height:100vh;margin-top:0;padding:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
  .stage{position:absolute;right:calc(2.5vw + 64px);top:70px;width:min(17vw,250px);z-index:1}
  .verse{font-size:clamp(30px,2.7vw,46px);right:auto;left:90%;top:14%;white-space:nowrap}
  .hname{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);margin:0;z-index:2}
@@ -186,9 +186,9 @@ html[data-mode=day] .earthshine{opacity:.18}
 @media(prefers-reduced-motion:reduce){.refl,.streaks i{animation:none!important}.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
 
 @media(min-width:1200px){
- .stage{right:auto;left:var(--mx,78%);transform:translateX(-50%);top:54px;width:min(14vw,230px)}
- .verse{left:88%;right:auto;top:12%;transform:none;font-size:clamp(26px,2.1vw,36px);letter-spacing:.12em}
- .glint{right:auto;left:var(--mx,78%);transform:translateX(-50%);width:min(8vw,130px)}
+ .stage{right:auto;left:74%;transform:translateX(-50%);top:calc(7vh - 3vw);width:min(11vw,270px)}
+ .verse{left:77%;right:auto;top:34%;transform:none;font-size:clamp(20px,1.4vw,32px);letter-spacing:.1em}
+ .glint{right:auto;left:74%;transform:translateX(-50%);width:min(6vw,110px)}
 }
 
 /* sao băng */
