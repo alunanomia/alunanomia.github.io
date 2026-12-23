@@ -173,6 +173,12 @@ html[data-mode=day] .earthshine{opacity:.18}
  @keyframes rip{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
 }
 @media(prefers-reduced-motion:reduce){.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
+
+@media(min-width:1200px){
+ .stage{right:auto;left:var(--mx,78%);transform:translateX(-50%);top:58px;width:min(11vw,180px)}
+ .verse{left:50%;right:auto;top:96%;transform:translateX(-50%);font-size:clamp(26px,2.1vw,36px);letter-spacing:.12em}
+ .glint{right:auto;left:var(--mx,78%);transform:translateX(-50%);width:min(7vw,110px)}
+}
 .proj{transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
 .proj:hover{transform:translateY(-3px)}
 .ig{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--moss);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;background:var(--paper)}
@@ -246,6 +252,10 @@ var wax=f<.5,s1=wax?1:0,s2=wax?(k>0?0:1):(k>0?1:0);
 var p=document.getElementById("litp");if(p)p.setAttribute("d","M100 38A62 62 0 0 "+s1+" 100 162A"+rx+" 62 0 0 "+s2+" 100 38Z");
 var ill=Math.round((1-k)/2*100);
 var h=document.getElementById("halo");if(h)h.style.opacity=(.25+.75*ill/100).toFixed(2);
+// đặt trăng giữa "Dự án" và "Bài viết"
+var sky=document.querySelector(".sky");
+function place(){if(!sky)return;var L=document.querySelectorAll("nav.top .links a");if(L.length<2)return;var a=L[0].getBoundingClientRect(),b=L[1].getBoundingClientRect(),o=sky.getBoundingClientRect();sky.style.setProperty("--mx",((a.right+b.left)/2-o.left).toFixed(1)+"px")}
+place();addEventListener("resize",place);if(document.fonts)document.fonts.ready.then(place);
 })()</script>
 </body>
 </html>
