@@ -160,18 +160,22 @@ html[data-mode=day] .earthshine{opacity:.18}
  .lake{display:block;position:absolute;left:0;right:0;bottom:0;height:46vh;z-index:1;pointer-events:none}
  .hills{position:absolute;left:0;right:0;top:0;width:100%;height:23vh;--mistc:#3a4a8a}
  html[data-mode=day] .hills{--mistc:#f2f8f6}
- .hills .m1{fill:#33427f;opacity:.55}.hills .m2{fill:#27356e;opacity:.7}.hills .m3{fill:#1d2a5e;opacity:.85}.hills .m4{fill:#15204d}.hills .m5{fill:#0e173f}
- html[data-mode=day] .hills .m1{fill:#c9ddda;opacity:.8}html[data-mode=day] .hills .m2{fill:#b2cfca;opacity:.85}html[data-mode=day] .hills .m3{fill:#98bfb7}html[data-mode=day] .hills .m4{fill:#7faa9f}html[data-mode=day] .hills .m5{fill:#6a9789}
+ .hills,.refl{--m1a:#3a4985;--m1b:#2d3b74;--m2a:#2b3a74;--m2b:#2a3a72;--m3a:#1f2c62;--m3b:#24346a;--m4a:#162250;--m4b:#1c2a5c;--m5a:#0e173f;--m5b:#141f4c}
+ html[data-mode=day] .hills,html[data-mode=day] .refl{--m1a:#c3d8d6;--m1b:#d6e6e3;--m2a:#a9c9c3;--m2b:#c4dbd6;--m3a:#8fb8ae;--m3b:#b0cfc8;--m4a:#76a597;--m4b:#9cc0b6;--m5a:#5f8f80;--m5b:#86ada1}
  .water{position:absolute;top:22.5vh;left:0;right:0;bottom:0;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);background:linear-gradient(180deg,#0f1a44 0%,#0b1434 45%,#091029 100%)}
  html[data-mode=day] .water{background:linear-gradient(180deg,#bcd9d6 0%,#cfe5e4 60%,#e2efec 100%)}
  .glint{position:absolute;top:0;bottom:0;right:calc(2.5vw + 64px + min(17vw,250px)/2);width:min(9vw,130px);transform:translateX(50%)}
 
- .waves{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#aebcf5}
- html[data-mode=day] .waves{stroke:#ffffff}
- .waves path{opacity:var(--op);animation:wave var(--dur) ease-in-out infinite alternate}
- @keyframes wave{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+ .refl{position:absolute;left:-1%;top:0;width:102%;height:23vh;opacity:.42;filter:blur(1.6px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);animation:wobble 7s ease-in-out infinite alternate;transform-origin:50% 0}
+ html[data-mode=day] .refl{opacity:.38}
+ @keyframes wobble{from{transform:scaleY(1) translateX(0)}to{transform:scaleY(1.04) translateX(-4px)}}
+ .streaks i{position:absolute;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(196,208,255,var(--o)) 35%,rgba(196,208,255,var(--o)) 65%,transparent);animation:drift2 var(--d) ease-in-out var(--dl) infinite alternate}
+ html[data-mode=day] .streaks i{background:linear-gradient(90deg,transparent,rgba(255,255,255,calc(var(--o)*3)) 35%,rgba(255,255,255,calc(var(--o)*3)) 65%,transparent)}
+ @keyframes drift2{0%{transform:translateX(-18px);opacity:.35}50%{opacity:1}100%{transform:translateX(18px);opacity:.5}}
+ .shore{position:absolute;left:0;right:0;top:-6px;height:14px;background:linear-gradient(180deg,transparent,var(--shorec,rgba(150,165,225,.22)),transparent);filter:blur(3px)}
+ html[data-mode=day] .shore{--shorec:rgba(255,255,255,.7)}
  .glint{z-index:1}
- .glint i{position:absolute;left:50%;top:var(--t);width:var(--w);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,244,205,.9),transparent);transform:translateX(-50%);animation:shim var(--d) ease-in-out infinite alternate;opacity:0}
+ .glint i{position:absolute;left:50%;top:var(--t);width:var(--w);height:2px;filter:blur(.6px);border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,244,205,.9),transparent);transform:translateX(-50%);animation:shim var(--d) ease-in-out infinite alternate;opacity:0}
  html[data-mode=day] .glint i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
  @keyframes shim{0%{opacity:.25;transform:translateX(-58%) scaleX(.7)}100%{opacity:.95;transform:translateX(-42%) scaleX(1.15)}}
  .glint{opacity:0;animation:fadein 3s ease 2.4s forwards}
@@ -179,7 +183,7 @@ html[data-mode=day] .earthshine{opacity:.18}
  html[data-mode=day] .ripple{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6) 30%,rgba(255,255,255,.6) 70%,transparent)}
  @keyframes rip{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
 }
-@media(prefers-reduced-motion:reduce){.waves path{animation:none!important}.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
+@media(prefers-reduced-motion:reduce){.refl,.streaks i{animation:none!important}.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
 
 @media(min-width:1200px){
  .stage{right:auto;left:var(--mx,78%);transform:translateX(-50%);top:54px;width:min(14vw,230px)}
