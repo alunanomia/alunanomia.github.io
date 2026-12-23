@@ -185,10 +185,11 @@ html[data-mode=day] .earthshine{opacity:.18}
 }
 @media(prefers-reduced-motion:reduce){.refl,.streaks i{animation:none!important}.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
 
-@media(min-width:1200px){
- .stage{right:auto;left:74%;transform:translateX(-50%);top:calc(7vh - 3vw);width:min(11vw,270px)}
- .verse{left:77%;right:auto;top:34%;transform:none;font-size:clamp(20px,1.4vw,32px);letter-spacing:.1em}
- .glint{right:auto;left:74%;transform:translateX(-50%);width:min(6vw,110px)}
+@media(min-width:900px){
+ .sky{--mx:74%;--my:calc(6vh + 3.35vw)}
+ .stage{right:auto;left:var(--mx);transform:translateX(-50%);top:calc(6vh - 4.15vw);width:min(15vw,380px)}
+ .verse{left:86%;right:auto;top:32%;transform:none;font-size:clamp(20px,1.4vw,32px);letter-spacing:.1em}
+ .glint{right:auto;left:var(--mx);transform:translateX(-50%);width:min(6vw,110px)}
 }
 
 /* sao băng */
@@ -197,6 +198,31 @@ html[data-mode=day] .earthshine{opacity:.18}
 /* trăng sáng lên khi con trỏ tới gần */
 html[data-mode=night] .hmoon svg{filter:brightness(calc(1 + .16*var(--g,0))) drop-shadow(0 0 calc(40px + 60px*var(--g,0)) rgba(255,244,200,calc(.55 + .4*var(--g,0)))) drop-shadow(0 0 calc(110px + 80px*var(--g,0)) rgba(200,210,255,calc(.35 + .25*var(--g,0))));transition:filter .5s ease}
 .glint{filter:brightness(calc(1 + .5*var(--g,0)));transition:filter .5s ease}
+
+/* ánh sáng tỏa ra từ trăng */
+.mlight{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;animation:fadein 3s ease 1.6s forwards}
+.halo2{position:absolute;left:var(--mx,50%);top:var(--my,30%);width:min(90vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(closest-side,rgba(255,240,200,calc(.16 + .1*var(--g,0))),rgba(200,212,255,.07) 45%,transparent 72%)}
+.beam{position:absolute;left:var(--mx,50%);top:var(--my,30%);width:min(46vw,620px);height:calc(78vh - var(--my,30%));transform:translateX(-50%);background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(255,240,205,calc(.09 + .06*var(--g,0))),rgba(255,240,205,.03) 55%,transparent 80%);filter:blur(10px)}
+@media(prefers-reduced-motion:reduce){.mlight{animation:none;opacity:1}}
+/* điện thoại: cùng bố cục với máy tính */
+@media(max-width:899px){
+ .sky{display:block;min-height:100vh;min-height:100svh;padding:0;--mx:56%;--my:calc(9svh + 23vw);-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
+ .stage{position:absolute;left:var(--mx);top:calc(9svh - 7vw);transform:translateX(-50%);width:min(60vw,320px);z-index:1}
+ .verse{left:84%;right:auto;top:30%;font-size:clamp(18px,5vw,26px);letter-spacing:.08em;white-space:nowrap}
+ .hname{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 40px);margin:0;z-index:3}
+ .hname h1{font-size:clamp(44px,13vw,72px)}
+ .hello{margin-top:16px}
+ .lake{display:block;position:absolute;left:0;right:0;bottom:0;height:30svh;z-index:1;pointer-events:none}
+ .water{position:absolute;inset:0;background:linear-gradient(180deg,#0f1a44 0%,#0b1434 45%,#091029 100%)}
+ .glint{position:absolute;top:0;bottom:0;left:var(--mx);right:auto;width:26vw;transform:translateX(-50%);opacity:0;animation:fadein 3s ease 2.4s forwards}
+ .glint i{position:absolute;left:50%;top:var(--t);width:var(--w);height:2px;border-radius:2px;filter:blur(.5px);background:linear-gradient(90deg,transparent,rgba(255,244,205,.9),transparent);transform:translateX(-50%);animation:shim var(--d) ease-in-out infinite alternate}
+ .streaks i{position:absolute;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(196,208,255,var(--o)) 35%,rgba(196,208,255,var(--o)) 65%,transparent);animation:drift2 var(--d) ease-in-out var(--dl) infinite alternate}
+ .shore{position:absolute;left:0;right:0;top:-6px;height:14px;background:linear-gradient(180deg,transparent,rgba(150,165,225,.22),transparent);filter:blur(3px)}
+ .beam{height:calc(70svh - var(--my));width:90vw}
+}
+@keyframes shim{0%{opacity:.25;transform:translateX(-58%) scaleX(.7)}100%{opacity:.95;transform:translateX(-42%) scaleX(1.15)}}
+@keyframes drift2{0%{transform:translateX(-18px);opacity:.35}50%{opacity:1}100%{transform:translateX(18px);opacity:.5}}
 .proj{transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
 .proj:hover{transform:translateY(-3px)}
 .ig{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--moss);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;background:var(--paper)}
