@@ -122,7 +122,7 @@ html[data-mode=day] .verse{color:#2d4a3a;text-shadow:0 0 14px rgba(255,255,255,.
 
 .bigveil{display:none}
 @media(min-width:900px){
- .sky{display:block;min-height:100vh;margin-top:-74px;padding:0}
+ .sky{display:block;min-height:100vh;margin-top:-74px;padding:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
  .stage{position:absolute;right:5vw;top:max(82px,9vh);width:min(30vw,430px);z-index:1}
  .verse{font-size:clamp(44px,4.6vw,74px);right:-4%;top:2%}
  .hname{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);margin:0;z-index:2}
@@ -138,6 +138,41 @@ html[data-mode=day] .verse{color:#2d4a3a;text-shadow:0 0 14px rgba(255,255,255,.
 @keyframes bigL{0%{transform:translateX(0);opacity:1}70%{opacity:.85}100%{transform:translateX(-80%);opacity:.32}}
 @keyframes bigR{0%{transform:translateX(0);opacity:1}70%{opacity:.85}100%{transform:translateX(80%);opacity:.32}}
 @media(min-width:900px) and (prefers-reduced-motion:reduce){.bigveil{display:none}}
+
+/* pha trăng */
+.earthshine{opacity:.07}
+html[data-mode=day] .earthshine{opacity:.18}
+.phase{position:absolute;left:0;right:0;bottom:4%;text-align:center;margin:0;font-size:13.5px;color:var(--muted);opacity:0;animation:fadein 2s ease 3.4s forwards;letter-spacing:.01em}
+/* lời chào nhiều thứ tiếng */
+.hi{height:1.6em;margin:0 0 6px;font:500 clamp(17px,1.8vw,22px)/1.6 "Bricolage Grotesque","Noto Sans TC","Noto Sans Thai",sans-serif;letter-spacing:.04em}
+.hi span{display:inline-block;color:var(--hc,var(--moss));transition:opacity .6s ease,transform .6s ease,filter .6s ease}
+.hi span.out{opacity:0;transform:translateY(-6px);filter:blur(4px)}
+/* mây trôi nhiều tầng */
+.bands{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;animation:fadein 3s ease 3s forwards}
+.bands i{position:absolute;left:0;width:55vw;height:var(--h);border-radius:50%;background:radial-gradient(closest-side,var(--cl2),transparent);opacity:var(--o);animation:cross var(--dur) linear var(--del) infinite}
+@keyframes cross{from{transform:translateX(-60vw)}to{transform:translateX(110vw)}}
+.hname{z-index:3}
+/* mặt hồ */
+.lake{display:none}
+@media(min-width:900px){
+ .sky{min-height:100vh}
+ .hname{top:50%}
+ .lake{display:block;position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:1;pointer-events:none}
+ .hills{position:absolute;left:0;right:0;top:-9vh;width:100%;height:12vh}
+ .hills .far{fill:#18245a;opacity:.85}.hills .near{fill:#0f1a44}
+ html[data-mode=day] .hills .far{fill:#a9c7c3;opacity:.7}html[data-mode=day] .hills .near{fill:#8fb6ae;opacity:.8}
+ .water{position:absolute;inset:3vh 0 0;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);background:linear-gradient(180deg,#0f1a44 0%,#0b1434 45%,#091029 100%)}
+ html[data-mode=day] .water{background:linear-gradient(180deg,#bcd9d6 0%,#cfe5e4 60%,#e2efec 100%)}
+ .glint{position:absolute;top:0;bottom:0;right:calc(5vw + min(30vw,430px)/2);width:min(14vw,200px);transform:translateX(50%)}
+ .glint i{position:absolute;left:50%;top:var(--t);width:var(--w);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,244,205,.9),transparent);transform:translateX(-50%);animation:shim var(--d) ease-in-out infinite alternate;opacity:0}
+ html[data-mode=day] .glint i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+ @keyframes shim{0%{opacity:.25;transform:translateX(-58%) scaleX(.7)}100%{opacity:.95;transform:translateX(-42%) scaleX(1.15)}}
+ .glint{opacity:0;animation:fadein 3s ease 2.4s forwards}
+ .ripple{position:absolute;left:-20%;width:140%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,212,255,.18) 30%,rgba(200,212,255,.18) 70%,transparent);animation:rip 16s ease-in-out infinite alternate}
+ html[data-mode=day] .ripple{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6) 30%,rgba(255,255,255,.6) 70%,transparent)}
+ @keyframes rip{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+}
+@media(prefers-reduced-motion:reduce){.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
 .proj{transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
 .proj:hover{transform:translateY(-3px)}
 .ig{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--moss);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;background:var(--paper)}
@@ -204,6 +239,19 @@ html[data-mode=night] .flowers{display:none}
 <nav class="top wrap"><a class="home" href="../">alunanomia</a><div class="links"><a href="../#du-an">Dự án</a><a href="../blog/" aria-current=page>Bài viết</a><a href="../#gioi-thieu">Giới thiệu</a><button class="modebtn" id="modeBtn" type="button"></button><script>(function(){var b=document.getElementById("modeBtn"),S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',M='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';function set(m){document.documentElement.dataset.mode=m;try{localStorage.setItem("luna-mode",m)}catch(e){}b.innerHTML=(m==="night"?S+"<span>Ban ngày</span>":M+"<span>Ban đêm</span>");b.setAttribute("aria-label",m==="night"?"Chuyển sang chế độ ban ngày":"Chuyển sang chế độ ban đêm")}b.onclick=function(){set(document.documentElement.dataset.mode==="night"?"day":"night")};set(document.documentElement.dataset.mode||"night")})()</script></div></nav>
 <main class="wrap"><header class="intro" style="padding-bottom:24px"><h1 style="font-size:clamp(44px,10vw,84px)">Bài viết</h1></header><p class="empty">Chưa có bài viết nào. Bài đầu tiên sẽ sớm xuất hiện ở đây.</p></main>
 <footer class="wrap">alunanomia · <a href="https://www.instagram.com/alunanomia/" rel="me noopener" target="_blank">Instagram</a> · <a href="../feed.xml">RSS</a></footer>
-<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=document.documentElement,t=0;addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;cancelAnimationFrame(t);t=requestAnimationFrame(function(){r.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3));r.style.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3))})})})()</script>
+<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=document.documentElement,t=0;addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;cancelAnimationFrame(t);t=requestAnimationFrame(function(){r.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3));r.style.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3))})})})()</script><script>(function(){
+// pha trăng: chu kỳ giao hội, gốc trăng non 6/1/2000 18:14 UTC
+var P=29.530588853,ref=Date.UTC(2000,0,6,18,14),age=((Date.now()-ref)/864e5%P+P)%P,f=age/P,k=Math.cos(2*Math.PI*f),rx=(Math.abs(k)*62).toFixed(2);
+var wax=f<.5,s1=wax?1:0,s2=wax?(k>0?0:1):(k>0?1:0);
+var p=document.getElementById("litp");if(p)p.setAttribute("d","M100 38A62 62 0 0 "+s1+" 100 162A"+rx+" 62 0 0 "+s2+" 100 38Z");
+var ill=Math.round((1-k)/2*100),n;
+if(age<1.2||age>P-1.2)n="Trăng non";else if(age<6.4)n="Trăng lưỡi liềm đầu tháng";else if(age<8.4)n="Trăng thượng huyền";else if(age<13.8)n="Trăng gần rằm";else if(age<15.8)n="Trăng rằm";else if(age<21.2)n="Trăng sau rằm";else if(age<23.2)n="Trăng hạ huyền";else n="Trăng lưỡi liềm cuối tháng";
+var ph=document.getElementById("phase");if(ph)ph.textContent="Trăng đêm nay: "+n.charAt(0).toLowerCase()+n.slice(1)+" · sáng "+ill+"%";
+var h=document.getElementById("halo");if(h)h.style.opacity=(.25+.75*ill/100).toFixed(2);
+// lời chào đổi tiếng
+var W=[["Xin chào","var(--ink)"],["Hello","var(--p1)"],["你好","var(--p3)"],["สวัสดี","var(--p2)"],["Hallo","#e0b44a"]],i=0,el=document.querySelector("#hi span");
+if(!el)return;var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+setTimeout(function tick(){var nx=W[(i=(i+1)%W.length)];if(rm){el.textContent=nx[0];el.style.setProperty("--hc",nx[1]);}else{el.classList.add("out");setTimeout(function(){el.textContent=nx[0];el.style.setProperty("--hc",nx[1]);el.classList.remove("out")},600)}setTimeout(tick,2800)},4200);
+})()</script>
 </body>
 </html>
