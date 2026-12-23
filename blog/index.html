@@ -119,6 +119,25 @@ html[data-mode=day] .verse{color:#2d4a3a;text-shadow:0 0 14px rgba(255,255,255,.
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @media(max-width:600px){.sky{min-height:auto;padding-top:96px}.verse{right:3%;top:2%}}
 @media(prefers-reduced-motion:reduce){.verse span{animation:none!important;opacity:1}.hmoon,.veil,.verse,.hname{animation:none!important;opacity:1;transform:none}.veil.l{transform:translateX(-58%)}.veil.r{transform:translateX(58%)}.puff,.wisp,.scrollcue::after{animation:none}.pmove{transition:none}}
+
+.bigveil{display:none}
+@media(min-width:900px){
+ .sky{display:block;min-height:100vh;margin-top:-74px;padding:0}
+ .stage{position:absolute;right:5vw;top:max(82px,9vh);width:min(30vw,430px);z-index:1}
+ .verse{font-size:clamp(44px,4.6vw,74px);right:-4%;top:2%}
+ .hname{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);margin:0;z-index:2}
+ .hname h1{font-size:clamp(72px,8.4vw,136px)}
+ .bigveil{display:block;position:absolute;inset:-10% -6%;z-index:3;pointer-events:none}
+ .stage .veil{display:none}
+ nav.top{max-width:none;padding-left:4vw;padding-right:4vw}
+ .bigveil .half{position:absolute;top:0;bottom:0;width:62%;animation-duration:4.2s;animation-timing-function:cubic-bezier(.55,0,.15,1);animation-delay:.2s;animation-fill-mode:forwards}
+ .bigveil .l{left:-4%;animation-name:bigL}.bigveil .r{right:-4%;animation-name:bigR}
+ .bigveil .puff{--cl:rgba(255,255,255,.97);--cl2:rgba(255,255,255,.7)}
+ html[data-mode=night] .bigveil .puff{--cl:rgba(196,206,244,.92);--cl2:rgba(140,154,214,.55)}
+}
+@keyframes bigL{0%{transform:translateX(0);opacity:1}70%{opacity:.85}100%{transform:translateX(-80%);opacity:.32}}
+@keyframes bigR{0%{transform:translateX(0);opacity:1}70%{opacity:.85}100%{transform:translateX(80%);opacity:.32}}
+@media(min-width:900px) and (prefers-reduced-motion:reduce){.bigveil{display:none}}
 .proj{transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
 .proj:hover{transform:translateY(-3px)}
 .ig{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--moss);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;background:var(--paper)}
