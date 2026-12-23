@@ -156,14 +156,21 @@ html[data-mode=day] .earthshine{opacity:.18}
 .lake{display:none}
 @media(min-width:900px){
  .sky{min-height:100vh}
- .hname{top:50%}
- .lake{display:block;position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:1;pointer-events:none}
- .hills{position:absolute;left:0;right:0;top:-9vh;width:100%;height:12vh}
- .hills .far{fill:#18245a;opacity:.85}.hills .near{fill:#0f1a44}
- html[data-mode=day] .hills .far{fill:#a9c7c3;opacity:.7}html[data-mode=day] .hills .near{fill:#8fb6ae;opacity:.8}
- .water{position:absolute;inset:3vh 0 0;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);background:linear-gradient(180deg,#0f1a44 0%,#0b1434 45%,#091029 100%)}
+ .hname{top:42%}
+ .lake{display:block;position:absolute;left:0;right:0;bottom:0;height:46vh;z-index:1;pointer-events:none}
+ .hills{position:absolute;left:0;right:0;top:0;width:100%;height:23vh;--mistc:#3a4a8a}
+ html[data-mode=day] .hills{--mistc:#f2f8f6}
+ .hills .m1{fill:#33427f;opacity:.55}.hills .m2{fill:#27356e;opacity:.7}.hills .m3{fill:#1d2a5e;opacity:.85}.hills .m4{fill:#15204d}.hills .m5{fill:#0e173f}
+ html[data-mode=day] .hills .m1{fill:#c9ddda;opacity:.8}html[data-mode=day] .hills .m2{fill:#b2cfca;opacity:.85}html[data-mode=day] .hills .m3{fill:#98bfb7}html[data-mode=day] .hills .m4{fill:#7faa9f}html[data-mode=day] .hills .m5{fill:#6a9789}
+ .water{position:absolute;top:22.5vh;left:0;right:0;bottom:0;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);background:linear-gradient(180deg,#0f1a44 0%,#0b1434 45%,#091029 100%)}
  html[data-mode=day] .water{background:linear-gradient(180deg,#bcd9d6 0%,#cfe5e4 60%,#e2efec 100%)}
  .glint{position:absolute;top:0;bottom:0;right:calc(2.5vw + 64px + min(17vw,250px)/2);width:min(9vw,130px);transform:translateX(50%)}
+
+ .waves{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#aebcf5}
+ html[data-mode=day] .waves{stroke:#ffffff}
+ .waves path{opacity:var(--op);animation:wave var(--dur) ease-in-out infinite alternate}
+ @keyframes wave{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+ .glint{z-index:1}
  .glint i{position:absolute;left:50%;top:var(--t);width:var(--w);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,244,205,.9),transparent);transform:translateX(-50%);animation:shim var(--d) ease-in-out infinite alternate;opacity:0}
  html[data-mode=day] .glint i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
  @keyframes shim{0%{opacity:.25;transform:translateX(-58%) scaleX(.7)}100%{opacity:.95;transform:translateX(-42%) scaleX(1.15)}}
@@ -172,12 +179,12 @@ html[data-mode=day] .earthshine{opacity:.18}
  html[data-mode=day] .ripple{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6) 30%,rgba(255,255,255,.6) 70%,transparent)}
  @keyframes rip{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
 }
-@media(prefers-reduced-motion:reduce){.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
+@media(prefers-reduced-motion:reduce){.waves path{animation:none!important}.phase,.bands,.glint{animation:none!important;opacity:1}.bands i,.glint i,.ripple{animation:none!important}.glint i{opacity:.7}.hi span{transition:none}}
 
 @media(min-width:1200px){
- .stage{right:auto;left:var(--mx,78%);transform:translateX(-50%);top:58px;width:min(11vw,180px)}
+ .stage{right:auto;left:var(--mx,78%);transform:translateX(-50%);top:54px;width:min(14vw,230px)}
  .verse{left:88%;right:auto;top:12%;transform:none;font-size:clamp(26px,2.1vw,36px);letter-spacing:.12em}
- .glint{right:auto;left:var(--mx,78%);transform:translateX(-50%);width:min(7vw,110px)}
+ .glint{right:auto;left:var(--mx,78%);transform:translateX(-50%);width:min(8vw,130px)}
 }
 .proj{transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
 .proj:hover{transform:translateY(-3px)}
