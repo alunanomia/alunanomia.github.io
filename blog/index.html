@@ -158,16 +158,16 @@ html[data-mode=day] .earthshine{opacity:.18}
  .sky{min-height:100vh}
  .hname{top:42%}
  .lake{display:block;position:absolute;left:0;right:0;bottom:0;height:52vh;z-index:1;pointer-events:none}
- .hills{position:absolute;left:0;right:0;top:0;width:100%;height:31vh;--mistc:#3a4a8a}
- html[data-mode=day] .hills{--mistc:#f2f8f6}
+ .hills{position:absolute;left:0;right:0;top:-19vh;width:100%;height:50vh;background:url(static/mountains-night.webp) center bottom/max(100%,calc(28vh*4400/520)) auto no-repeat;--mistc:#3a4a8a}
+ html[data-mode=day] .hills{--mistc:#f2f8f6;background-image:url(static/mountains-day.webp)}
  .hills,.refl{--k0:#8a98d8;--ka0:.34;--k1:#6c7cc4;--ka1:.45;--k2:#4a5aa2;--ka2:.6;--k3:#1c2862;--ka3:.92}
  html[data-mode=day] .hills,html[data-mode=day] .refl{--k0:#8c9a96;--ka0:.38;--k1:#77887f;--ka1:.5;--k2:#61746b;--ka2:.62;--k3:#52665c;--ka3:.75}
  .water{position:absolute;top:30vh;left:0;right:0;bottom:0;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);background:linear-gradient(180deg,#0f1a44 0%,#0b1434 45%,#091029 100%)}
  html[data-mode=day] .water{background:linear-gradient(180deg,#bcd9d6 0%,#cfe5e4 60%,#e2efec 100%)}
  .glint{position:absolute;top:0;bottom:0;right:calc(2.5vw + 64px + min(17vw,250px)/2);width:min(9vw,130px);transform:translateX(50%)}
 
- .refl{position:absolute;left:-1%;top:0;width:102%;height:31vh;opacity:.4;filter:blur(2px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);transform-origin:50% 0}
- html[data-mode=day] .refl{opacity:.38}
+ .refl{position:absolute;left:0;top:0;width:100%;height:50vh;background:url(static/mountains-night.webp) center bottom/max(100%,calc(28vh*4400/520)) auto no-repeat;transform:scaleY(-1);opacity:.45;filter:blur(2.2px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);transform-origin:50% 50%}
+ html[data-mode=day] .refl{opacity:.4;background-image:url(static/mountains-day.webp)}
  @keyframes wobble{from{transform:scaleY(1) translateX(0)}to{transform:scaleY(1.04) translateX(-4px)}}
  .streaks i{position:absolute;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(196,208,255,var(--o)) 35%,rgba(196,208,255,var(--o)) 65%,transparent);animation:drift2 var(--d) ease-in-out var(--dl) infinite alternate}
  html[data-mode=day] .streaks i{background:linear-gradient(90deg,transparent,rgba(255,255,255,calc(var(--o)*3)) 35%,rgba(255,255,255,calc(var(--o)*3)) 65%,transparent)}
