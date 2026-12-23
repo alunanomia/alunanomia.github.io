@@ -8,6 +8,7 @@
 <link rel="alternate" type="application/rss+xml" title="alunanomia" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Serif+TC:wght@700&display=swap&text=%E9%9B%B2%E9%96%8B%E8%A6%8B%E6%98%8E%E6%9C%88" rel="stylesheet">
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('luna-mode')||'night'}catch(e){document.documentElement.dataset.mode='night'}</script>
 <style>
 :root{--bg:#eef6ec;--paper:#fbfdf9;--ink:#1d3527;--muted:#587061;--line:#cfe2cc;--moss:#3f7d55;--hov:#ffffff;--numt:#fff;--p1:#2f7a5b;--p2:#6a58a6;--p3:#b4503a}
@@ -81,6 +82,45 @@ article h1{font-size:clamp(34px,7vw,56px);line-height:1.08;text-wrap:balance}
 .pn small{display:block;color:var(--muted);font-size:13px}
 .pn .next{text-align:right;grid-column:2}
 
+/* hero: 雲開見明月 */
+.sky{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;overflow:hidden;margin-top:-74px;padding:90px 22px 40px}
+.stage{position:relative;width:min(520px,86vw);aspect-ratio:1;display:grid;place-items:center}
+.pmove{position:absolute;inset:0;transform:translate(calc(var(--px,0)*var(--d,10px)),calc(var(--py,0)*var(--d,10px)));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hmoon{position:absolute;inset:14%;opacity:.28;transform:scale(.94);animation:moonup 3.2s cubic-bezier(.4,0,.2,1) .5s forwards}
+.hmoon svg{width:100%;height:100%;display:block;overflow:visible}
+@keyframes moonup{to{opacity:1;transform:scale(1)}}
+html[data-mode=night] .hmoon svg{filter:drop-shadow(0 0 40px rgba(255,244,200,.55)) drop-shadow(0 0 110px rgba(200,210,255,.35))}
+html[data-mode=day] .hmoon svg{filter:saturate(.35) brightness(1.08) drop-shadow(0 0 30px rgba(255,255,255,.95));opacity:.85}
+.veil{position:absolute;top:18%;bottom:14%;width:78%;animation-duration:3.4s;animation-timing-function:cubic-bezier(.6,0,.15,1);animation-delay:.35s;animation-fill-mode:forwards}
+.veil.l{left:-6%;animation-name:partL}.veil.r{right:-6%;animation-name:partR}
+@keyframes partL{to{transform:translateX(-58%)}}@keyframes partR{to{transform:translateX(58%)}}
+.puff{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--cl) 0%,var(--cl2) 55%,transparent 100%);animation:breathe 9s ease-in-out infinite alternate}
+.puff:nth-child(2n){animation-delay:-3s;animation-duration:11s}.puff:nth-child(3n){animation-delay:-6s;animation-duration:13s}
+@keyframes breathe{from{translate:0 0}to{translate:14px -6px}}
+:root{--cl:rgba(255,255,255,.95);--cl2:rgba(255,255,255,.55)}
+html[data-mode=night]{--cl:rgba(214,222,250,.62);--cl2:rgba(170,182,235,.22)}
+.wisp{position:absolute;height:22%;border-radius:50%;background:radial-gradient(closest-side,var(--cl2),transparent);animation:drift 26s linear infinite;opacity:.9}
+@keyframes drift{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+.verse{position:absolute;right:0;top:8%;writing-mode:vertical-rl;font:700 clamp(34px,6.4vw,64px)/1.15 "LXGW WenKai TC","Kaiti TC","BiauKai","STKaiti","Noto Serif TC",serif;letter-spacing:.18em;margin:0;opacity:0;animation:fadein 2.4s ease 2.2s forwards}
+html[data-mode=night] .verse{color:#fff6dc;text-shadow:0 0 18px rgba(255,236,180,.55),0 0 46px rgba(200,210,255,.35)}
+html[data-mode=day] .verse{color:#2d4a3a;text-shadow:0 0 14px rgba(255,255,255,.9)}
+.verse small{display:block;font:500 13px "Be Vietnam Pro",sans-serif;letter-spacing:.02em;writing-mode:horizontal-tb;margin:12px 0 0;color:var(--muted);text-shadow:none;max-width:6em;text-align:center}
+@keyframes fadein{to{opacity:1}}
+.hname{text-align:center;margin-top:-4%;position:relative;z-index:2;opacity:0;animation:fadein 2s ease 2.6s forwards}
+.hname h1{font-size:clamp(46px,11vw,104px)}
+.hname p{color:var(--muted);font-size:clamp(16px,2.2vw,19px);max-width:30em;margin:12px auto 0}
+.scrollcue{display:block;margin:26px auto 0;width:26px;height:40px;border:2px solid var(--line);border-radius:14px;position:relative}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--muted);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-width:600px){.sky{min-height:auto;padding-top:96px}.verse{right:3%;top:2%}}
+@media(prefers-reduced-motion:reduce){.hmoon,.veil,.verse,.hname{animation:none!important;opacity:1;transform:none}.veil.l{transform:translateX(-58%)}.veil.r{transform:translateX(58%)}.puff,.wisp,.scrollcue::after{animation:none}.pmove{transition:none}}
+.proj{transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.proj:hover{transform:translateY(-3px)}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--moss);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;background:var(--paper)}
+.ig:hover{border-color:var(--moss)}
+.ig svg{width:18px;height:18px}
+nav.top{position:relative;z-index:5}
+
 html[data-mode=night] body{background:#0b1230 linear-gradient(180deg,#070d24 0%,#101a42 55%,#16234f 100%) fixed}
 html[data-mode=night] body::before,html[data-mode=night] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
 html[data-mode=night] body::before{background:
@@ -138,15 +178,15 @@ html[data-mode=night] .flowers{display:none}
 <body>
 <div class="sparkles" aria-hidden="true"><i style="left:10.2%;top:30.7%;width:10px;height:10px;--c:#ffffff;animation-delay:-4.9s;animation-duration:5.6s"></i><i style="left:82.5%;top:7.2%;width:9px;height:9px;--c:#dcd3ff;animation-delay:-5.3s;animation-duration:5.3s"></i><i style="left:20.1%;top:23.9%;width:12px;height:12px;--c:#c9f5dc;animation-delay:-0.0s;animation-duration:3.8s"></i><i style="left:92.3%;top:9.2%;width:12px;height:12px;--c:#ffffff;animation-delay:-4.5s;animation-duration:5.0s"></i><i style="left:84.0%;top:1.1%;width:11px;height:11px;--c:#dcd3ff;animation-delay:-5.5s;animation-duration:4.9s"></i><i style="left:34.0%;top:31.5%;width:9px;height:9px;--c:#fff3c4;animation-delay:-2.5s;animation-duration:6.3s"></i><i style="left:25.1%;top:10.9%;width:10px;height:10px;--c:#fff3c4;animation-delay:-4.8s;animation-duration:4.0s"></i><i style="left:44.8%;top:19.7%;width:17px;height:17px;--c:#ffffff;animation-delay:-0.8s;animation-duration:5.4s"></i><i style="left:1.0%;top:85.7%;width:20px;height:20px;--c:#ffffff;animation-delay:-3.6s;animation-duration:6.5s"></i><i style="left:21.9%;top:26.3%;width:17px;height:17px;--c:#ffffff;animation-delay:-2.0s;animation-duration:4.4s"></i><i style="left:8.3%;top:21.5%;width:16px;height:16px;--c:#dcd3ff;animation-delay:-0.1s;animation-duration:4.6s"></i><i style="left:82.6%;top:14.3%;width:13px;height:13px;--c:#fff3c4;animation-delay:-3.8s;animation-duration:4.4s"></i><b style="top:6%;left:70%;animation-delay:3s"></b></div>
 <nav class="top wrap"><a class="home" href="">alunanomia</a><div class="links"><a href="#du-an">Dự án</a><a href="blog/">Bài viết</a><a href="#gioi-thieu">Giới thiệu</a><button class="modebtn" id="modeBtn" type="button"></button><script>(function(){var b=document.getElementById("modeBtn"),S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',M='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';function set(m){document.documentElement.dataset.mode=m;try{localStorage.setItem("luna-mode",m)}catch(e){}b.innerHTML=(m==="night"?S+"<span>Ban ngày</span>":M+"<span>Ban đêm</span>");b.setAttribute("aria-label",m==="night"?"Chuyển sang chế độ ban ngày":"Chuyển sang chế độ ban đêm")}b.onclick=function(){set(document.documentElement.dataset.mode==="night"?"day":"night")};set(document.documentElement.dataset.mode||"night")})()</script></div></nav>
+<header class="sky" aria-label="alunanomia"><div class="stage"><div class="pmove" style="--d:6px"><div class="hmoon"><svg viewBox="0 0 200 200"><defs><radialGradient id="hm" cx="42%" cy="38%" r="66%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".65" stop-color="#f6efd6"/><stop offset="1" stop-color="#ddd3b0"/></radialGradient><radialGradient id="hg" r="50%"><stop offset=".5" stop-color="#fff7d6" stop-opacity=".5"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="100" fill="url(#hg)"/><circle cx="100" cy="100" r="62" fill="url(#hm)"/><g fill="#cdbf98" fill-opacity=".38"><circle cx="80" cy="82" r="12"/><circle cx="120" cy="120" r="15"/><circle cx="124" cy="76" r="6"/><circle cx="84" cy="126" r="5"/><circle cx="66" cy="106" r="4"/><circle cx="105" cy="97" r="3"/></g></svg></div></div><div class="pmove" style="--d:-14px"><i class="wisp" style="top:12%;left:-10%;width:70%"></i><i class="wisp" style="top:70%;left:30%;width:80%;animation-duration:34s;animation-direction:reverse"></i></div><div class="pmove" style="--d:22px"><div class="veil l"><i class="puff" style="left:40%;top:6%;width:66%;height:40%"></i><i class="puff" style="left:2%;top:46%;width:50%;height:29%"></i><i class="puff" style="left:17%;top:4%;width:49%;height:29%"></i><i class="puff" style="left:-2%;top:30%;width:51%;height:25%"></i><i class="puff" style="left:-3%;top:72%;width:51%;height:27%"></i><i class="puff" style="left:-3%;top:50%;width:53%;height:32%"></i><i class="puff" style="left:-5%;top:71%;width:49%;height:30%"></i><i class="puff" style="left:8%;top:69%;width:54%;height:25%"></i><i class="puff" style="left:13%;top:13%;width:53%;height:28%"></i></div><div class="veil r"><i class="puff" style="left:49%;top:57%;width:74%;height:43%"></i><i class="puff" style="left:14%;top:23%;width:78%;height:46%"></i><i class="puff" style="left:13%;top:12%;width:78%;height:40%"></i><i class="puff" style="left:1%;top:68%;width:74%;height:35%"></i><i class="puff" style="left:40%;top:57%;width:48%;height:25%"></i><i class="puff" style="left:57%;top:8%;width:56%;height:30%"></i><i class="puff" style="left:20%;top:3%;width:49%;height:20%"></i><i class="puff" style="left:15%;top:66%;width:75%;height:36%"></i><i class="puff" style="left:53%;top:0%;width:60%;height:32%"></i></div></div><p class="verse" lang="zh-Hant" title="Mây tan, trăng sáng hiện ra">雲開見明月</p></div><div class="hname"><h1>alunanomia</h1><p>Góc nhỏ ghi lại những gì mình đang học, đang nghĩ, và những công cụ mình tự làm để dùng mỗi ngày.</p><a class="scrollcue" href="#du-an" aria-label="Xem tiếp"></a></div></header>
 <main class="wrap">
-<header class="intro"><h1>alunanomia</h1>
-<p>Góc nhỏ ghi lại những gì mình đang học, đang nghĩ, và những công cụ mình tự làm để dùng mỗi ngày.</p></header>
 <section id="du-an"><h2 class="sec">Dự án</h2><div class="projects"><a class="proj" href="lulela/" style="--c:var(--p1)"><b>Lulela</b><i>Luna Learns Languages</i><p>Trang học từ vựng và ngữ pháp theo lộ trình thi, giải thích bằng tiếng Việt: tiếng Anh, tiếng Trung (Đài Loan), tiếng Thái và tiếng Đức.</p><small>4 ngôn ngữ · 138 bài từ vựng · 54 bài ngữ pháp và kỹ năng</small><u>Mở trang</u></a><a class="proj" href="ledger/" style="--c:var(--p2)"><b>Luna&#x27;s Ledger</b><i>Sổ chi tiêu</i><p>Sổ ghi chi tiêu và tiết kiệm: ngân sách tháng, chi theo ngày và theo danh mục, mục tiêu để dành. Dữ liệu chỉ nằm trên máy người dùng.</p><small>Chạy trên điện thoại, không cần tài khoản</small><u>Mở trang</u></a><a class="proj" href="shelf/" style="--c:var(--p3)"><b>Luna&#x27;s Shelf</b><i>Nhật ký đọc và xem</i><p>Kệ sách, phim, podcast bằng những thứ tiếng đang học: theo dõi đang đọc đến đâu, chấm sao, viết vài dòng cảm nhận bằng chính thứ tiếng đó.</p><small>Chạy trên điện thoại, không cần tài khoản</small><u>Mở trang</u></a></div></section>
 <section id="bai-viet"><h2 class="sec">Bài viết mới</h2><p class="empty">Chưa có bài viết nào. Bài đầu tiên sẽ sớm xuất hiện ở đây.</p></section>
 <section id="gioi-thieu" class="about"><h2 class="sec">Giới thiệu</h2>
 <p>Mình là alunanomia. Mình học ngoại ngữ mỗi ngày và thích tự làm những công cụ nhỏ, gọn, đúng với cách mình học và sống.</p>
-<p>Các trang ở đây đều tự làm, không quảng cáo, không cần tài khoản.</p></section>
+<p>Các trang ở đây đều tự làm, không quảng cáo, không cần tài khoản.</p><a class="ig" href="https://www.instagram.com/alunanomia/" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@alunanomia trên Instagram</a></section>
 </main>
-<footer class="wrap">alunanomia · <a href="feed.xml">Theo dõi bằng RSS</a></footer>
+<footer class="wrap">alunanomia · <a href="https://www.instagram.com/alunanomia/" rel="me noopener" target="_blank">Instagram</a> · <a href="feed.xml">RSS</a></footer>
+<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=document.documentElement,t=0;addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;cancelAnimationFrame(t);t=requestAnimationFrame(function(){r.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3));r.style.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3))})})})()</script>
 </body>
 </html>
