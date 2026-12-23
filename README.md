@@ -1,7 +1,8 @@
 # alunanomia.github.io
 
-- `/` trang chính (danh sách trang phụ)
-- `/lulela/` Luna Learns Languages: học từ vựng
+- `/` trang chính: blog và dự án (dựng từ hub/build.py, bài viết ở hub/posts/*.md)
+- `/blog/` bài viết
+- `/lulela/` Luna Learns Languages
 - `/ledger/` Luna's Ledger: sổ chi tiêu (dữ liệu chỉ lưu trong trình duyệt)
 
-Các tệp .html ở thư mục gốc (trừ index.html) chỉ chuyển hướng sang /lulela/ để địa chỉ cũ vẫn mở được.
+Các tệp .html ở thư mục gốc (trừ index.html) chỉ chuyển hướng sang /lulela/.
