@@ -389,7 +389,7 @@ const DEFAULT_CATS = [
   ["an-chinh", "Bữa chính", "out", "an"], ["an-cho", "Đi chợ, siêu thị", "out", "an"], ["an-vat", "Ăn vặt", "out", "an"],
   ["an-cafe", "Cà phê, trà sữa", "out", "an"], ["an-khac", "Khác", "out", "an"],
   ["hoc", "Học tập", "out"], ["mua", "Mua sắm", "out"], ["dilai", "Đi lại", "out"], ["suckhoe", "Sức khỏe", "out"],
-  ["dulich", "Du lịch", "out"], ["nguoithan", "Người thân, bạn bè", "out"],
+  ["dulich", "Du lịch", "out"], ["nguoithan", "Người thân, bạn bè", "out"], ["bhxh", "BHXH tự nguyện VN", "out"],
   ["luong", "Lương", "in"], ["lamthem", "Làm thêm", "in"], ["thuong", "Thưởng", "in"], ["duoccho", "Được cho, tặng", "in"], ["thukhac", "Thu khác", "in"],
 ];
 const $ = id => document.getElementById(id);
@@ -398,11 +398,12 @@ const pad = n => String(n).padStart(2, "0");
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const defCats = () => DEFAULT_CATS.map(([id, name, type, parent]) => parent ? {id, name, type, parent} : {id, name, type});
-function fresh() { return {v: 2, currency: "TWD", budget: null, catBudget: {}, cats: defCats(), fixed: [], fixedDone: {}, tx: [], goals: [], sav: []}; }
+function fresh() { return {v: 3, currency: "TWD", budget: null, catBudget: {}, cats: defCats(), fixed: [], fixedDone: {}, tx: [], goals: [], sav: []}; }
 
 // Chuyển dữ liệu bản đầu (danh mục cũ) sang danh mục mới
 function migrate(d) {
-  if (!d || d.v >= 2) return d;
+  if (!d) return d;
+  if (d.v >= 2) return migrate3(d);
   const MAP = {an: "an-chinh", cho: "an-cho", nha: "nha", hoadon: "nha", dt: "nha", mua: "mua", hoc: "hoc", suckhoe: "suckhoe",
     dilai: "dilai", guive: "nguoithan", qua: "nguoithan", giaitri: "dulich", khac: "an-khac"};
   const oldDefault = new Set(Object.keys(MAP));
@@ -414,6 +415,16 @@ function migrate(d) {
   const nb = {};
   Object.entries(d.catBudget || {}).forEach(([k, v]) => { const id = mapId(k); const top = (d.cats.find(c => c.id === id) || {}).parent || id; nb[top] = (nb[top] || 0) + v; });
   d.catBudget = nb; d.v = 2;
+  return migrate3(d);
+}
+// bản 3: thêm danh mục BHXH tự nguyện VN
+function migrate3(d) {
+  if (d.v >= 3) return d;
+  if (!d.cats.some(c => c.id === "bhxh")) {
+    const i = d.cats.findIndex(c => c.id === "nguoithan");
+    d.cats.splice(i >= 0 ? i + 1 : d.cats.length, 0, {id: "bhxh", name: "BHXH tự nguyện VN", type: "out"});
+  }
+  d.v = 3;
   return d;
 }
 let S;
