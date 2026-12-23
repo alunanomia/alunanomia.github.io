@@ -123,8 +123,8 @@ html[data-mode=day] .verse{color:#2d4a3a;text-shadow:0 0 14px rgba(255,255,255,.
 .bigveil{display:none}
 @media(min-width:900px){
  .sky{display:block;min-height:100vh;margin-top:-74px;padding:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
- .stage{position:absolute;right:5vw;top:max(82px,9vh);width:min(30vw,430px);z-index:1}
- .verse{font-size:clamp(44px,4.6vw,74px);right:-4%;top:2%}
+ .stage{position:absolute;right:2.5vw;top:70px;width:min(17vw,250px);z-index:1}
+ .verse{font-size:clamp(30px,2.7vw,46px);right:96%;top:14%;white-space:nowrap}
  .hname{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);margin:0;z-index:2}
  .hname h1{font-size:clamp(72px,8.4vw,136px)}
  .bigveil{display:block;position:absolute;inset:-10% -6%;z-index:3;pointer-events:none}
@@ -163,7 +163,7 @@ html[data-mode=day] .earthshine{opacity:.18}
  html[data-mode=day] .hills .far{fill:#a9c7c3;opacity:.7}html[data-mode=day] .hills .near{fill:#8fb6ae;opacity:.8}
  .water{position:absolute;inset:3vh 0 0;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);background:linear-gradient(180deg,#0f1a44 0%,#0b1434 45%,#091029 100%)}
  html[data-mode=day] .water{background:linear-gradient(180deg,#bcd9d6 0%,#cfe5e4 60%,#e2efec 100%)}
- .glint{position:absolute;top:0;bottom:0;right:calc(5vw + min(30vw,430px)/2);width:min(14vw,200px);transform:translateX(50%)}
+ .glint{position:absolute;top:0;bottom:0;right:calc(2.5vw + min(17vw,250px)/2);width:min(9vw,130px);transform:translateX(50%)}
  .glint i{position:absolute;left:50%;top:var(--t);width:var(--w);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,244,205,.9),transparent);transform:translateX(-50%);animation:shim var(--d) ease-in-out infinite alternate;opacity:0}
  html[data-mode=day] .glint i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
  @keyframes shim{0%{opacity:.25;transform:translateX(-58%) scaleX(.7)}100%{opacity:.95;transform:translateX(-42%) scaleX(1.15)}}
@@ -244,14 +244,8 @@ html[data-mode=night] .flowers{display:none}
 var P=29.530588853,ref=Date.UTC(2000,0,6,18,14),age=((Date.now()-ref)/864e5%P+P)%P,f=age/P,k=Math.cos(2*Math.PI*f),rx=(Math.abs(k)*62).toFixed(2);
 var wax=f<.5,s1=wax?1:0,s2=wax?(k>0?0:1):(k>0?1:0);
 var p=document.getElementById("litp");if(p)p.setAttribute("d","M100 38A62 62 0 0 "+s1+" 100 162A"+rx+" 62 0 0 "+s2+" 100 38Z");
-var ill=Math.round((1-k)/2*100),n;
-if(age<1.2||age>P-1.2)n="Trăng non";else if(age<6.4)n="Trăng lưỡi liềm đầu tháng";else if(age<8.4)n="Trăng thượng huyền";else if(age<13.8)n="Trăng gần rằm";else if(age<15.8)n="Trăng rằm";else if(age<21.2)n="Trăng sau rằm";else if(age<23.2)n="Trăng hạ huyền";else n="Trăng lưỡi liềm cuối tháng";
-var ph=document.getElementById("phase");if(ph)ph.textContent="Trăng đêm nay: "+n.charAt(0).toLowerCase()+n.slice(1)+" · sáng "+ill+"%";
+var ill=Math.round((1-k)/2*100);
 var h=document.getElementById("halo");if(h)h.style.opacity=(.25+.75*ill/100).toFixed(2);
-// lời chào đổi tiếng
-var W=[["Xin chào","var(--ink)"],["Hello","var(--p1)"],["你好","var(--p3)"],["สวัสดี","var(--p2)"],["Hallo","#e0b44a"]],i=0,el=document.querySelector("#hi span");
-if(!el)return;var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-setTimeout(function tick(){var nx=W[(i=(i+1)%W.length)];if(rm){el.textContent=nx[0];el.style.setProperty("--hc",nx[1]);}else{el.classList.add("out");setTimeout(function(){el.textContent=nx[0];el.style.setProperty("--hc",nx[1]);el.classList.remove("out")},600)}setTimeout(tick,2800)},4200);
 })()</script>
 </body>
 </html>
