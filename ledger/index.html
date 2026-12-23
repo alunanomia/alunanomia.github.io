@@ -153,6 +153,19 @@ details.card summary::-webkit-details-marker{display:none}
 .mini li.child span{padding-left:16px;color:var(--muted)}
 .mini li input{width:120px;flex:none;height:36px;border:1px solid var(--line);background:var(--leaf2);border-radius:10px;padding:0 10px}
 .mini .x{border:0;background:none;color:var(--muted);font-size:20px;width:36px;height:36px;border-radius:8px}
+.goals{display:grid;gap:16px}
+.goal .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.goal .row b{font-weight:600;font-size:16px}
+.goal .row span{white-space:nowrap;font-size:15px}
+.goal .row span em{font-style:normal;color:var(--muted);font-size:13.5px}
+.goal .track{margin-top:6px}
+.goal.done .fill{background:var(--inc)}
+.goal .meta{font-size:13.5px;color:var(--muted);margin-top:4px}
+.goal .gbtn{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.goal .gbtn .btn{height:34px;padding:0 13px;font-size:14px}
+.savsum{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--muted);font-size:15px;margin:-4px 0 14px}
+.savsum b{color:var(--ink);font-weight:600}
+.tx .a.sav{color:var(--muted)}
 .note{font-size:13.5px;color:var(--muted);margin:18px 2px 0}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--moss);color:var(--numt);font-weight:600;font-size:17px;box-shadow:0 8px 26px rgba(0,0,0,.28);z-index:25}
 html[data-mode=night] .fab{box-shadow:0 0 26px rgba(155,227,181,.35)}
@@ -202,6 +215,13 @@ html[data-mode=night] .toast{color:#0b1230}
     <div class="sub" id="subline"></div>
     <div class="meter" id="meter"></div>
   </div>
+
+  <section class="card" id="savCard">
+    <h2>Tiết kiệm <small id="savTotal"></small></h2>
+    <div class="savsum" id="savSum"></div>
+    <div class="goals" id="goals"></div>
+    <div class="btns" style="margin-top:16px"><button class="btn pri" id="addSav">+ Gửi tiết kiệm</button><button class="btn" id="addGoal">+ Mục tiêu mới</button></div>
+  </section>
 
   <section class="card">
     <h2>Chi theo ngày <small id="avg"></small></h2>
@@ -306,6 +326,43 @@ html[data-mode=night] .toast{color:#0b1230}
   </form>
 </dialog>
 
+<dialog id="savDlg">
+  <form class="sheet" id="savForm">
+    <h2 id="savTitle">Gửi tiết kiệm</h2>
+    <div class="seg" role="group" aria-label="Gửi hay rút">
+      <button type="button" data-dir="1" aria-pressed="true">Gửi vào</button>
+      <button type="button" data-dir="-1" aria-pressed="false">Rút ra</button>
+    </div>
+    <label class="amt"><input id="sAmt" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Số tiền"><span id="sCurSym"></span></label>
+    <p class="err" id="sErr"></p>
+    <div class="chips" id="sGoals" role="group" aria-label="Mục tiêu"></div>
+    <div class="two">
+      <input id="sDate" type="date" aria-label="Ngày">
+      <input id="sNote" placeholder="Ghi chú (không bắt buộc)" aria-label="Ghi chú" maxlength="120">
+    </div>
+    <div class="acts">
+      <button type="button" class="btn dng" id="sDel" hidden>Xóa</button>
+      <button type="button" class="btn" id="sCancel">Hủy</button>
+      <button type="submit" class="btn pri">Lưu</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="goalDlg">
+  <form class="sheet" id="goalForm">
+    <h2 id="goalTitle">Mục tiêu mới</h2>
+    <div class="field"><input id="gName" placeholder="Tên mục tiêu, ví dụ Quỹ dự phòng" maxlength="60" aria-label="Tên mục tiêu"></div>
+    <div class="field"><input id="gTarget" inputmode="decimal" placeholder="Số tiền muốn có (không bắt buộc)" aria-label="Số tiền mục tiêu"></div>
+    <div class="field"><label style="font-size:14px;color:var(--muted);flex:none" for="gBy">Hạn</label><input id="gBy" type="month" aria-label="Hạn hoàn thành (không bắt buộc)"></div>
+    <p class="err" id="gErr"></p>
+    <div class="acts">
+      <button type="button" class="btn dng" id="gDel" hidden>Xóa</button>
+      <button type="button" class="btn" id="gCancel">Hủy</button>
+      <button type="submit" class="btn pri">Lưu</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="ask">
   <div class="sheet">
     <h2 id="askT"></h2>
@@ -341,7 +398,7 @@ const pad = n => String(n).padStart(2, "0");
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const defCats = () => DEFAULT_CATS.map(([id, name, type, parent]) => parent ? {id, name, type, parent} : {id, name, type});
-function fresh() { return {v: 2, currency: "TWD", budget: null, catBudget: {}, cats: defCats(), fixed: [], fixedDone: {}, tx: []}; }
+function fresh() { return {v: 2, currency: "TWD", budget: null, catBudget: {}, cats: defCats(), fixed: [], fixedDone: {}, tx: [], goals: [], sav: []}; }
 
 // Chuyển dữ liệu bản đầu (danh mục cũ) sang danh mục mới
 function migrate(d) {
@@ -365,6 +422,7 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) { toast("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy hoặc đang ở chế độ riêng tư."); }
 }
+S.goals = S.goals || []; S.sav = S.sav || [];
 save();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
@@ -406,7 +464,8 @@ function render() {
   const out = txs.filter(t => t.type === "out"), inc = txs.filter(t => t.type === "in");
   const spent = out.reduce((a, t) => a + t.amt, 0), earned = inc.reduce((a, t) => a + t.amt, 0);
   $("spent").textContent = money(spent);
-  $("subline").innerHTML = `<span>Thu <b>${money(earned)}</b></span><span>Thu trừ chi <b>${money(earned - spent)}</b></span>`;
+  const saved = S.sav.filter(x => x.date.startsWith(mk)).reduce((a, x) => a + x.amt, 0);
+  $("subline").innerHTML = `<span>Thu <b>${money(earned)}</b></span>${saved ? `<span>Để dành <b>${money(saved)}</b></span>` : ""}<span>Còn lại <b>${money(earned - spent - saved)}</b></span>`;
   const m = $("meter");
   if (S.budget) {
     const pct = spent / S.budget, left = S.budget - spent;
@@ -427,6 +486,7 @@ function render() {
     w.innerHTML = `<button class="btn" id="applyFixed">Thêm ${S.fixed.length} khoản cố định cho tháng ${view.m}</button>`;
     m.after(w); $("applyFixed").onclick = applyFixed;
   }
+  renderSav(earned, saved);
   renderDays(out);
   renderCats(out, spent);
   renderList(txs);
@@ -487,8 +547,11 @@ function renderCats(out, spent) {
 
 function renderList(txs) {
   const fc = $("fcat").value, q = $("fq").value.trim().toLowerCase();
-  const match = t => !fc || t.cat === fc || topOf(t.cat) === fc;
-  let list = txs.filter(t => match(t) && (!q || (t.note || "").toLowerCase().includes(q) || fullName(t.cat).toLowerCase().includes(q)) && (!filterDay || t.date === filterDay));
+  const mk = mkey(view.y, view.m);
+  const savs = S.sav.filter(x => x.date.startsWith(mk)).map(x => ({id: x.id, type: "sav", amt: x.amt, cat: "__sav", goal: x.goal, note: x.note, date: x.date, ts: x.ts}));
+  txs = txs.concat(savs);
+  const match = t => !fc || t.cat === fc || (t.cat !== "__sav" && topOf(t.cat) === fc);
+  let list = txs.filter(t => match(t) && (!q || (t.note || "").toLowerCase().includes(q) || (t.cat === "__sav" ? "tiết kiệm " + goalName(t.goal) : fullName(t.cat)).toLowerCase().includes(q)) && (!filterDay || t.date === filterDay));
   list.sort((a, b) => b.date.localeCompare(a.date) || b.ts - a.ts);
   $("txcount").innerHTML = filterDay ? `ngày ${Number(filterDay.slice(8))}/${view.m} · <button class="linkbtn" id="clearDay">xem cả tháng</button>` : (list.length ? `${list.length} khoản` : "");
   if ($("clearDay")) $("clearDay").onclick = () => { filterDay = null; render(); };
@@ -500,9 +563,10 @@ function renderList(txs) {
     const dt = new Date(d + "T00:00:00");
     const dayOut = ts.filter(t => t.type === "out").reduce((a, t) => a + t.amt, 0);
     return `<div class="day"><div class="dayh"><span>${wd[dt.getDay()]}, ${dt.getDate()}/${dt.getMonth() + 1}</span><span>${dayOut ? "chi " + money(dayOut) : ""}</span></div>
-      ${ts.map(t => { const c = catOf(t.cat); return `<button class="tx" data-id="${t.id}"><span class="t"><b>${esc(c.name)}${c.parent ? ` <small>· ${esc(catOf(c.parent).name)}</small>` : ""}</b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</span><span class="a${t.type === "in" ? " in" : ""}">${t.type === "in" ? "+" : ""}${money(t.amt)}</span></button>`; }).join("")}</div>`;
+      ${ts.map(t => { if (t.type === "sav") return `<button class="tx" data-sav="${t.id}"><span class="t"><b>${t.amt < 0 ? "Rút tiết kiệm" : "Tiết kiệm"} <small>· ${esc(goalName(t.goal))}</small></b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</span><span class="a sav">${t.amt < 0 ? "← " : "→ "}${money(Math.abs(t.amt))}</span></button>`;
+        const c = catOf(t.cat); return `<button class="tx" data-id="${t.id}"><span class="t"><b>${esc(c.name)}${c.parent ? ` <small>· ${esc(catOf(c.parent).name)}</small>` : ""}</b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</span><span class="a${t.type === "in" ? " in" : ""}">${t.type === "in" ? "+" : ""}${money(t.amt)}</span></button>`; }).join("")}</div>`;
   }).join("");
-  $("list").querySelectorAll(".tx").forEach(b => b.onclick = () => openForm(S.tx.find(t => t.id === b.dataset.id)));
+  $("list").querySelectorAll(".tx").forEach(b => b.onclick = () => b.dataset.sav ? openSav(S.sav.find(x => x.id === b.dataset.sav)) : openForm(S.tx.find(t => t.id === b.dataset.id)));
 }
 
 function topCats(type) { return S.cats.filter(c => c.type === type && !c.parent); }
@@ -510,7 +574,7 @@ function fillCatSelects() {
   const opt = (c, label) => `<option value="${c.id}">${esc(label || c.name)}</option>`;
   const outOpts = topCats("out").map(c => isGroup(c.id) ? opt(c, c.name + " (tất cả)") + childrenOf(c.id).map(k => opt(k, "  · " + k.name)).join("") : opt(c)).join("");
   const v = $("fcat").value;
-  $("fcat").innerHTML = `<option value="">Tất cả danh mục</option><optgroup label="Khoản chi">${outOpts}</optgroup><optgroup label="Khoản thu">${topCats("in").map(c => opt(c)).join("")}</optgroup>`;
+  $("fcat").innerHTML = `<option value="">Tất cả danh mục</option><optgroup label="Khoản chi">${outOpts}</optgroup><optgroup label="Khoản thu">${topCats("in").map(c => opt(c)).join("")}</optgroup><option value="__sav">Tiết kiệm (gửi, rút)</option>`;
   $("fcat").value = v;
   $("fxCat").innerHTML = leaves("out").map(c => opt(c, fullName(c.id))).join("");
   $("catBudgets").innerHTML = topCats("out").map(c => `<li><span>${esc(c.name)}</span><input inputmode="decimal" data-id="${c.id}" value="${S.catBudget[c.id] || ""}" placeholder="—" aria-label="Ngân sách ${esc(c.name)}"></li>`).join("");
@@ -534,6 +598,107 @@ function applyFixed() {
   S.fixed.forEach(f => S.tx.push({id: uid(), type: "out", amt: f.amt, cat: f.cat, note: f.name, date: `${mk}-${pad(Math.min(f.day, daysIn))}`, ts: Date.now()}));
   S.fixedDone[mk] = true; save(); fillCatSelects(); render(); toast(`Đã thêm ${S.fixed.length} khoản cố định`);
 }
+
+// tiết kiệm
+const goalName = id => (S.goals.find(g => g.id === id) || {name: "(đã xóa)"}).name;
+const goalSaved = id => S.sav.filter(x => x.goal === id).reduce((a, x) => a + x.amt, 0);
+function monthsLeft(by) {
+  if (!by) return null;
+  const [y, m] = by.split("-").map(Number), now = new Date();
+  return (y - now.getFullYear()) * 12 + (m - (now.getMonth() + 1)) + 1;
+}
+function renderSav(earned, savedMonth) {
+  const total = S.sav.reduce((a, x) => a + x.amt, 0);
+  $("savTotal").textContent = S.goals.length ? `đang có ${money(total)}` : "";
+  $("savSum").innerHTML = S.goals.length ? `<span>Tháng này để dành <b>${money(savedMonth)}</b></span>${earned > 0 ? `<span>Bằng <b>${Math.round(savedMonth / earned * 100)}%</b> số tiền thu</span>` : ""}` : "";
+  $("goals").innerHTML = S.goals.length ? S.goals.map(g => {
+    const have = goalSaved(g.id), pct = g.target ? have / g.target : null, done = g.target && have >= g.target;
+    const ml = monthsLeft(g.by), need = g.target ? g.target - have : 0;
+    let meta = "";
+    if (done) meta = "Đã đạt mục tiêu.";
+    else if (g.target) {
+      meta = `Còn thiếu ${money(need)}`;
+      if (ml !== null) meta += ml > 0 ? ` · cần khoảng ${money(Math.ceil(need / ml))}/tháng để kịp ${g.by.split("-").reverse().join("/")}` : ` · đã quá hạn ${g.by.split("-").reverse().join("/")}`;
+    } else meta = "Chưa đặt số tiền mục tiêu.";
+    return `<div class="goal${done ? " done" : ""}"><div class="row"><b>${esc(g.name)}</b><span>${money(have)}</span></div>
+      ${g.target ? `<div class="track" role="img" aria-label="Đạt ${Math.round(pct * 100)}%"><div class="fill" style="width:${Math.min(100, Math.max(0, pct * 100))}%"></div></div>` : ""}
+      <div class="meta">${g.target ? `${Math.round(pct * 100)}% của ${money(g.target)} · ` : ""}${meta}</div>
+      <div class="gbtn"><button class="btn" data-in="${g.id}">Gửi vào</button><button class="btn" data-out="${g.id}">Rút ra</button><button class="btn" data-edit="${g.id}">Sửa</button></div></div>`;
+  }).join("") : `<p class="empty">Chưa có mục tiêu tiết kiệm. Tạo một mục tiêu, ví dụ "Quỹ dự phòng" hay "Về Việt Nam dịp Tết", rồi mỗi lần để dành tiền thì bấm "Gửi tiết kiệm".</p>`;
+  $("goals").querySelectorAll("[data-in]").forEach(b => b.onclick = () => openSav(null, b.dataset.in, 1));
+  $("goals").querySelectorAll("[data-out]").forEach(b => b.onclick = () => openSav(null, b.dataset.out, -1));
+  $("goals").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openGoal(S.goals.find(g => g.id === b.dataset.edit)));
+}
+let sEdit = null, sDir = 1, sGoal = null;
+function setDir(d) { sDir = d; document.querySelectorAll("#savDlg .seg button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.dir) === d)); }
+function openSav(x, goal, dir) {
+  if (!S.goals.length) { openGoal(null); toast("Tạo một mục tiêu trước đã"); return; }
+  sEdit = x || null;
+  sGoal = x ? x.goal : (goal || S.goals[0].id);
+  setDir(x ? (x.amt < 0 ? -1 : 1) : (dir || 1));
+  $("savTitle").textContent = x ? "Sửa khoản tiết kiệm" : "Tiết kiệm";
+  $("sErr").textContent = ""; $("sCurSym").textContent = S.currency;
+  $("sGoals").innerHTML = S.goals.map(g => `<button type="button" data-id="${g.id}" aria-pressed="${g.id === sGoal}">${esc(g.name)}</button>`).join("");
+  $("sGoals").querySelectorAll("button").forEach(b => b.onclick = () => { sGoal = b.dataset.id; $("sGoals").querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", y === b)); });
+  $("sAmt").value = x ? Math.abs(x.amt).toLocaleString("vi-VN", {maximumFractionDigits: cur().dec}) : "";
+  const mk = mkey(view.y, view.m);
+  $("sDate").value = x ? x.date : (todayStr().startsWith(mk) ? todayStr() : `${mk}-01`);
+  $("sNote").value = x ? x.note || "" : "";
+  $("sDel").hidden = !x;
+  $("savDlg").showModal();
+  if (!x) setTimeout(() => $("sAmt").focus(), 50);
+}
+document.querySelectorAll("#savDlg .seg button").forEach(b => b.onclick = () => setDir(Number(b.dataset.dir)));
+$("sAmt").addEventListener("input", () => { if (cur().dec === 0) { const n = $("sAmt").value.replace(/\D/g, ""); $("sAmt").value = n ? Number(n).toLocaleString("vi-VN") : ""; } });
+$("savForm").onsubmit = e => {
+  e.preventDefault();
+  const amt = parseAmt($("sAmt").value);
+  if (!(amt > 0)) { $("sErr").textContent = "Nhập số tiền lớn hơn 0."; return; }
+  const signed = amt * sDir;
+  if (sDir < 0) {
+    const avail = goalSaved(sGoal) - (sEdit && sEdit.goal === sGoal ? sEdit.amt : 0);
+    if (amt > avail) { $("sErr").textContent = `Mục tiêu này chỉ đang có ${money(Math.max(0, avail))}.`; return; }
+  }
+  const rec = {goal: sGoal, amt: signed, date: $("sDate").value || todayStr(), note: $("sNote").value.trim()};
+  const was = !!sEdit;
+  if (sEdit) Object.assign(sEdit, rec); else S.sav.push(Object.assign({id: uid(), ts: Date.now()}, rec));
+  save(); $("savDlg").close();
+  const [y, m] = rec.date.split("-").map(Number); view = {y, m};
+  render(); toast(was ? "Đã sửa" : (sDir > 0 ? "Đã gửi vào tiết kiệm" : "Đã ghi rút tiết kiệm"));
+};
+$("sCancel").onclick = () => $("savDlg").close();
+$("sDel").onclick = async () => {
+  const x = sEdit; if (!x) return; $("savDlg").close();
+  if (await ask("Xóa khoản tiết kiệm này?", `${goalName(x.goal)} · ${money(x.amt)} · ${x.date.split("-").reverse().join("/")}`, "Xóa")) { S.sav = S.sav.filter(y => y !== x); save(); render(); toast("Đã xóa"); }
+};
+$("addSav").onclick = () => openSav(null);
+let gEdit = null;
+function openGoal(g) {
+  gEdit = g || null;
+  $("goalTitle").textContent = g ? "Sửa mục tiêu" : "Mục tiêu mới";
+  $("gName").value = g ? g.name : ""; $("gTarget").value = g && g.target ? g.target.toLocaleString("vi-VN") : ""; $("gBy").value = g && g.by ? g.by : "";
+  $("gErr").textContent = ""; $("gDel").hidden = !g;
+  $("goalDlg").showModal(); setTimeout(() => $("gName").focus(), 50);
+}
+$("goalForm").onsubmit = e => {
+  e.preventDefault();
+  const name = $("gName").value.trim();
+  if (!name) { $("gErr").textContent = "Đặt tên cho mục tiêu."; return; }
+  const tv = $("gTarget").value.trim(), target = tv ? parseAmt(tv) : null;
+  if (tv && !(target > 0)) { $("gErr").textContent = "Số tiền mục tiêu không hợp lệ."; return; }
+  const rec = {name, target, by: $("gBy").value || null};
+  if (gEdit) Object.assign(gEdit, rec); else S.goals.push(Object.assign({id: "g" + uid()}, rec));
+  save(); $("goalDlg").close(); render(); toast("Đã lưu mục tiêu");
+};
+$("gCancel").onclick = () => $("goalDlg").close();
+$("gDel").onclick = async () => {
+  const g = gEdit; if (!g) return; $("goalDlg").close();
+  const n = S.sav.filter(x => x.goal === g.id).length;
+  if (await ask(`Xóa mục tiêu "${g.name}"?`, n ? `${n} khoản gửi, rút của mục tiêu này cũng sẽ bị xóa.` : "Mục tiêu chưa có khoản nào.", "Xóa")) {
+    S.goals = S.goals.filter(x => x !== g); S.sav = S.sav.filter(x => x.goal !== g.id); save(); render(); toast("Đã xóa mục tiêu");
+  }
+};
+$("addGoal").onclick = () => openGoal(null);
 
 // biểu mẫu ghi khoản
 let editing = null, fType = "out", fCat = null;
@@ -650,7 +815,8 @@ $("exportJson").onclick = () => download(`ledger-sao-luu-${todayStr()}.json`, JS
 $("exportCsv").onclick = () => {
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
   const rows = [["Ngày", "Loại", "Danh mục", "Mục con", "Số tiền", "Tiền tệ", "Ghi chú"]].concat(
-    [...S.tx].sort((a, b) => a.date.localeCompare(b.date)).map(t => { const c = catOf(t.cat); return [t.date, t.type === "in" ? "Thu" : "Chi", c.parent ? catOf(c.parent).name : c.name, c.parent ? c.name : "", t.amt, S.currency, t.note || ""]; }));
+    [...S.tx].sort((a, b) => a.date.localeCompare(b.date)).map(t => { const c = catOf(t.cat); return [t.date, t.type === "in" ? "Thu" : "Chi", c.parent ? catOf(c.parent).name : c.name, c.parent ? c.name : "", t.amt, S.currency, t.note || ""]; })
+    .concat([...S.sav].sort((a, b) => a.date.localeCompare(b.date)).map(x => [x.date, x.amt < 0 ? "Rút tiết kiệm" : "Gửi tiết kiệm", "Tiết kiệm", goalName(x.goal), Math.abs(x.amt), S.currency, x.note || ""])));
   download(`ledger-${todayStr()}.csv`, "\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n"), "text/csv");
 };
 $("importBtn").onclick = () => $("importFile").click();
@@ -661,11 +827,11 @@ $("importFile").onchange = async () => {
   try { d = JSON.parse(await f.text()); } catch (e) { toast("Tệp không đọc được"); return; }
   if (!d || !Array.isArray(d.tx) || !Array.isArray(d.cats)) { toast("Đây không phải tệp sao lưu của Ledger"); return; }
   if (await ask("Nhập tệp sao lưu?", `Tệp có ${d.tx.length} giao dịch. Dữ liệu hiện tại trên máy này (${S.tx.length} giao dịch) sẽ bị thay thế.`, "Thay thế")) {
-    S = Object.assign(fresh(), migrate(d)); save(); fillCatSelects(); renderFixed(); render(); toast("Đã nhập dữ liệu");
+    S = Object.assign(fresh(), migrate(d)); S.goals = S.goals || []; S.sav = S.sav || []; save(); fillCatSelects(); renderFixed(); render(); toast("Đã nhập dữ liệu");
   }
 };
 $("wipe").onclick = async () => {
-  if (await ask("Xóa toàn bộ dữ liệu?", `${S.tx.length} giao dịch, ngân sách và danh mục riêng sẽ bị xóa khỏi máy này. Không khôi phục được nếu bạn chưa xuất tệp sao lưu.`, "Xóa hết")) {
+  if (await ask("Xóa toàn bộ dữ liệu?", `${S.tx.length} giao dịch, ${S.goals.length} mục tiêu tiết kiệm, ngân sách và danh mục riêng sẽ bị xóa khỏi máy này. Không khôi phục được nếu bạn chưa xuất tệp sao lưu.`, "Xóa hết")) {
     S = fresh(); save(); fillCatSelects(); renderFixed(); render(); toast("Đã xóa toàn bộ");
   }
 };
