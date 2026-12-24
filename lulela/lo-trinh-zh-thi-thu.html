@@ -225,7 +225,7 @@ box.querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b
   li.querySelector(".fb").innerHTML=`<p>${q.say?`<b>${q.say}</b><br>`:""}${q.x}</p>`;
   document.getElementById("gsc").textContent=`Đã làm ${done}/${Q.length} · Đúng ${ok}`;
   if(done===Q.length)result();}));
-function result(){if(window.GMODE==="review"){const r=document.getElementById("gres");r.innerHTML=`<h2>Kết quả</h2><p class="big">Đúng <b>${ok}/${Q.length}</b> câu.</p><p><a class="qnext" href="" onclick="location.reload();return false">Làm 30 câu khác</a></p>`;r.scrollIntoView({behavior:"smooth",block:"start"});return;}const st=[...new Set(Q.map(q=>q.s))].sort();let start=null;
+function result(){if(window.GMODE==="review"){const r=document.getElementById("gres");r.innerHTML=`<h2>Kết quả</h2><p class="big">Đúng <b>${ok}/${Q.length}</b> câu.</p><p><a class="qnext" href="" onclick="location.reload();return false">Đề mới</a></p>`;r.scrollIntoView({behavior:"smooth",block:"start"});return;}const st=[...new Set(Q.map(q=>q.s))].sort();let start=null;
   const rows=st.map(s=>{const tot=Q.filter(q=>q.s===s).length,[r]=per[s]||[0];const pass=r/tot>=0.75;if(!pass&&start===null)start=s;
     return `<tr><td>Chặng ${s}</td><td>${r}/${tot}</td><td>${pass?"✓ Vững":"Cần học"}</td></tr>`;}).join("");
   const msg=start===null?`Bạn làm tốt tất cả các phần. Hãy bắt đầu từ <b>Chặng ${st[st.length-1]}</b> và làm thử Ôn tập chặng 50 câu.`:`Gợi ý: bắt đầu từ <b>Chặng ${start}</b>.`;
@@ -307,12 +307,12 @@ let ONCE=true;
 /* ---------- Ôn tập ---------- */
 if(MODE==="review"){
   const {h,U}=render([{t:"",ins:"",u:reviewSet()}]);let done=0,ok=0;
-  root.innerHTML=ctl+`<div class="tb-bar"><span id="st">Đã làm 0/30 · Đúng 0</span><button type="button" class="tb-btn" onclick="location.reload()">Đổi đề khác</button></div>`+h.replace(/<h2 class="tb-part"><\/h2><p class="tb-ins"><\/p>/,"")+`<div id="res"></div>`;
+  root.innerHTML=ctl+`<div class="tb-bar"><span id="st">Đã làm 0/30 · Đúng 0</span><button type="button" class="tb-btn" onclick="location.reload()">Đề mới</button></div>`+h.replace(/<h2 class="tb-part"><\/h2><p class="tb-ins"><\/p>/,"")+`<div id="res"></div>`;
   bindRate();
   wire(U,(A,el,b)=>{if(A.pick!==null)return;A.pick=+b.dataset.k;mark(A,el);done++;if(A.pick===0)ok++;
     const ue=el.closest(".tb-unit");if([...ue.querySelectorAll(".tb-q")].every(x=>x.classList.contains("done")))ue.classList.add("show-tr");
     document.getElementById("st").textContent=`Đã làm ${done}/${ALL.length} · Đúng ${ok}`;
-    if(done===ALL.length){const r=document.getElementById("res");r.innerHTML=`<div class="tb-sum"><div class="sc">${ok}/${ALL.length}</div><p>${ok>=24?"Rất tốt. Bạn có thể làm thử một đề thi đầy đủ.":ok>=18?"Khá. Xem lại giải thích ở những câu sai rồi làm thêm một lượt.":"Nên ôn thêm từ vựng Chặng 3–4 rồi quay lại."}</p><p><button type="button" class="tb-btn fill" onclick="location.reload()">Làm 30 câu khác</button> <a class="tb-btn" href="lo-trinh-zh-thi-thu.html" style="text-decoration:none">Sang thi thử</a></p></div>`;r.scrollIntoView({behavior:"smooth"});}});
+    if(done===ALL.length){const r=document.getElementById("res");r.innerHTML=`<div class="tb-sum"><div class="sc">${ok}/${ALL.length}</div><p>${ok>=24?"Rất tốt. Bạn có thể làm thử một đề thi đầy đủ.":ok>=18?"Khá. Xem lại giải thích ở những câu sai rồi làm thêm một lượt.":"Nên ôn thêm từ vựng Chặng 3–4 rồi quay lại."}</p><p><button type="button" class="tb-btn fill" onclick="location.reload()">Đề mới</button> <a class="tb-btn" href="lo-trinh-zh-thi-thu.html" style="text-decoration:none">Sang thi thử</a></p></div>`;r.scrollIntoView({behavior:"smooth"});}});
   return;}
 /* ---------- Thi thử ---------- */
 root.innerHTML=`<div class="tb-pick">

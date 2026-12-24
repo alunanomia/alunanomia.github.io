@@ -239,7 +239,7 @@ box.querySelectorAll(".qi").forEach(li=>li.querySelectorAll(".opt").forEach(b=>b
   li.querySelector(".fb").innerHTML=`<p>${q.say?`<b>${q.say}</b><br>`:""}${q.x}</p>`;
   document.getElementById("gsc").textContent=`Đã làm ${done}/${Q.length} · Đúng ${ok}`;
   if(done===Q.length)result();}));
-function result(){if(window.GMODE==="review"){const r=document.getElementById("gres");r.innerHTML=`<h2>Kết quả</h2><p class="big">Đúng <b>${ok}/${Q.length}</b> câu.</p><p><a class="qnext" href="" onclick="location.reload();return false">Làm 30 câu khác</a></p>`;r.scrollIntoView({behavior:"smooth",block:"start"});return;}const st=[...new Set(Q.map(q=>q.s))].sort();let start=null;
+function result(){if(window.GMODE==="review"){const r=document.getElementById("gres");r.innerHTML=`<h2>Kết quả</h2><p class="big">Đúng <b>${ok}/${Q.length}</b> câu.</p><p><a class="qnext" href="" onclick="location.reload();return false">Đề mới</a></p>`;r.scrollIntoView({behavior:"smooth",block:"start"});return;}const st=[...new Set(Q.map(q=>q.s))].sort();let start=null;
   const rows=st.map(s=>{const tot=Q.filter(q=>q.s===s).length,[r]=per[s]||[0];const pass=r/tot>=0.75;if(!pass&&start===null)start=s;
     return `<tr><td>Chặng ${s}</td><td>${r}/${tot}</td><td>${pass?"✓ Vững":"Cần học"}</td></tr>`;}).join("");
   const msg=start===null?`Bạn làm tốt tất cả các phần. Hãy bắt đầu từ <b>Chặng ${st[st.length-1]}</b> và làm thử Ôn tập chặng 50 câu.`:`Gợi ý: bắt đầu từ <b>Chặng ${start}</b>.`;
