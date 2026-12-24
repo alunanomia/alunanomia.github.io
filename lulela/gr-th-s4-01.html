@@ -112,6 +112,7 @@ body.de .legend{display:flex}
 .say svg{width:15px;height:15px}
 body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr,body.hide .w:not(.show) .gl,body.hide .w:not(.show) .clf{filter:blur(6px);user-select:none}
 body.hide .w{cursor:pointer}
+body.hide.zh .w:not(.show) .rom{filter:blur(6px);user-select:none}
 @media(max-width:640px){.w{grid-template-columns:1fr;padding:14px}.head{font-size:18px}}
 .cf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
 .cf h4{margin:0 0 8px;font-size:16px}
@@ -455,7 +456,7 @@ const THV=(()=>{
     const ini=INI.find(([k])=>k===s);if(ini)return ini[1].replace("C","c/k").replace("NG","ng");return s;}
   return {syl,conv,mixed,sym};
 })();
-const TH_ROM=(()=>{try{return localStorage.getItem("th-rom")||"lat";}catch(e){return "lat";}})();
+const TH_ROM=(()=>{try{return localStorage.getItem("th-rom")||"vi";}catch(e){return "vi";}})();
 function thRomSel(){return `<label class="vsel">Phiên âm: <select id="romSel" aria-label="Kiểu phiên âm tiếng Thái"><option value="lat">Latinh</option><option value="vi">Kiểu Việt</option></select></label>${TH_ROM==="vi"?`<span class="romkey" style="flex-basis:100%;font-size:13px;color:var(--muted)">Kiểu Việt: <b>'</b> bật hơi (p', k', ch') · <b>-</b> phụ âm kép (k-r) · <b>*</b> nguyên âm ngắn · <b>^</b> thanh xuống · sắc = thanh cao · hỏi = thanh lên · nặng/huyền = thanh thấp · không dấu = thanh ngang</span>`:""}`;}
 function thRomBind(){const s=document.getElementById("romSel");if(!s)return;s.value=TH_ROM;
   s.addEventListener("change",()=>{try{localStorage.setItem("th-rom",s.value);}catch(e){}location.reload();});}

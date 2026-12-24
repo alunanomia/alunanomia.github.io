@@ -279,6 +279,7 @@ html[data-mode=night] .flowers{display:none}
 
 .w,.cf,.gram,.ex2{backdrop-filter:blur(3px)}
 
+.w .col{font-size:14px;color:var(--muted);margin:2px 0 4px}.w .col span{font-weight:600;color:var(--ink)}
 </style>
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('luna-mode')||'night'}catch(e){document.documentElement.dataset.mode='night'}</script></head>
 <body><div class="sparkles" aria-hidden="true"><i style="left:66.3%;top:15.0%;width:9px;height:9px;--c:#dcd3ff;animation-delay:-2.2s;animation-duration:4.3s"></i><i style="left:83.6%;top:2.8%;width:10px;height:10px;--c:#ffffff;animation-delay:-5.5s;animation-duration:5.0s"></i><i style="left:98.0%;top:42.5%;width:14px;height:14px;--c:#c9f5dc;animation-delay:-4.0s;animation-duration:6.4s"></i><i style="left:96.7%;top:87.8%;width:15px;height:15px;--c:#dcd3ff;animation-delay:-3.0s;animation-duration:3.8s"></i><i style="left:63.8%;top:9.1%;width:11px;height:11px;--c:#c9f5dc;animation-delay:-4.7s;animation-duration:4.3s"></i><i style="left:85.2%;top:4.2%;width:9px;height:9px;--c:#fff3c4;animation-delay:-4.1s;animation-duration:3.6s"></i><i style="left:76.6%;top:11.1%;width:15px;height:15px;--c:#ffffff;animation-delay:-1.1s;animation-duration:5.6s"></i></div><button class="modebtn" id="modeBtn" type="button"></button><script>(function(){var b=document.getElementById("modeBtn"),S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',M='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';function set(m){document.documentElement.dataset.mode=m;try{localStorage.setItem("luna-mode",m)}catch(e){}b.innerHTML=(m==="night"?S+"<span>Ban ngày</span>":M+"<span>Ban đêm</span>");b.setAttribute("aria-label",m==="night"?"Chuyển sang chế độ ban ngày":"Chuyển sang chế độ ban đêm")}b.onclick=function(){set(document.documentElement.dataset.mode==="night"?"day":"night")};set(document.documentElement.dataset.mode||"night")})()</script>
@@ -393,7 +394,7 @@ const THV=(()=>{
     const ini=INI.find(([k])=>k===s);if(ini)return ini[1].replace("C","c/k").replace("NG","ng");return s;}
   return {syl,conv,mixed,sym};
 })();
-const TH_ROM=(()=>{try{return localStorage.getItem("th-rom")||"lat";}catch(e){return "lat";}})();
+const TH_ROM=(()=>{try{return localStorage.getItem("th-rom")||"vi";}catch(e){return "vi";}})();
 function thRomSel(){return `<label class="vsel">Phiên âm: <select id="romSel" aria-label="Kiểu phiên âm tiếng Thái"><option value="lat">Latinh</option><option value="vi">Kiểu Việt</option></select></label>${TH_ROM==="vi"?`<span class="romkey" style="flex-basis:100%;font-size:13px;color:var(--muted)">Kiểu Việt: <b>'</b> bật hơi (p', k', ch') · <b>-</b> phụ âm kép (k-r) · <b>*</b> nguyên âm ngắn · <b>^</b> thanh xuống · sắc = thanh cao · hỏi = thanh lên · nặng/huyền = thanh thấp · không dấu = thanh ngang</span>`:""}`;}
 function thRomBind(){const s=document.getElementById("romSel");if(!s)return;s.value=TH_ROM;
   s.addEventListener("change",()=>{try{localStorage.setItem("th-rom",s.value);}catch(e){}location.reload();});}
@@ -455,7 +456,7 @@ function head(w){
 }
 function body(w){
   const x=lang==="en"?w.enx:w[lang];
-  return `<div><div class="mean">${w.vi}</div>${x.cl?`<div class="clf">Lượng từ: <span class="clw">${x.cl[0]}</span>${sayBtn(x.cl[0],lang)}<span class="rom">${x.cl[1]}</span></div>`:""}<div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div>${x.x2?`<div class="ex ex2"><span class="s">${x.x2.s}</span>${sayBtn(x.x2.s,lang)}<span class="rom">${x.x2.sr}</span><div class="tr">${x.x2.t}</div></div>`:""}</div>`;
+  return `<div><div class="mean">${w.vi}</div>${w.fam?`<div class="col"><span>Họ từ:</span> ${w.fam}</div>`:""}${w.col?`<div class="col"><span>Hay đi với:</span> ${w.col}</div>`:""}${x.cl?`<div class="clf">Lượng từ: <span class="clw">${x.cl[0]}</span>${sayBtn(x.cl[0],lang)}<span class="rom">${x.cl[1]}</span></div>`:""}<div class="ex"><span class="s">${x.s}</span>${sayBtn(x.s,lang)}${x.sr?`<span class="rom">${x.sr}</span>`:""}<div class="tr">${x.t}</div></div>${x.x2?`<div class="ex ex2"><span class="s">${x.x2.s}</span>${sayBtn(x.x2.s,lang)}<span class="rom">${x.x2.sr}</span><div class="tr">${x.x2.t}</div></div>`:""}</div>`;
 }
 function renderVocab(){
   let n=0;
