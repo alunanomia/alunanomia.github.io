@@ -112,6 +112,7 @@ body.de .legend{display:flex}
 .say svg{width:15px;height:15px}
 body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr,body.hide .w:not(.show) .gl,body.hide .w:not(.show) .clf{filter:blur(6px);user-select:none}
 body.hide .w{cursor:pointer}
+body.hide.zh .w:not(.show) .rom{filter:blur(6px);user-select:none}
 @media(max-width:640px){.w{grid-template-columns:1fr;padding:14px}.head{font-size:18px}}
 .cf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
 .cf h4{margin:0 0 8px;font-size:16px}
@@ -278,6 +279,7 @@ html[data-mode=night] .flowers{display:none}
 
 .w,.cf,.gram,.ex2{backdrop-filter:blur(3px)}
 
+.w .col{font-size:14px;color:var(--muted);margin:2px 0 4px}.w .col span{font-weight:600;color:var(--ink)}
 </style>
 <style>
 body{--barh:62px}
@@ -285,7 +287,11 @@ body{--barh:62px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}
 .toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border-radius:999px;padding:5px 12px;background:var(--paper);border:1px solid var(--line)}
 .toc a:hover{border-color:var(--acc);color:var(--acc)}
-.toc a.go{background:var(--acc);color:var(--seltext);border-color:var(--acc);font-weight:600}
+.tocsel{display:flex;align-items:center;gap:8px;flex:1 1 320px;max-width:560px}
+.tocsel span{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.tocsel select{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.tocsel select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.toc a.go{align-self:center;background:var(--acc);color:var(--seltext);border-color:var(--acc);font-weight:600}
 .gsec{scroll-margin-top:16px}
 .gsec h2{margin-top:44px}
 .gsec p{margin:10px 0;max-width:72ch}
@@ -446,7 +452,12 @@ document.addEventListener("click",e=>{const a=e.target.closest(".dact");if(a){co
 
 /* lý thuyết */
 const slug=i=>"g"+(i+1);
-$("toc").innerHTML=D.secs.map((s,i)=>`<a href="#${slug(i)}">${esc(s.h)}</a>`).join("")+`<a class="go" href="#practice">Bài tập</a>`;
+if(D.secs.length>8){
+  const grp=[];D.secs.forEach((s,i)=>{const m=s.h.match(/^(.+?) · (.+)$/),g=m?m[1]:"",l=m?m[2]:s.h;let G=grp[grp.length-1];if(!G||G.g!==g){G={g,o:[]};grp.push(G);}G.o.push([i,l]);});
+  const opt=o=>`<option value="${slug(o[0])}">${esc(o[1])}</option>`;
+  $("toc").innerHTML=`<label class="tocsel"><span>Đi đến mục</span><select id="tocs"><option value="">Chọn mục (${D.secs.length} mục)…</option>${grp.map(G=>G.g?`<optgroup label="${esc(G.g)}">${G.o.map(opt).join("")}</optgroup>`:G.o.map(opt).join("")).join("")}</select></label><a class="go" href="#practice">Bài tập</a>`;
+  $("tocs").addEventListener("change",e=>{const v=e.target.value;if(!v)return;const el=document.getElementById(v);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#"+v);}e.target.value="";});
+}else $("toc").innerHTML=D.secs.map((s,i)=>`<a href="#${slug(i)}">${esc(s.h)}</a>`).join("")+`<a class="go" href="#practice">Bài tập</a>`;
 function rb(b){
   if(b.k==="p")return `<p>${b.h}</p>`;
   if(b.k==="tip")return `<div class="gtip">${b.h}</div>`;
