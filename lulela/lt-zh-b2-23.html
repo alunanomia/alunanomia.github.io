@@ -112,6 +112,7 @@ body.de .legend{display:flex}
 .say svg{width:15px;height:15px}
 body.hide .w:not(.show) .mean,body.hide .w:not(.show) .tr,body.hide .w:not(.show) .gl,body.hide .w:not(.show) .clf{filter:blur(6px);user-select:none}
 body.hide .w{cursor:pointer}
+body.hide.zh .w:not(.show) .rom{filter:blur(6px);user-select:none}
 @media(max-width:640px){.w{grid-template-columns:1fr;padding:14px}.head{font-size:18px}}
 .cf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
 .cf h4{margin:0 0 8px;font-size:16px}
@@ -309,7 +310,7 @@ html[data-mode=night] .flowers{display:none}
     <span>Âm thanh:</span>
     <span class="rates" role="radiogroup" aria-label="Tốc độ đọc" style="display:inline-flex;flex-wrap:wrap;gap:2px 10px"><label><input type="radio" name="rate" value="0.5"> Rất chậm</label><label><input type="radio" name="rate" value="0.7"> Chậm</label><label><input type="radio" name="rate" value="0.95" checked> Bình thường</label><label><input type="radio" name="rate" value="1.15"> Nhanh</label></span>
     <label class="vsel">Giọng: <select id="voiceSel" aria-label="Chọn giọng đọc"></select></label>
-    <label><input type="checkbox" id="hide"> Ẩn nghĩa để tự kiểm tra</label>
+    <label><input type="checkbox" id="hide"> <span id="hideLbl">Ẩn nghĩa để tự kiểm tra</span></label>
     <span id="romSlot" style="display:contents"></span>
     <span id="voiceNote"></span>
   </div>
@@ -602,7 +603,7 @@ function renderTabs(){
   $("tabs").innerHTML=LANGS.filter(l=>!ONLY||l.id===ONLY).map(l=>`<button class="tab" role="tab" aria-selected="${l.id===lang}" data-l="${l.id}">${l.label}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lang=b.dataset.l;if(!ONLY){try{localStorage.setItem("vocab-lang",lang);}catch(e){}}render();});
 }
-function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);document.body.classList.toggle("de",lang==="de");note();fillVoices();renderTabs();renderVocab();renderNotes();renderCulture();renderConfuse();renderEx();}
+function render(){document.documentElement.style.setProperty("--acc",LANGS.find(l=>l.id===lang).c);document.body.classList.toggle("de",lang==="de");document.body.classList.toggle("zh",lang==="zh");$("hideLbl").textContent=lang==="zh"?"Ẩn pinyin và nghĩa":"Ẩn nghĩa để tự kiểm tra";note();fillVoices();renderTabs();renderVocab();renderNotes();renderCulture();renderConfuse();renderEx();}
 
 $("kicker").textContent=D.meta.series?`${D.meta.series} · Bài ${D.meta.idx}`:`Bài ${D.meta.num}, chủ đề ${D.meta.topic||""}`;
 if(D.meta.up){$("home").href=D.meta.up.href;$("home").textContent="← "+D.meta.up.label;}
