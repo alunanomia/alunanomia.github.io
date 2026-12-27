@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NTSU script">
+<meta name="theme-color" content="#0b1230">
+<meta name="robots" content="noindex">
+<title>NTSU · Luyện script đón đoàn Angelo State</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('luna-mode')||'night'}catch(e){document.documentElement.dataset.mode='night'}</script>
+<style>
+:root{--bg:#eef6ec;--paper:#fbfdf9;--ink:#1d3527;--muted:#587061;--line:#cfe2cc;--acc:#3f7d55;--acc2:#e6f3e2;--hl:#fff2b8;--cue:#8a6a1f;--ph:#b4503a}
+html[data-mode=night]{color-scheme:dark;--paper:rgba(15,24,58,.78);--ink:#eef2ff;--muted:#aeb9da;--line:rgba(205,218,255,.16);--acc:#ffd27a;--acc2:rgba(255,210,122,.12);--hl:rgba(255,210,122,.28);--cue:#c6b6ff;--ph:#ff9e88}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+
+html[data-mode=night] body{background:#0b1230 linear-gradient(180deg,#070d24 0%,#101a42 55%,#16234f 100%) fixed}
+html[data-mode=night] body::before,html[data-mode=night] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+html[data-mode=night] body::before{background:
+ radial-gradient(ellipse 60% 18% at 50% 50%,rgba(186,170,255,.22),transparent 70%),
+ radial-gradient(ellipse 45% 10% at 42% 52%,rgba(255,236,214,.16),transparent 70%),
+ radial-gradient(ellipse 70% 30% at 60% 48%,rgba(120,200,190,.16),transparent 70%),
+ radial-gradient(ellipse 30% 14% at 30% 47%,rgba(255,150,200,.16),transparent 70%),
+ radial-gradient(ellipse 28% 12% at 72% 53%,rgba(150,220,255,.18),transparent 70%),
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Ccircle%20cx%3D%22120.9%22%20cy%3D%22762.7%22%20r%3D%220.81%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.52%22/%3E%3Ccircle%20cx%3D%22684.9%22%20cy%3D%22425.0%22%20r%3D%220.58%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.49%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%22752.2%22%20r%3D%220.61%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22626.2%22%20cy%3D%22239.7%22%20r%3D%220.83%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22811.3%22%20cy%3D%2227.5%22%20r%3D%220.37%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%22617.8%22%20cy%3D%22872.1%22%20r%3D%220.79%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.69%22/%3E%3Ccircle%20cx%3D%22845.3%22%20cy%3D%22497.6%22%20r%3D%220.56%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%22857.0%22%20cy%3D%22833.9%22%20r%3D%220.60%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.95%22/%3E%3Ccircle%20cx%3D%2290.0%22%20cy%3D%22566.4%22%20r%3D%220.78%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.54%22/%3E%3Ccircle%20cx%3D%22299.4%22%20cy%3D%22649.3%22%20r%3D%220.78%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.96%22/%3E%3Ccircle%20cx%3D%22456.9%22%20cy%3D%22819.2%22%20r%3D%220.46%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.53%22/%3E%3Ccircle%20cx%3D%22761.6%22%20cy%3D%22454.8%22%20r%3D%220.70%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22669.4%22%20cy%3D%22363.9%22%20r%3D%220.75%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%22698.3%22%20cy%3D%22664.4%22%20r%3D%220.40%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.78%22/%3E%3Ccircle%20cx%3D%22700.6%22%20cy%3D%22468.8%22%20r%3D%220.59%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.67%22/%3E%3Ccircle%20cx%3D%22422.4%22%20cy%3D%22277.7%22%20r%3D%220.86%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.75%22/%3E%3Ccircle%20cx%3D%22354.2%22%20cy%3D%22153.3%22%20r%3D%220.65%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.99%22/%3E%3Ccircle%20cx%3D%22485.7%22%20cy%3D%22774.3%22%20r%3D%220.49%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%22317.9%22%20cy%3D%22818.8%22%20r%3D%220.75%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.75%22/%3E%3Ccircle%20cx%3D%225.1%22%20cy%3D%22705.3%22%20r%3D%220.84%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.93%22/%3E%3Ccircle%20cx%3D%22461.2%22%20cy%3D%22116.3%22%20r%3D%220.82%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22433.0%22%20cy%3D%22328.3%22%20r%3D%220.68%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.96%22/%3E%3Ccircle%20cx%3D%22436.4%22%20cy%3D%22321.1%22%20r%3D%220.56%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%22707.8%22%20cy%3D%22298.0%22%20r%3D%220.71%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.87%22/%3E%3Ccircle%20cx%3D%22159.5%22%20cy%3D%22526.0%22%20r%3D%220.87%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.87%22/%3E%3Ccircle%20cx%3D%2229.2%22%20cy%3D%22849.2%22%20r%3D%220.39%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.91%22/%3E%3Ccircle%20cx%3D%2213.1%22%20cy%3D%22680.0%22%20r%3D%220.50%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22166.1%22%20cy%3D%22261.3%22%20r%3D%220.45%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.52%22/%3E%3Ccircle%20cx%3D%22591.0%22%20cy%3D%22583.4%22%20r%3D%220.53%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.81%22/%3E%3Ccircle%20cx%3D%22426.4%22%20cy%3D%2221.3%22%20r%3D%220.58%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.62%22/%3E%3Ccircle%20cx%3D%22232.6%22%20cy%3D%22228.1%22%20r%3D%220.79%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.98%22/%3E%3Ccircle%20cx%3D%22388.5%22%20cy%3D%22878.0%22%20r%3D%220.49%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%22647.0%22%20cy%3D%22144.2%22%20r%3D%220.77%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%22749.0%22%20cy%3D%22879.3%22%20r%3D%220.73%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.80%22/%3E%3Ccircle%20cx%3D%22200.9%22%20cy%3D%22583.7%22%20r%3D%220.59%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.72%22/%3E%3Ccircle%20cx%3D%22593.8%22%20cy%3D%22383.7%22%20r%3D%220.79%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22788.0%22%20cy%3D%22275.7%22%20r%3D%220.87%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22669.5%22%20cy%3D%22374.6%22%20r%3D%220.50%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.36%22/%3E%3Ccircle%20cx%3D%22531.5%22%20cy%3D%22195.8%22%20r%3D%220.89%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.65%22/%3E%3Ccircle%20cx%3D%22560.7%22%20cy%3D%2233.7%22%20r%3D%220.47%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22606.7%22%20cy%3D%22389.7%22%20r%3D%220.47%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22351.1%22%20cy%3D%22453.7%22%20r%3D%220.36%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.75%22/%3E%3Ccircle%20cx%3D%22809.7%22%20cy%3D%2216.3%22%20r%3D%220.47%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22704.4%22%20cy%3D%22305.2%22%20r%3D%220.48%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%22839.0%22%20cy%3D%22309.5%22%20r%3D%220.88%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.80%22/%3E%3Ccircle%20cx%3D%22691.2%22%20cy%3D%22479.3%22%20r%3D%220.39%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22152.7%22%20cy%3D%22819.9%22%20r%3D%220.48%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.84%22/%3E%3Ccircle%20cx%3D%22455.3%22%20cy%3D%22229.8%22%20r%3D%220.55%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22780.7%22%20cy%3D%22543.6%22%20r%3D%220.92%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22/%3E%3Ccircle%20cx%3D%22522.0%22%20cy%3D%22693.2%22%20r%3D%220.54%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%22779.6%22%20cy%3D%22709.3%22%20r%3D%220.85%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22528.7%22%20cy%3D%22833.5%22%20r%3D%220.40%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.71%22/%3E%3Ccircle%20cx%3D%2273.6%22%20cy%3D%22240.1%22%20r%3D%220.88%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.72%22/%3E%3Ccircle%20cx%3D%22412.0%22%20cy%3D%22249.5%22%20r%3D%220.82%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.89%22/%3E%3Ccircle%20cx%3D%22552.3%22%20cy%3D%2213.1%22%20r%3D%220.60%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.89%22/%3E%3Ccircle%20cx%3D%22169.1%22%20cy%3D%22707.0%22%20r%3D%220.70%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22150.6%22%20cy%3D%22217.3%22%20r%3D%220.80%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22725.8%22%20cy%3D%22488.6%22%20r%3D%220.84%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.71%22/%3E%3Ccircle%20cx%3D%22429.3%22%20cy%3D%2290.1%22%20r%3D%220.74%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22708.2%22%20cy%3D%22833.0%22%20r%3D%220.79%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22282.0%22%20cy%3D%2256.7%22%20r%3D%220.90%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.98%22/%3E%3Ccircle%20cx%3D%22100.2%22%20cy%3D%22193.7%22%20r%3D%220.72%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.99%22/%3E%3Ccircle%20cx%3D%22780.9%22%20cy%3D%22422.0%22%20r%3D%220.56%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22276.6%22%20cy%3D%22221.7%22%20r%3D%220.40%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.53%22/%3E%3Ccircle%20cx%3D%2281.4%22%20cy%3D%22516.9%22%20r%3D%220.55%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.50%22/%3E%3Ccircle%20cx%3D%2236.9%22%20cy%3D%22168.1%22%20r%3D%220.83%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22221.3%22%20cy%3D%2290.9%22%20r%3D%220.72%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.87%22/%3E%3Ccircle%20cx%3D%22220.6%22%20cy%3D%2218.3%22%20r%3D%220.50%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.40%22/%3E%3Ccircle%20cx%3D%22780.8%22%20cy%3D%22656.3%22%20r%3D%220.36%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.36%22/%3E%3Ccircle%20cx%3D%22443.9%22%20cy%3D%22776.4%22%20r%3D%220.44%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%2269.4%22%20cy%3D%22854.3%22%20r%3D%220.45%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22739.4%22%20cy%3D%22287.8%22%20r%3D%220.41%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%22264.1%22%20cy%3D%22804.4%22%20r%3D%220.44%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.94%22/%3E%3Ccircle%20cx%3D%22701.8%22%20cy%3D%22738.9%22%20r%3D%220.72%22%20fill%3D%22%23fff4d6%22%20fill-opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%22756.6%22%20cy%3D%22671.6%22%20r%3D%220.76%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22483.7%22%20cy%3D%2243.7%22%20r%3D%220.87%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22613.9%22%20cy%3D%22402.0%22%20r%3D%220.61%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22766.2%22%20cy%3D%22408.0%22%20r%3D%220.59%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22437.2%22%20cy%3D%22713.8%22%20r%3D%220.91%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.98%22/%3E%3Ccircle%20cx%3D%2256.1%22%20cy%3D%22319.4%22%20r%3D%220.43%22%20fill%3D%22%23dfe8ff%22%20fill-opacity%3D%220.43%22/%3E%3C/svg%3E");background-size:auto,auto,auto,auto,auto,900px 900px;transform:rotate(-24deg) scale(1.6);transform-origin:50% 50%}
+html[data-mode=night] body::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221300%22%20height%3D%221300%22%3E%3Ccircle%20cx%3D%221242.8%22%20cy%3D%221232.2%22%20r%3D%220.94%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22956.8%22%20cy%3D%22870.6%22%20r%3D%221.12%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.74%22/%3E%3Ccircle%20cx%3D%2246.5%22%20cy%3D%22885.6%22%20r%3D%221.60%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.77%22/%3E%3Ccircle%20cx%3D%221118.3%22%20cy%3D%22661.8%22%20r%3D%221.16%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.96%22/%3E%3Ccircle%20cx%3D%22348.7%22%20cy%3D%2246.7%22%20r%3D%220.92%22%20fill%3D%22%23cfe0ff%22%20fill-opacity%3D%220.65%22/%3E%3Ccircle%20cx%3D%221180.1%22%20cy%3D%22550.7%22%20r%3D%221.52%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22307.0%22%20cy%3D%2231.0%22%20r%3D%221.13%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%22467.6%22%20cy%3D%22667.9%22%20r%3D%221.29%22%20fill%3D%22%23cfe0ff%22%20fill-opacity%3D%221.00%22/%3E%3Ccircle%20cx%3D%221035.8%22%20cy%3D%22954.7%22%20r%3D%221.53%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22459.9%22%20cy%3D%221275.3%22%20r%3D%221.57%22%20fill%3D%22%23cfe0ff%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22929.7%22%20cy%3D%22599.8%22%20r%3D%221.27%22%20fill%3D%22%23cfe0ff%22%20fill-opacity%3D%220.67%22/%3E%3Ccircle%20cx%3D%22651.1%22%20cy%3D%221081.0%22%20r%3D%221.15%22%20fill%3D%22%23cfe0ff%22%20fill-opacity%3D%220.92%22/%3E%3Ccircle%20cx%3D%22456.0%22%20cy%3D%22943.7%22%20r%3D%221.29%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.65%22/%3E%3Ccircle%20cx%3D%22288.4%22%20cy%3D%22422.1%22%20r%3D%221.39%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22348.6%22%20cy%3D%221184.8%22%20r%3D%221.12%22%20fill%3D%22%23e9fff0%22%20fill-opacity%3D%220.97%22/%3E%3Ccircle%20cx%3D%221080.4%22%20cy%3D%22730.8%22%20r%3D%221.26%22%20fill%3D%22%23cfe0ff%22%20fill-opacity%3D%220.75%22/%3E%3C/svg%3E");background-size:1300px 1300px;animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html[data-mode=night] body::after{animation:none}}
+
+html[data-mode=night] body::before{filter:saturate(1.35)}
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.sparkles i{position:absolute;background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+ filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 3px #fff);animation:spark 4s ease-in-out infinite}
+@keyframes spark{0%,100%{transform:scale(.25) rotate(0);opacity:.15}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.sparkles b{position:absolute;width:160px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 85%,#fff);
+ filter:drop-shadow(0 0 6px #cfe0ff);opacity:0;transform:rotate(-32deg);animation:shoot 22s linear infinite}
+@keyframes shoot{0%{opacity:0;translate:0 0}1%{opacity:1}5%{opacity:0;translate:-520px 330px}100%{opacity:0;translate:-520px 330px}}
+html[data-mode=night] h1{background:linear-gradient(100deg,#ffffff 0%,#ffffff 35%,#fff1b8 45%,#c9f5dc 52%,#ffffff 62%,#ffffff 100%);background-size:250% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s ease-in-out infinite;text-shadow:none;filter:drop-shadow(0 0 18px rgba(200,210,255,.35))}
+@keyframes shimmer{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+html[data-mode=night] .moon{animation:glow 5s ease-in-out infinite alternate;filter:drop-shadow(0 0 22px rgba(255,244,200,.45))}
+@keyframes glow{from{filter:drop-shadow(0 0 14px rgba(255,244,200,.3))}to{filter:drop-shadow(0 0 40px rgba(255,244,200,.7))}}
+html[data-mode=night] .lessons a,html[data-mode=night] .w,html[data-mode=night] .cf,html[data-mode=night] .gram,html[data-mode=night] .ex2{box-shadow:0 0 0 1px rgba(255,255,255,.02),0 8px 30px rgba(3,6,20,.35)}
+html[data-mode=night] .lessons a:hover{box-shadow:0 0 0 1px rgba(155,227,181,.55),0 0 26px rgba(155,227,181,.25),0 0 60px rgba(198,182,255,.15)}
+html[data-mode=night] .num{box-shadow:inset 0 0 12px rgba(155,227,181,.25)}
+html[data-mode=night] .tab[aria-selected=true]{box-shadow:0 0 18px rgba(155,227,181,.55)}
+@media (prefers-reduced-motion:reduce){.sparkles i,.sparkles b,h1,.moon{animation:none}.sparkles b{display:none}.sparkles i{transform:scale(.7);opacity:.7}}
+
+html[data-mode=day] body{background:linear-gradient(180deg,#d9eef6 0%,#e4f3ea 38%,#eef6ec 100%) fixed}
+html[data-mode=day] .sparkles,html[data-mode=day] .moon{display:none}
+html[data-mode=night] .sun{display:none}
+.sun{animation:spin 80s linear infinite;filter:drop-shadow(0 0 20px rgba(255,214,107,.45))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modebtn{position:fixed;top:14px;right:14px;z-index:30;display:inline-flex;gap:8px;align-items:center;min-height:42px;padding:0 16px 0 12px;border-radius:999px;cursor:pointer;
+ font:600 14.5px/1 "Be Vietnam Pro",system-ui,sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--ink);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.modebtn svg{width:20px;height:20px}
+html[data-mode=night] .modebtn{background:rgba(15,24,58,.85);box-shadow:0 0 18px rgba(198,182,255,.25)}
+.modebtn:hover{border-color:var(--moss)}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}}
+
+.flowers{position:absolute;inset:auto 0 0 0;height:0;pointer-events:none}
+.flowers .sf{position:absolute;bottom:-1px;width:auto;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.flowers .sf:nth-child(2){animation-delay:-2s}.flowers .sf:nth-child(3){animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+html[data-mode=night] .flowers{display:none}
+@media(max-width:900px){.top .flowers{display:none}}
+@media(max-width:760px){.hero .flowers .sf{display:none}.hero .flowers .sf:last-child{display:block;height:86px;right:8px}}
+@media (prefers-reduced-motion:reduce){.flowers .sf{animation:none}}
+
+main{max-width:780px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px 140px}
+.back{display:inline-block;margin:6px 0 0;text-decoration:none;color:var(--acc);font-weight:600}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(32px,7vw,50px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 0}
+.tag{color:var(--muted);margin:8px 0 0;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;margin:22px -20px 0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--paper);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0b1230}
+html:not([data-mode=night]) .tabs button[aria-pressed=true]{color:#fff}
+.bar label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.bar select{border:1px solid var(--line);background:var(--acc2);border-radius:10px;padding:5px 8px;font-size:14px;max-width:190px}
+.stop{margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.stop[hidden]{display:none}
+section{margin-top:30px}
+h2{font:700 22px/1.25 "Bricolage Grotesque",sans-serif;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .time{font:500 14px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.playall{border:0;border-radius:999px;padding:7px 15px;font-weight:600;font-size:14px;background:var(--acc);color:#0b1230}
+html:not([data-mode=night]) .playall{color:#fff}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin-top:12px;backdrop-filter:blur(3px)}
+.p{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.p:first-child{border-top:0}
+.p .say{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--acc2);display:grid;place-items:center;font-size:14px;margin-top:2px}
+.p.on .say{background:var(--acc);color:#0b1230;border-color:var(--acc)}
+.p .tx{margin:0}
+.s{border-radius:4px;transition:background .15s}
+.s.cur{background:var(--hl)}
+.ph{color:var(--ph);font-weight:600;font-size:.94em}
+.cue{margin:12px 0 0;padding:8px 12px;border-left:3px solid var(--cue);color:var(--cue);font-size:14.5px;background:var(--acc2);border-radius:0 10px 10px 0}
+.cue::before{content:"Ghi chú · ";font-weight:600}
+body.hide .p .tx{filter:blur(6px);user-select:none;cursor:pointer}
+body.hide .p.show .tx{filter:none}
+.note{color:var(--muted);font-size:14px;margin-top:26px}
+@media (prefers-reduced-motion:reduce){.s{transition:none}}
+</style>
+</head>
+<body>
+<div class="sparkles" aria-hidden="true"><i style="left:10.2%;top:30.7%;width:10px;height:10px;--c:#ffffff;animation-delay:-4.9s;animation-duration:5.6s"></i><i style="left:82.5%;top:7.2%;width:9px;height:9px;--c:#dcd3ff;animation-delay:-5.3s;animation-duration:5.3s"></i><i style="left:20.1%;top:23.9%;width:12px;height:12px;--c:#c9f5dc;animation-delay:-0.0s;animation-duration:3.8s"></i><i style="left:92.3%;top:9.2%;width:12px;height:12px;--c:#ffffff;animation-delay:-4.5s;animation-duration:5.0s"></i><i style="left:84.0%;top:1.1%;width:11px;height:11px;--c:#dcd3ff;animation-delay:-5.5s;animation-duration:4.9s"></i><i style="left:34.0%;top:31.5%;width:9px;height:9px;--c:#fff3c4;animation-delay:-2.5s;animation-duration:6.3s"></i><i style="left:25.1%;top:10.9%;width:10px;height:10px;--c:#fff3c4;animation-delay:-4.8s;animation-duration:4.0s"></i><i style="left:44.8%;top:19.7%;width:17px;height:17px;--c:#ffffff;animation-delay:-0.8s;animation-duration:5.4s"></i><i style="left:1.0%;top:85.7%;width:20px;height:20px;--c:#ffffff;animation-delay:-3.6s;animation-duration:6.5s"></i><i style="left:21.9%;top:26.3%;width:17px;height:17px;--c:#ffffff;animation-delay:-2.0s;animation-duration:4.4s"></i><i style="left:8.3%;top:21.5%;width:16px;height:16px;--c:#dcd3ff;animation-delay:-0.1s;animation-duration:4.6s"></i><i style="left:82.6%;top:14.3%;width:13px;height:13px;--c:#fff3c4;animation-delay:-3.8s;animation-duration:4.4s"></i><b style="top:6%;left:70%;animation-delay:3s"></b></div>
+<button class="modebtn" id="modeBtn" type="button"></button><script>(function(){var b=document.getElementById("modeBtn"),S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',M='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';function set(m){document.documentElement.dataset.mode=m;try{localStorage.setItem("luna-mode",m)}catch(e){}b.innerHTML=(m==="night"?S+"<span>Ban ngày</span>":M+"<span>Ban đêm</span>");b.setAttribute("aria-label",m==="night"?"Chuyển sang chế độ ban ngày":"Chuyển sang chế độ ban đêm")}b.onclick=function(){set(document.documentElement.dataset.mode==="night"?"day":"night")};set(document.documentElement.dataset.mode||"night")})()</script>
+<main>
+  <a class="back" href="../">← alunanomia</a>
+  <h1>Luyện script đón đoàn Angelo State</h1>
+  <p class="tag">National Taiwan Sport University · Athletic Training Study Abroad Program 2026–2027. Bấm ▶ ở mỗi đoạn để nghe giọng đọc tiếng Anh, chữ đang đọc được tô sáng.</p>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Chọn script">
+      <button type="button" data-s="0" aria-pressed="true">01 · Campus tour</button>
+      <button type="button" data-s="1" aria-pressed="false">02 · Welcome ceremony</button>
+    </div>
+    <label>Giọng <select id="voice"></select></label>
+    <label>Tốc độ <select id="rate"><option value="0.75">Chậm</option><option value="0.88">Hơi chậm</option><option value="1" selected>Bình thường</option></select></label>
+    <label><input type="checkbox" id="hide"> Che chữ để tập nói</label>
+    <button type="button" class="stop" id="stop" hidden>■ Dừng</button>
+  </div>
+  <div id="doc"></div>
+  <p class="note">Chữ màu cam trong ngoặc vuông là chỗ cần điền hoặc kiểm tra lại; giọng đọc sẽ bỏ qua phần này. Ghi chú màu tím là hướng dẫn cho bạn, không đọc to.</p>
+</main>
+<script>
+const S=[
+{title:"01 · Campus tour",secs:[
+ {h:"1. Welcome and the five goats",t:"Sports Museum · 09:30–09:50",b:[
+  ["p","Good morning, everyone, and welcome to National Taiwan Sport University. My name is Luna. Today I will walk with you around our campus."],
+  ["p","We start with the Sports Museum. It is Taiwan’s first comprehensive sports museum, and it is also our library. It shows the story of sport in Taiwan and our Olympic champions."],
+  ["p","First, a fun story. [Point to the five goats.] These five goats are the mascots of the Guangzhou Asian Games."],
+  ["p","Why are they here in Taiwan? At that time, the head of Taoyuan was Mr. Wu Chih-yang. In Chinese, his name sounds like “five goats”. So the organizers gave the mascots to Taoyuan, and Taoyuan gave them to us."]]},
+ {h:"2. Big games and the campus map",t:"",b:[
+  ["p","This is the mascot of the 2017 Summer Universiade. Taiwan hosted these games, and our university gave several places for them. The biggest was our swimming pool inside the NTSU Arena. It was a temporary pool, and it was taken away after the games."],
+  ["p","Now please come into the University History Room. This is a 3D model of our campus. It was made in 2007, so a few things are different today. We are here."],
+  ["p","[Point.] On this side are the administration building, the classrooms and the Library. Further down are the dormitories, the cafeteria, the athletics stadium and the baseball field. After this, we will walk there."]]},
+ {h:"3. Our motto",t:"",b:[
+  ["p","Here is a Presidential Award from 2001, given to us by President Lee Teng-hui. And here is our motto: “Jing Cheng Pu Yi”. It means Precision, Sincerity, Simplicity and Perseverance. Every student and coach at NTSU tries to follow these four words."]]},
+ {h:"4. Olympic legends",t:"",b:[
+  ["p","Now the permanent exhibition. These are the mascots of the 2008 Beijing Olympics."],
+  ["p","Behind them is our Olympic Hall of Fame. It honors our alumni who won Olympic medals."],
+  ["p","In taekwondo, Professor Chu Mu-yen won gold at the 2004 Athens Olympics and bronze at the 2008 Beijing Olympics."],
+  ["p","Tseng Li-cheng won bronze at the 2012 London Olympics."],
+  ["p","In weightlifting, Chen Wei-ling first won bronze in Beijing. Later, the gold and silver winners lost their medals for doping, so she received the gold medal."],
+  ["p","In archery, Professor Chen Szu-yuan won silver, and Coach Wu Hui-ju won bronze, both in the team events at the 2004 Athens Olympics. Professor Chu, Chen Wei-ling and Coach Wu are all coaches at our university today."],
+  ["p","On this wall is Professor Chi Cheng. In 1968, she was the first Taiwanese woman to win an Olympic medal. She won bronze in the 80-meter hurdles."]]},
+ {h:"5. Indigenous peoples and sport",t:"",b:[
+  ["p","Our special exhibition shows the link between Taiwan’s Indigenous peoples and sport. Look at the traditional bow and arrows. They are like modern archery. This canoe is like modern canoeing."],
+  ["p","Many Indigenous people lived high in the mountains, where the air is thin, so they have strong lungs and stamina. Here you can see Yang Chuan-kwang, called the “Asian Iron Man”. He won silver in the decathlon at the 1960 Rome Olympics."]]},
+ {h:"6. Football field, cafeteria, dormitories, athletics track",t:"Walking tour · 09:50–10:30",b:[
+  ["p","This is our football field. It has artificial grass, so we can use it in almost any weather."],
+  ["p","Here is the student cafeteria. [Add one line: food, price, opening hours.]"],
+  ["p","And here are the student dormitories. [Add one line about rooms.] International students can live on campus, too. [Please check.]"],
+  ["p","This is the athletics stadium. It opened in 2014 and is certified as a Class 2 stadium by World Athletics. The grandstand has seats for about 3,000 people. Inside, there are a practice track, a weight room and rooms for combat sport training. Many national team athletes train here every day."]]},
+ {h:"7. Baseball field, Emblem Plaza, Library",t:"",b:[
+  ["p","This is our baseball field. Some of our alumni now play professional sport abroad, for example in baseball, golf and tennis."],
+  ["p","Here is Emblem Plaza, with our university emblem on the ground. [Add the meaning if you know it.] Next to it is the Library. On the first floor there is a convenience store, where students buy drinks and snacks."]]},
+ {h:"8. Swimming pool and our Center",t:"2 phút",b:[
+  ["cue","Dừng ở hồ bơi."],
+  ["p","This is our swimming pool, with an indoor pool and an outdoor pool. The outdoor pool is 50 meters long with ten lanes. There is also a diving pool and a small pool for children. We use them for the swimming team, for classes, and for swimming and life-saving courses."],
+  ["p","I work at the International Affairs and Chinese Language Center. We help international students with applications, housing, insurance and scholarships. We also run exchange programs and short-term programs, and we teach Chinese."],
+  ["p","Our Chinese course lasts 12 weeks, with 15 hours of class each week. We would be glad to welcome more students from Angelo State University."]]},
+ {h:"9. Closing",t:"0,5 phút",b:[
+  ["cue","Đi về tòa nhà Khoa học và Công nghệ, tầng 3."],
+  ["p","Thank you for walking with me. In a few minutes we will have the welcome reception here. [Please confirm the room.] Please take a short rest. Thank you again for visiting NTSU."]]}
+]},
+{title:"02 · Welcome ceremony",secs:[
+ {h:"1. Arrival & Seating",t:"10:50–11:00",b:[
+  ["cue","Nhắc nhẹ khách ổn định chỗ ngồi khoảng 2–3 phút trước khi bắt đầu."],
+  ["p","Good morning, everyone. Welcome to National Taiwan Sport University. Our welcome ceremony will begin in just a few minutes, so please make yourselves comfortable and take a seat. Thank you."]]},
+ {h:"2. Opening & Video Presentation: Introduction to NTSU",t:"11:00–11:10",b:[
+  ["cue","Mở đầu chương trình, giới thiệu ngắn gọn và mời xem video khoảng 7 phút."],
+  ["p","Good morning, ladies and gentlemen, distinguished guests, faculty members, and students! On behalf of National Taiwan Sport University, it is my great pleasure to welcome the delegation from Angelo State University for the Athletic Training Study Abroad Program, 2026–2027."],
+  ["p","My name is Luna, and I will be your host for today’s welcome session. We hope you enjoyed the campus tour earlier this morning!"],
+  ["p","To begin our program, let’s watch a short introductory video to learn more about NTSU’s history, academic programs, and campus life. Please enjoy the video."],
+  ["cue","Chiếu video giới thiệu trường, khoảng 7 phút."]]},
+ {h:"3. Welcome Remarks by the President",t:"11:10–11:20",b:[
+  ["cue","Sau khi video kết thúc, mời Hiệu trưởng NTSU lên phát biểu."],
+  ["p","Thank you. We hope that video gave you a great overview of our university."],
+  ["p","Next, we are deeply honored to invite our President, President [Tên Hiệu trưởng], to come to the stage and deliver the welcome remarks. Let’s give a warm round of applause for President [Tên Hiệu trưởng]!"],
+  ["cue","Hiệu trưởng phát biểu xong."],
+  ["p","Thank you very much, President [Tên Hiệu trưởng], for your warm and inspiring words."]]},
+ {h:"4. Remarks by the Delegation Leader, Angelo State University",t:"11:20–11:25",b:[
+  ["cue","Mời trưởng đoàn phía Angelo State University lên phát biểu."],
+  ["p","Now, we would like to invite the Delegation Leader from Angelo State University, [Chức danh + Tên trưởng đoàn], to share a few words with us. Please welcome [Tên trưởng đoàn]!"],
+  ["cue","Trưởng đoàn phát biểu xong."],
+  ["p","Thank you so much, [Tên trưởng đoàn], for your kind remarks. We are truly delighted to have you and your students here with us."]]},
+ {h:"5. Gift Exchange and Group Photo",t:"11:25–11:35",b:[
+  ["cue","Mời hai bên trao quà lưu niệm và chụp ảnh tập thể."],
+  ["p","Next, let’s move on to our gift exchange and group photo."],
+  ["p","May I invite President [Tên Hiệu trưởng] and [Tên trưởng đoàn Angelo State University] to remain on stage for the gift exchange?"],
+  ["cue","Hai bên trao quà, bắt tay và chụp ảnh riêng."],
+  ["p","Thank you! Now, we would like to invite all distinguished guests, faculty members, and students to join us on stage [hoặc: in front of the stage] for a group photo to remember this special day. Please feel free to gather closely, and smile!"],
+  ["cue","Chụp ảnh tập thể xong."],
+  ["p","Thank you everyone! You may now return to your seats."]]},
+ {h:"6. Transition to Welcome Activities",t:"11:35–12:30",b:[
+  ["cue","Chuyển giao sân khấu cho sinh viên tiếp quản phần hoạt động chào mừng."],
+  ["p","That brings us to the final and most exciting part of our morning: our Welcome Activities!"],
+  ["p","From here, I will hand the stage over to our wonderful student hosts, [Tên sinh viên 1 / và Tên sinh viên 2], who have prepared some fun activities to help everyone get to know each other better. Let’s give them a big round of applause! Please enjoy the rest of your time here at NTSU."]]}
+]}];
+const E=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const sentences=t=>{const m=t.match(/[^.!?]+(?:[.!?]+[”"’]?|$)\s*/g)||[t],o=[];m.forEach(x=>{if(o.length&&/\b(Mr|Mrs|Ms|Dr)\.\s*$/.test(o[o.length-1]))o[o.length-1]+=x;else o.push(x)});return o;};
+function para(t){return sentences(t).map(x=>`<span class="s">${E(x).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>')}</span>`).join("");}
+const spoken=t=>t.replace(/(\d)–(\d)/g,"$1 to $2").replace(/\[[^\]]*\]/g," ").replace(/\s+/g," ").trim();
+let cur=0;const doc=document.getElementById("doc");
+function render(){const sc=S[cur];let h="";
+ sc.secs.forEach((sec,si)=>{h+=`<section><div class="sechead"><h2>${E(sec.h)}${sec.t?` <span class="time">${E(sec.t)}</span>`:""}</h2><button type="button" class="playall" data-sec="${si}">▶ Nghe cả đoạn</button></div><div class="card">`;
+  sec.b.forEach(([k,t],pi)=>{h+=k==="cue"?`<p class="cue">${E(t)}</p>`:`<div class="p" data-sec="${si}" data-p="${pi}"><button type="button" class="say" aria-label="Nghe đoạn này">▶</button><p class="tx">${para(t)}</p></div>`;});
+  h+=`</div></section>`;});
+ doc.innerHTML=h;}
+/* ---- giọng đọc ---- */
+const syn=window.speechSynthesis,vsel=document.getElementById("voice"),rsel=document.getElementById("rate"),stopB=document.getElementById("stop");
+let voices=[];
+function score(v){let s=0;if(/en[-_]US/i.test(v.lang))s+=3;else if(/en[-_]GB/i.test(v.lang))s+=2;
+ if(/natural|neural|premium|enhanced|online|siri|samantha|ava|zoe|jenny|aria|google us/i.test(v.name))s+=4;
+ if(/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i.test(v.name))s-=10;return s;}
+function loadV(){voices=(syn?syn.getVoices():[]).filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a));
+ let saved="";try{saved=localStorage.getItem("ntsu-voice")||""}catch(e){}
+ vsel.innerHTML=voices.map((v,i)=>`<option value="${i}">${E(v.name.replace(/\s*\(.*\)$/,""))} · ${v.lang}</option>`).join("")||'<option>Không có giọng tiếng Anh</option>';
+ const k=voices.findIndex(v=>v.name===saved);if(k>=0)vsel.value=k;}
+if(syn){loadV();syn.onvoiceschanged=loadV;}
+vsel.onchange=()=>{try{localStorage.setItem("ntsu-voice",voices[+vsel.value].name)}catch(e){}};
+let token=0;
+function stop(){token++;if(syn)syn.cancel();document.querySelectorAll(".p.on").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".s.cur").forEach(x=>x.classList.remove("cur"));stopB.hidden=true;}
+function playQueue(els){if(!syn){alert("Trình duyệt này không có giọng đọc.");return;}stop();const my=++token;stopB.hidden=false;
+ const q=[];els.forEach(el=>el.querySelectorAll(".s").forEach(s=>q.push([el,s])));let i=0;
+ const next=()=>{if(my!==token)return;document.querySelectorAll(".s.cur").forEach(x=>x.classList.remove("cur"));
+  if(i>=q.length){stop();return;}const [el,s]=q[i++];const txt=spoken(s.textContent);
+  document.querySelectorAll(".p.on").forEach(x=>{if(x!==el)x.classList.remove("on")});el.classList.add("on");
+  if(!txt){next();return;}s.classList.add("cur");
+  const u=new SpeechSynthesisUtterance(txt);const v=voices[+vsel.value];if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=+rsel.value;
+  u.onend=()=>setTimeout(next,120);u.onerror=u.onend;syn.speak(u);};
+ next();}
+doc.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){playQueue([b.closest(".p")]);return;}
+ const a=e.target.closest(".playall");if(a){playQueue([...doc.querySelectorAll(`.p[data-sec="${a.dataset.sec}"]`)]);return;}
+ const p=e.target.closest(".p");if(p&&document.body.classList.contains("hide"))p.classList.toggle("show");});
+stopB.onclick=stop;
+document.getElementById("hide").onchange=e=>{document.body.classList.toggle("hide",e.target.checked);doc.querySelectorAll(".p.show").forEach(x=>x.classList.remove("show"));};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{stop();cur=+b.dataset.s;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();window.scrollTo({top:0});});
+window.addEventListener("pagehide",stop);
+render();
+</script>
+</body>
+</html>
