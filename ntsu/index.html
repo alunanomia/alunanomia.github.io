@@ -101,6 +101,7 @@ html:not([data-mode=night]) .playall{color:#fff}
 .p .tx{margin:0}
 .s{border-radius:4px;transition:background .15s}
 .s.cur{background:var(--hl)}
+.py{color:var(--muted);font-size:.86em;font-style:italic;white-space:nowrap}
 .ph{color:var(--ph);font-weight:600;font-size:.94em}
 .cue{margin:12px 0 0;padding:8px 12px;border-left:3px solid var(--cue);color:var(--cue);font-size:14.5px;background:var(--acc2);border-radius:0 10px 10px 0}
 .cue::before{content:"Ghi chú · ";font-weight:600}
@@ -136,25 +137,25 @@ const S=[
  {h:"1. Welcome and the five goats",t:"Sports Museum · 09:30–09:50",b:[
   ["p","Good morning, everyone, and welcome to National Taiwan Sport University. My name is Luna. Today I will walk with you around our campus."],
   ["p","We start with the Sports Museum. It is Taiwan’s first comprehensive sports museum, and it is also our library. It shows the story of sport in Taiwan and our Olympic champions."],
-  ["p","First, a fun story. [Point to the five goats.] These five goats are the mascots of the Guangzhou Asian Games."],
-  ["p","Why are they here in Taiwan? At that time, the head of Taoyuan was Mr. Wu Chih-yang. In Chinese, his name sounds like “five goats”. So the organizers gave the mascots to Taoyuan, and Taoyuan gave them to us."]]},
+  ["p","First, a fun story. [Point to the five goats.] These five goats are the mascots of the Guangzhou{Guǎngzhōu} Asian Games."],
+  ["p","Why are they here in Taiwan? At that time, the head of Taoyuan{Táoyuán} was Mr. Wu Chih-yang{Wú Zhìyáng}. In Chinese, his name sounds like “five goats”. So the organizers gave the mascots to Taoyuan, and Taoyuan gave them to us."]]},
  {h:"2. Big games and the campus map",t:"",b:[
   ["p","This is the mascot of the 2017 Summer Universiade. Taiwan hosted these games, and our university gave several places for them. The biggest was our swimming pool inside the NTSU Arena. It was a temporary pool, and it was taken away after the games."],
   ["p","Now please come into the University History Room. This is a 3D model of our campus. It was made in 2007, so a few things are different today. We are here."],
   ["p","[Point.] On this side are the administration building, the classrooms and the Library. Further down are the dormitories, the cafeteria, the athletics stadium and the baseball field. After this, we will walk there."]]},
  {h:"3. Our motto",t:"",b:[
-  ["p","Here is a Presidential Award from 2001, given to us by President Lee Teng-hui. And here is our motto: “Jing Cheng Pu Yi”. It means Precision, Sincerity, Simplicity and Perseverance. Every student and coach at NTSU tries to follow these four words."]]},
+  ["p","Here is a Presidential Award from 2001, given to us by President Lee Teng-hui{Lǐ Dēnghuī}. And here is our motto: “Jing Cheng Pu Yi”{jīng chéng pǔ yì}. It means Precision, Sincerity, Simplicity and Perseverance. Every student and coach at NTSU tries to follow these four words."]]},
  {h:"4. Olympic legends",t:"",b:[
-  ["p","Now the permanent exhibition. These are the mascots of the 2008 Beijing Olympics."],
+  ["p","Now the permanent exhibition. These are the mascots of the 2008 Beijing{Běijīng} Olympics."],
   ["p","Behind them is our Olympic Hall of Fame. It honors our alumni who won Olympic medals."],
-  ["p","In taekwondo, Professor Chu Mu-yen won gold at the 2004 Athens Olympics and bronze at the 2008 Beijing Olympics."],
-  ["p","Tseng Li-cheng won bronze at the 2012 London Olympics."],
-  ["p","In weightlifting, Chen Wei-ling first won bronze in Beijing. Later, the gold and silver winners lost their medals for doping, so she received the gold medal."],
-  ["p","In archery, Professor Chen Szu-yuan won silver, and Coach Wu Hui-ju won bronze, both in the team events at the 2004 Athens Olympics. Professor Chu, Chen Wei-ling and Coach Wu are all coaches at our university today."],
-  ["p","On this wall is Professor Chi Cheng. In 1968, she was the first Taiwanese woman to win an Olympic medal. She won bronze in the 80-meter hurdles."]]},
+  ["p","In taekwondo, Professor Chu Mu-yen{Zhū Mùyán} won gold at the 2004 Athens Olympics and bronze at the 2008 Beijing Olympics."],
+  ["p","Tseng Li-cheng{Zēng Lìchěng} won bronze at the 2012 London Olympics."],
+  ["p","In weightlifting, Chen Wei-ling{Chén Wěilíng} first won bronze in Beijing. Later, the gold and silver winners lost their medals for doping, so she received the gold medal."],
+  ["p","In archery, Professor Chen Szu-yuan{Chén Shīyuán} won silver, and Coach Wu Hui-ju{Wú Huìrú} won bronze, both in the team events at the 2004 Athens Olympics. Professor Chu, Chen Wei-ling and Coach Wu are all coaches at our university today."],
+  ["p","On this wall is Professor Chi Cheng{Jì Zhèng}. In 1968, she was the first Taiwanese woman to win an Olympic medal. She won bronze in the 80-meter hurdles."]]},
  {h:"5. Indigenous peoples and sport",t:"",b:[
   ["p","Our special exhibition shows the link between Taiwan’s Indigenous peoples and sport. Look at the traditional bow and arrows. They are like modern archery. This canoe is like modern canoeing."],
-  ["p","Many Indigenous people lived high in the mountains, where the air is thin, so they have strong lungs and stamina. Here you can see Yang Chuan-kwang, called the “Asian Iron Man”. He won silver in the decathlon at the 1960 Rome Olympics."]]},
+  ["p","Many Indigenous people lived high in the mountains, where the air is thin, so they have strong lungs and stamina. Here you can see Yang Chuan-kwang{Yáng Chuánguǎng}, called the “Asian Iron Man”. He won silver in the decathlon at the 1960 Rome Olympics."]]},
  {h:"6. Football field, cafeteria, dormitories, athletics track",t:"Walking tour · 09:50–10:30",b:[
   ["p","This is our football field. It has artificial grass, so we can use it in almost any weather."],
   ["p","Here is the student cafeteria. [Add one line: food, price, opening hours.]"],
@@ -207,9 +208,9 @@ const S=[
   ["p","From here, I will hand the stage over to our wonderful student hosts, [Tên sinh viên 1 / và Tên sinh viên 2], who have prepared some fun activities to help everyone get to know each other better. Let’s give them a big round of applause! Please enjoy the rest of your time here at NTSU."]]}
 ]}];
 const E=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const sentences=t=>{const m=t.match(/[^.!?]+(?:[.!?]+[”"’]?|$)\s*/g)||[t],o=[];m.forEach(x=>{if(o.length&&/\b(Mr|Mrs|Ms|Dr)\.\s*$/.test(o[o.length-1]))o[o.length-1]+=x;else o.push(x)});return o;};
-function para(t){return sentences(t).map(x=>`<span class="s">${E(x).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>')}</span>`).join("");}
-const spoken=t=>t.replace(/(\d)–(\d)/g,"$1 to $2").replace(/\[[^\]]*\]/g," ").replace(/\s+/g," ").trim();
+const sentences=t=>{const m=t.match(/[^.!?]+(?:[.!?]+[”"’]?|$)\s*/g)||[t],o=[];m.forEach(x=>{const L=o[o.length-1];if(o.length&&(/\b(Mr|Mrs|Ms|Dr)\.\s*$/.test(L)||(L.split("[").length>L.split("]").length)))o[o.length-1]+=x;else o.push(x)});return o;};
+function para(t){return sentences(t).map(x=>`<span class="s">${E(x).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>').replace(/\{([^}]+)\}/g,' <span class="py">($1)</span>')}</span>`).join("");}
+const spoken=t=>t.replace(/(\d)–(\d)/g,"$1 to $2").replace(/\[[^\]]*\]/g," ").replace(/\([^)]*\)/g," ").replace(/\s+/g," ").replace(/\s+([.,!?;:])/g,"$1").trim();
 let cur=0;const doc=document.getElementById("doc");
 function render(){const sc=S[cur];let h="";
  sc.secs.forEach((sec,si)=>{h+=`<section><div class="sechead"><h2>${E(sec.h)}${sec.t?` <span class="time">${E(sec.t)}</span>`:""}</h2><button type="button" class="playall" data-sec="${si}">▶ Nghe cả đoạn</button></div><div class="card">`;
